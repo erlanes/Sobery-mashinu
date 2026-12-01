@@ -170,6 +170,8 @@ body.short #tray{height:max(70px,23vh);margin:0 6px 6px;padding:6px 12px;gap:10p
 body.short .item{border-radius:14px}
 body.short #label{font-size:clamp(22px,9vh,44px);top:6px}
 body.short #mute,body.short #home{width:44px;height:44px;top:6px}
+.tarr{position:fixed;z-index:48;display:none;border-radius:50%;border:4px solid #fff;background:#1d3c8f;color:#fff;font:900 44px/1 Rubik,system-ui,sans-serif;padding:0 0 4px;box-shadow:0 4px 8px rgba(0,0,0,.35);cursor:pointer;align-items:center;justify-content:center}
+@media (hover:hover) and (pointer:fine){ .tarr.on{display:flex} #tray{cursor:grab} }
 #spray{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
 </style>
@@ -464,11 +466,25 @@ function hideLabel(delay=700){
   clearTimeout(labelT);
   labelT = setTimeout(()=>{ labelEl.classList.remove('show'); labelEl.classList.add('hide'); }, delay);
 }
-let pending = null;
+let pending = null, mscroll = null;
+// ---------- computer: scroll the parts strip with the mouse wheel, by dragging it sideways, or with the arrows ----------
+tray.addEventListener('pointerdown', e=>{ if(e.pointerType==='mouse' && !e.target.closest('.item')) mscroll = {id:e.pointerId, x0:e.clientX, s0:tray.scrollLeft}; });
+tray.addEventListener('wheel', e=>{ const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if(!d) return; e.preventDefault(); tray.scrollLeft += d; }, {passive:false});
+document.body.insertAdjacentHTML('beforeend', '<button class="tarr" id="tarrL" aria-label="Назад">‹</button><button class="tarr" id="tarrR" aria-label="Вперёд">›</button>');
+const tarrL = document.getElementById('tarrL'), tarrR = document.getElementById('tarrR');
+tarrL.addEventListener('click', e=>{ e.stopPropagation(); tray.scrollBy({left:-tray.clientWidth*.7, behavior:'smooth'}); });
+tarrR.addEventListener('click', e=>{ e.stopPropagation(); tray.scrollBy({left:tray.clientWidth*.7, behavior:'smooth'}); });
+function arrows(){
+  const r = tray.getBoundingClientRect(), max = tray.scrollWidth - tray.clientWidth, on = max > 4 && overlay.classList.contains('hide') && !tray.classList.contains('won');
+  const sz = Math.min(66, r.height*.5), top = (r.top + r.height/2 - sz/2) + 'px';
+  Object.assign(tarrL.style, {top, left:(r.left + 8)+'px', width:sz+'px', height:sz+'px'});
+  Object.assign(tarrR.style, {top, left:(r.right - sz - 8)+'px', width:sz+'px', height:sz+'px'});
+  tarrL.classList.toggle('on', on && tray.scrollLeft > 4); tarrR.classList.toggle('on', on && tray.scrollLeft < max - 4);
+}
+tray.addEventListener('scroll', arrows, {passive:true}); setInterval(arrows, 500);
 function pend(e, d){
   if(drag || pending || !d.isConnected) return;
-  if(e.pointerType === 'mouse'){ startDrag(e, d); return; }
-  pending = {d, id:e.pointerId, x:e.clientX, y:e.clientY, last:e};
+  pending = {d, id:e.pointerId, x:e.clientX, y:e.clientY, last:e, mouse:e.pointerType === 'mouse'};
   d.classList.add('press');
   pending.t = setTimeout(()=>{ if(pending){ const p = pending; clearPend(); startDrag(p.last, p.d); } }, 320);
 }
@@ -496,14 +512,17 @@ addEventListener('pointermove', e=>{
     if(Math.hypot(dx,dy) > 10){
       const p = pending; clearPend();
       if(-dy > Math.abs(dx)*0.8) startDrag(e, p.d);   // mostly upward: pick the part up
+      else if(p.mouse) mscroll = {id:e.pointerId, x0:p.x, s0:tray.scrollLeft};   // mouse dragged sideways: scroll the strip
     }
     return;
+  }
+  if(mscroll && e.pointerId===mscroll.id){ tray.scrollLeft = mscroll.s0 - (e.clientX - mscroll.x0); return;
   }
   if(!drag || e.pointerId!==drag.id || drag.busy) return;
   e.preventDefault(); drag.x=e.clientX; drag.y=e.clientY;
   place(drag.el, e.clientX, e.clientY-drag.lift, drag.w, drag.h);
 }, {passive:false});
-addEventListener('pointerup', e=>{ if(pending && e.pointerId===pending.id) clearPend(); if(drag && e.pointerId===drag.id && !drag.busy) drop(); });
+addEventListener('pointerup', e=>{ mscroll = null; if(pending && e.pointerId===pending.id) clearPend(); if(drag && e.pointerId===drag.id && !drag.busy) drop(); });
 addEventListener('pointercancel', e=>{ if(pending && e.pointerId===pending.id) clearPend(); if(drag && e.pointerId===drag.id && !drag.busy) goHome(false); });
 
 function slotRect(k){
