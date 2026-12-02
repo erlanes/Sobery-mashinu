@@ -1,0 +1,22 @@
+{
+ "propeller": "@file:img/propeller.png",
+ "battery": "@file:img/battery.png",
+ "brush": "@file:img/brush.png",
+ "spring": "@file:img/spring.png",
+ "track": "@file:img/track.png",
+ "sail": "@file:img/sail.png",
+ "anchor": "@file:img/anchor.png",
+ "tail": "@file:img/tail.png",
+ "hose": "@file:img/hose.png",
+ "lightbar": "@file:img/lightbar.png",
+ "headlight": "@file:img/headlight.png",
+ "muffler": "@file:img/muffler.png",
+ "motor": "@file:img/motor.png",
+ "bumper": "@file:img/bumper.png",
+ "skis": "@file:img/skis.png",
+ "handlebar": "@file:img/handlebar.png",
+ "seat": "@file:img/seat.png",
+ "wing": "@file:img/wing.png",
+ "jerrycan": "@file:img/jerrycan.png",
+ "winch": "@file:img/winch.png"
+}

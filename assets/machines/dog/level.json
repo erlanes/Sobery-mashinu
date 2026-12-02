@@ -1,0 +1,148 @@
+{
+ "color": "#7cc44f",
+ "title": "Собери Пёсика",
+ "act": "dog",
+ "slots": {
+  "frame": {
+   "type": "dframe",
+   "name": "Рама"
+  },
+  "wheelR": {
+   "type": "dwheel",
+   "name": "Колесо"
+  },
+  "wheelF": {
+   "type": "dwheel",
+   "name": "Колесо"
+  },
+  "shockL": {
+   "type": "dshock",
+   "name": "Амортизатор",
+   "after": "frame"
+  },
+  "shockR": {
+   "type": "dshock",
+   "name": "Амортизатор",
+   "after": "frame"
+  },
+  "exh": {
+   "type": "dexh",
+   "name": "Выхлоп",
+   "after": "frame"
+  },
+  "body": {
+   "type": "dbody",
+   "name": "Кузов"
+  },
+  "ear": {
+   "type": "ear",
+   "name": "Ухо",
+   "after": "body"
+  },
+  "win": {
+   "type": "dwin",
+   "name": "Стекло",
+   "after": "body"
+  },
+  "tail": {
+   "type": "dtail",
+   "name": "Хвост",
+   "after": "body"
+  }
+ },
+ "parts": [
+  {
+   "id": "dframe",
+   "type": "dframe",
+   "name": "Рама",
+   "scene": "frame"
+  },
+  {
+   "id": "dwheel1",
+   "type": "dwheel",
+   "name": "Колесо",
+   "scene": "wheelR",
+   "tray": 0.8
+  },
+  {
+   "id": "dwheel2",
+   "type": "dwheel",
+   "name": "Колесо",
+   "scene": "wheelF",
+   "tray": 0.8
+  },
+  {
+   "id": "dshock1",
+   "type": "dshock",
+   "name": "Амортизатор",
+   "scene": "shockL",
+   "tray": 0.8
+  },
+  {
+   "id": "dshock2",
+   "type": "dshock",
+   "name": "Амортизатор",
+   "scene": "shockR",
+   "tray": 0.8
+  },
+  {
+   "id": "dexh",
+   "type": "dexh",
+   "name": "Выхлоп",
+   "scene": "exh",
+   "tray": 0.75
+  },
+  {
+   "id": "dbody",
+   "type": "dbody",
+   "name": "Кузов",
+   "scene": "body"
+  },
+  {
+   "id": "ear",
+   "type": "ear",
+   "name": "Ухо",
+   "scene": "ear",
+   "tray": 0.75
+  },
+  {
+   "id": "dwin",
+   "type": "dwin",
+   "name": "Стекло",
+   "scene": "win",
+   "tray": 0.7
+  },
+  {
+   "id": "dtail",
+   "type": "dtail",
+   "name": "Хвост",
+   "scene": "tail",
+   "tray": 0.7
+  }
+ ],
+ "wrong": {
+  "allExcept": [
+   "spring",
+   "tail",
+   "muffler"
+  ]
+ },
+ "wrongN": 6,
+ "far": {},
+ "phrases": {
+  "intro": [
+   "introMonster"
+  ],
+  "win2": [
+   "winDog"
+  ],
+  "no": [
+   "no1",
+   "no2",
+   "no3",
+   "noA",
+   "noB",
+   "noC"
+  ]
+ }
+}

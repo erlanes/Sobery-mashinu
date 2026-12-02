@@ -1,0 +1,75 @@
+{
+ "color": "#4f565e",
+ "title": "Собери каток",
+ "act": "roller",
+ "slots": {
+  "drum": {
+   "type": "drum",
+   "name": "Валик",
+   "with": "brk"
+  },
+  "wheel": {
+   "type": "wheel",
+   "name": "Колесо"
+  },
+  "body": {
+   "type": "cab",
+   "name": "Кабина"
+  },
+  "win": {
+   "type": "win",
+   "name": "Стекло",
+   "after": "body"
+  }
+ },
+ "parts": [
+  {
+   "id": "drum",
+   "type": "drum",
+   "name": "Валик",
+   "scene": "drum"
+  },
+  {
+   "id": "rwheel",
+   "type": "wheel",
+   "name": "Колесо",
+   "scene": "wheel",
+   "tray": 0.75
+  },
+  {
+   "id": "rcab",
+   "type": "cab",
+   "name": "Кабина",
+   "scene": "body"
+  },
+  {
+   "id": "win",
+   "type": "win",
+   "name": "Стекло",
+   "scene": "win",
+   "tray": 0.75
+  }
+ ],
+ "wrong": {
+  "allExcept": []
+ },
+ "wrongN": 7,
+ "far": {},
+ "phrases": {
+  "intro": [
+   "introRoller"
+  ],
+  "win2": [
+   "winRoller"
+  ],
+  "no": [
+   "no1",
+   "no2",
+   "no3",
+   "noRoller",
+   "noA",
+   "noB",
+   "noC"
+  ]
+ }
+}

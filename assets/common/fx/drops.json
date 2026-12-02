@@ -1,0 +1,17 @@
+{
+ "drop": [
+  "@file:img/drop/drop-drop-0.png",
+  "@file:img/drop/drop-drop-1.png",
+  "@file:img/drop/drop-drop-2.png"
+ ],
+ "long": [
+  "@file:img/drop/drop-long-0.png",
+  "@file:img/drop/drop-long-1.png",
+  "@file:img/drop/drop-long-2.png"
+ ],
+ "splash": [
+  "@file:img/drop/drop-splash-0.png",
+  "@file:img/drop/drop-splash-1.png",
+  "@file:img/drop/drop-splash-2.png"
+ ]
+}

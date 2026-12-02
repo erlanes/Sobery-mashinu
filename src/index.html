@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Собери машину</title>
+<meta name="apple-mobile-web-app-title" content="Собери машину">
+<!-- @head -->
+<!-- @styles -->
+</head>
+<body>
+<div id="app">
+  <div id="top"><div id="stage"></div><div id="label" aria-live="polite"></div></div>
+  <div id="tray"></div>
+</div>
+<button id="home" class="hide" aria-label="Меню"><svg viewBox="0 0 100 100"><path d="M14 50 L50 18 L86 50" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 46 V84 H42 V62 H58 V84 H74 V46" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg></button>
+<div id="hand">👆</div>
+<div id="intro"><div class="ibg"></div><div class="itr"></div><div class="ititle">Собери машину!</div><button class="bigbtn ibtn" aria-label="Играть"></button><div class="iskip">Пропустить ▸</div></div>
+<button id="mute" aria-label="Музыка"></button>
+<canvas id="spray"></canvas>
+<canvas id="confetti"></canvas>
+<div id="overlay"><div id="ovbox">
+  <div id="menutitle">Собери машину!</div>
+  <div id="btns">
+    <button class="bigbtn" id="play" aria-label="Играть"></button>
+    <button class="bigbtn" id="next" aria-label="Дальше"></button>
+  </div>
+  <div id="modes"><button class="mode" data-m="easy">Лёгкий</button><button class="mode" data-m="normal">Нормальный</button></div>
+  <div id="levels"></div>
+</div><div id="reset"><span class="lbl">☆ Сбросить звёзды</span><span class="ask">Сбросить все звёзды? <b data-r="yes">Да</b><i data-r="no">Нет</i></span></div></div>
+
+<!-- @scripts -->
+</body>
+</html>

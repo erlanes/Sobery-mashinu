@@ -1,0 +1,250 @@
+{
+ "static": {
+  "shadow": "<ellipse cx=\"330\" cy=\"398\" rx=\"330\" ry=\"16\" fill=\"#2f6b1f\" opacity=\".35\"/>",
+  "farR": "<g id=\"farR\" style=\"display:none\"><image href=\"@file:img/static-farR_1.png\" x=\"228.0\" y=\"200.0\" width=\"190.0\" height=\"200.0\" preserveAspectRatio=\"none\"/></g>",
+  "farF": "<g id=\"farF\" style=\"display:none\"><image href=\"@file:img/static-farF_1.png\" x=\"500.0\" y=\"238.0\" width=\"140.0\" height=\"155.0\" preserveAspectRatio=\"none\"/></g>",
+  "chassis": "<image href=\"@file:img/static-chassis_1.png\" x=\"89.1\" y=\"108.7\" width=\"516.5\" height=\"219.8\" preserveAspectRatio=\"none\"/>",
+  "engine": "",
+  "seat": ""
+ },
+ "slots": {
+  "backhoe": {
+   "art": "<image href=\"@file:img/slots-backhoe-art_1.png\" x=\"-8.0\" y=\"20.0\" width=\"193.0\" height=\"300.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-backhoe-ghost_1.png\" x=\"-8.0\" y=\"20.0\" width=\"193.0\" height=\"300.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    -8,
+    20,
+    193,
+    300
+   ],
+   "png": "@file:img/slots-backhoe-png.png"
+  },
+  "cab": {
+   "art": "<image href=\"@file:img/slots-cab-art_1.png\" x=\"152.0\" y=\"10.0\" width=\"268.0\" height=\"297.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-cab-ghost_1.png\" x=\"152.0\" y=\"10.0\" width=\"268.0\" height=\"297.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    152,
+    10,
+    268,
+    297
+   ],
+   "png": "@file:img/slots-cab-png.png"
+  },
+  "hood": {
+   "art": "<image href=\"@file:img/slots-hood-art_1.png\" x=\"330.0\" y=\"128.0\" width=\"310.0\" height=\"197.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-hood-ghost_1.png\" x=\"330.0\" y=\"128.0\" width=\"310.0\" height=\"197.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    330,
+    128,
+    310,
+    197
+   ],
+   "png": "@file:img/slots-hood-png.png"
+  },
+  "eyes": {
+   "art": "<image href=\"@file:img/slots-eyes-art_1.png\" x=\"493.2\" y=\"151.7\" width=\"144.5\" height=\"57.5\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-eyes-ghost_1.png\" x=\"493.2\" y=\"151.7\" width=\"144.5\" height=\"57.5\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    493.2,
+    151.7,
+    144.5,
+    57.5
+   ],
+   "png": "@file:img/slots-eyes-png.png"
+  },
+  "pipe": {
+   "art": "<image href=\"@file:img/slots-pipe-art_1.png\" x=\"400.0\" y=\"0.0\" width=\"52.0\" height=\"188.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-pipe-ghost_1.png\" x=\"400.0\" y=\"0.0\" width=\"52.0\" height=\"188.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    400,
+    0,
+    52,
+    188
+   ],
+   "png": "@file:img/slots-pipe-png.png"
+  },
+  "rear": {
+   "art": "<image href=\"@file:img/slots-rear-art_1.png\" x=\"98.0\" y=\"170.0\" width=\"207.0\" height=\"232.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-rear-ghost_1.png\" x=\"98.0\" y=\"170.0\" width=\"207.0\" height=\"232.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    98,
+    170,
+    207,
+    232
+   ],
+   "png": "@file:img/slots-rear-png.png"
+  },
+  "front": {
+   "art": "<image href=\"@file:img/slots-front-art_1.png\" x=\"378.0\" y=\"236.0\" width=\"152.0\" height=\"168.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-front-ghost_1.png\" x=\"378.0\" y=\"236.0\" width=\"152.0\" height=\"168.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    378,
+    236,
+    152,
+    168
+   ],
+   "png": "@file:img/slots-front-png.png"
+  }
+ },
+ "order": [
+  [
+   "s",
+   "shadow"
+  ],
+  [
+   "s",
+   "farR"
+  ],
+  [
+   "s",
+   "farF"
+  ],
+  [
+   "s",
+   "chassis"
+  ],
+  [
+   "s",
+   "engine"
+  ],
+  [
+   "s",
+   "seat"
+  ],
+  [
+   "slot",
+   "backhoe"
+  ],
+  [
+   "slot",
+   "cab"
+  ],
+  [
+   "slot",
+   "hood"
+  ],
+  [
+   "slot",
+   "eyes"
+  ],
+  [
+   "slot",
+   "pipe"
+  ],
+  [
+   "slot",
+   "rear"
+  ],
+  [
+   "slot",
+   "front"
+  ]
+ ],
+ "view": [
+  -15,
+  -10,
+  670,
+  425
+ ],
+ "wrong": {
+  "propeller": "@file:img/wrong-propeller.png",
+  "battery": "@file:img/wrong-battery.png",
+  "brush": "@file:img/wrong-brush.png",
+  "spring": "@file:img/wrong-spring.png",
+  "track": "@file:img/wrong-track.png",
+  "sail": "@file:img/wrong-sail.png",
+  "anchor": "@file:img/wrong-anchor.png",
+  "tail": "@file:img/wrong-tail.png"
+ },
+ "final": "<image href=\"@file:img/final_1.png\" x=\"0.0\" y=\"0.0\" width=\"638.0\" height=\"407.0\" preserveAspectRatio=\"none\" class=\"final\"/>",
+ "spin": [
+  {
+   "cx": 199,
+   "cy": 295,
+   "k": 0.8849557522123894,
+   "r": 106.5,
+   "x": 93,
+   "y": 176,
+   "w": 212,
+   "h": 231,
+   "sp": "@file:img/spin-0-sp.png",
+   "oc": "@file:img/spin-0-oc.png",
+   "hub": {
+    "img": "@file:img/spin-0-hub-img.png",
+    "x": 149.0,
+    "y": 236.0,
+    "w": 92.0,
+    "h": 110.0,
+    "cx": 195.0,
+    "cy": 291.0,
+    "k": 0.8363636363636363
+   }
+  },
+  {
+   "cx": 451,
+   "cy": 326,
+   "k": 0.9024390243902439,
+   "r": 78.0,
+   "x": 371,
+   "y": 238,
+   "w": 160,
+   "h": 169,
+   "sp": "@file:img/spin-1-sp.png",
+   "oc": "@file:img/spin-1-oc.png",
+   "hub": {
+    "img": "@file:img/spin-1-hub-img.png",
+    "x": 413.0,
+    "y": 283.0,
+    "w": 71.0,
+    "h": 82.0,
+    "cx": 448.5,
+    "cy": 324.0,
+    "k": 0.8658536585365854
+   }
+  }
+ ],
+ "hoe": {
+  "A": "@file:img/hoe-A.png",
+  "B": "@file:img/hoe-B.png",
+  "C": "@file:img/hoe-C.png",
+  "base": "@file:img/hoe-base.png",
+  "bbox": [
+   -20.39,
+   41.09,
+   209.29,
+   278.86
+  ],
+  "J0": [
+   159.18,
+   168.33
+  ],
+  "J1": [
+   96.38,
+   65.78
+  ],
+  "J2": [
+   22.64,
+   198.35
+  ],
+  "tip": [
+   122.77,
+   269.82
+  ],
+  "mouth": [
+   65.69,
+   230.58
+  ],
+  "D": "@file:img/hoe-D.png",
+  "bw": 144.5,
+  "pit": "@file:img/hoe-pit.png",
+  "pitR": 0.268,
+  "heap": "@file:img/hoe-heap.png",
+  "heapR": 0.453,
+  "clods": [
+   "@file:img/hoe-clods-0.png",
+   "@file:img/hoe-clods-1.png",
+   "@file:img/hoe-clods-2.png",
+   "@file:img/hoe-clods-3.png"
+  ]
+ }
+}

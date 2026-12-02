@@ -1,0 +1,161 @@
+{
+ "static": {
+  "frame": "<image href=\"@file:img/static-frame_1.png\" x=\"0.0\" y=\"285.0\" width=\"595.0\" height=\"133.0\" preserveAspectRatio=\"none\"/>",
+  "mount": "<image href=\"@file:img/static-mount_1.png\" x=\"260.0\" y=\"307.5\" width=\"98.2\" height=\"105.4\" preserveAspectRatio=\"none\"/>",
+  "fender": "<image href=\"@file:img/static-fender_1.png\" x=\"25.0\" y=\"266.0\" width=\"205.0\" height=\"100.0\" preserveAspectRatio=\"none\"/>"
+ },
+ "slots": {
+  "cab": {
+   "art": "<image href=\"@file:img/slots-cab-art_1.png\" x=\"357.5\" y=\"45.0\" width=\"381.6\" height=\"332.8\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-cab-ghost_1.png\" x=\"357.5\" y=\"45.0\" width=\"381.6\" height=\"332.8\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    357.5,
+    5.0,
+    381.6,
+    372.8
+   ],
+   "png": "@file:img/slots-cab-png.png"
+  },
+  "tank": {
+   "art": "<image href=\"@file:img/slots-tank-art_1.png\" x=\"10.0\" y=\"52.5\" width=\"385.3\" height=\"283.8\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-tank-ghost_1.png\" x=\"10.0\" y=\"52.5\" width=\"385.3\" height=\"283.8\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    10.0,
+    52.5,
+    385.2500000000001,
+    283.7500000000001
+   ],
+   "png": "@file:img/slots-tank-png.png"
+  },
+  "wheelR": {
+   "art": "<image href=\"@file:img/slots-wheelR-art_1.png\" x=\"30.0\" y=\"302.5\" width=\"185.9\" height=\"190.1\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-wheelR-ghost_1.png\" x=\"30.0\" y=\"302.5\" width=\"185.9\" height=\"190.1\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    30.0,
+    302.5,
+    185.90000000000006,
+    190.05000000000004
+   ],
+   "png": "@file:img/slots-wheelR-png.png"
+  },
+  "wheelF": {
+   "art": "<image href=\"@file:img/slots-wheelF-art_1.png\" x=\"377.5\" y=\"292.5\" width=\"198.6\" height=\"203.6\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-wheelF-ghost_1.png\" x=\"377.5\" y=\"292.5\" width=\"198.6\" height=\"203.6\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    377.5,
+    292.5,
+    198.57500000000005,
+    203.62500000000009
+   ],
+   "png": "@file:img/slots-wheelF-png.png"
+  },
+  "bow": {
+   "art": "<image href=\"@file:img/slots-bow-art_1.png\" x=\"487.5\" y=\"5.0\" width=\"106.2\" height=\"53.6\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-bow-ghost_1.png\" x=\"487.5\" y=\"5.0\" width=\"106.2\" height=\"53.6\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    487.5,
+    5.0,
+    106.20000000000002,
+    53.6
+   ],
+   "png": "@file:img/slots-bow-png.png"
+  },
+  "nozL": {
+   "art": "<image href=\"@file:img/slots-nozL-art_1.png\" x=\"617.5\" y=\"395.0\" width=\"80.0\" height=\"70.1\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-nozL-ghost_1.png\" x=\"617.5\" y=\"395.0\" width=\"80.0\" height=\"70.1\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    617.5,
+    372.5,
+    155.10000000000002,
+    92.60000000000002
+   ],
+   "png": "@file:img/slots-nozL-png.png"
+  },
+  "nozR": {
+   "art": "<image href=\"@file:img/slots-nozR-art_1.png\" x=\"692.5\" y=\"372.5\" width=\"80.1\" height=\"75.9\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-nozR-ghost_1.png\" x=\"692.5\" y=\"372.5\" width=\"80.1\" height=\"75.9\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    692.5,
+    372.5,
+    80.10000000000001,
+    75.85000000000001
+   ],
+   "png": "@file:img/slots-nozR-png.png"
+  }
+ },
+ "order": [
+  [
+   "s",
+   "frame"
+  ],
+  [
+   "s",
+   "mount"
+  ],
+  [
+   "slot",
+   "tank"
+  ],
+  [
+   "slot",
+   "wheelR"
+  ],
+  [
+   "s",
+   "fender"
+  ],
+  [
+   "slot",
+   "wheelF"
+  ],
+  [
+   "slot",
+   "cab"
+  ],
+  [
+   "slot",
+   "bow"
+  ],
+  [
+   "slot",
+   "nozL"
+  ],
+  [
+   "slot",
+   "nozR"
+  ]
+ ],
+ "view": [
+  -15,
+  -10,
+  805,
+  520
+ ],
+ "final": "<image href=\"@file:img/final_1.png\" x=\"0.0\" y=\"0.0\" width=\"774.0\" height=\"496.0\" preserveAspectRatio=\"none\" class=\"final\"/>",
+ "spin": [
+  {
+   "cx": 122,
+   "cy": 400,
+   "k": 1.0,
+   "r": 94.0,
+   "x": 22,
+   "y": 300,
+   "w": 200,
+   "h": 196,
+   "sp": "@file:img/spin-0-sp.png",
+   "oc": "@file:img/spin-0-oc.png"
+  },
+  {
+   "cx": 477,
+   "cy": 397,
+   "k": 1.0,
+   "r": 100.0,
+   "x": 371,
+   "y": 291,
+   "w": 212,
+   "h": 205,
+   "sp": "@file:img/spin-1-sp.png",
+   "oc": "@file:img/spin-1-oc.png"
+  }
+ ]
+}

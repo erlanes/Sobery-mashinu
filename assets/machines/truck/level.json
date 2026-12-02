@@ -1,0 +1,88 @@
+{
+ "color": "#5f6670",
+ "title": "Собери грузовик",
+ "act": "truck",
+ "slots": {
+  "wheelR": {
+   "type": "wheel",
+   "name": "Колесо"
+  },
+  "wheelF": {
+   "type": "wheel",
+   "name": "Колесо"
+  },
+  "body": {
+   "type": "body",
+   "name": "Кузов"
+  },
+  "cab": {
+   "type": "cab",
+   "name": "Кабина"
+  },
+  "win": {
+   "type": "twin",
+   "name": "Стекло",
+   "after": "cab"
+  }
+ },
+ "parts": [
+  {
+   "id": "wheel1",
+   "type": "wheel",
+   "name": "Колесо",
+   "scene": "wheelR",
+   "tray": 0.8
+  },
+  {
+   "id": "wheel2",
+   "type": "wheel",
+   "name": "Колесо",
+   "scene": "wheelF",
+   "tray": 0.8
+  },
+  {
+   "id": "tcab",
+   "type": "cab",
+   "name": "Кабина",
+   "scene": "cab"
+  },
+  {
+   "id": "body",
+   "type": "body",
+   "name": "Кузов",
+   "scene": "body"
+  },
+  {
+   "id": "twin",
+   "type": "twin",
+   "name": "Стекло",
+   "scene": "win",
+   "tray": 0.7
+  }
+ ],
+ "wrong": {
+  "allExcept": []
+ },
+ "wrongN": 8,
+ "far": {
+  "wheelR": "farR",
+  "wheelF": "farF"
+ },
+ "phrases": {
+  "intro": [
+   "introTruck"
+  ],
+  "win2": [
+   "winTruck"
+  ],
+  "no": [
+   "no1",
+   "no2",
+   "no3",
+   "noTruck",
+   "noA",
+   "noB",
+   "noC"
+  ]
+ }
+}

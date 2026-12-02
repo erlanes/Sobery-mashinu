@@ -1,0 +1,118 @@
+{
+ "color": "#7cc44f",
+ "title": "Собери синий трактор",
+ "act": "tractor",
+ "slots": {
+  "rear": {
+   "type": "bigwheel",
+   "name": "Большое колесо"
+  },
+  "front": {
+   "type": "smallwheel",
+   "name": "Маленькое колесо"
+  },
+  "cab": {
+   "type": "cab",
+   "name": "Кабина"
+  },
+  "hood": {
+   "type": "hood",
+   "name": "Капот"
+  },
+  "eyes": {
+   "type": "eyes",
+   "name": "Фары",
+   "after": "hood"
+  },
+  "pipe": {
+   "type": "pipe",
+   "name": "Труба"
+  },
+  "backhoe": {
+   "type": "backhoe",
+   "name": "Ковш"
+  }
+ },
+ "parts": [
+  {
+   "id": "rear",
+   "type": "bigwheel",
+   "name": "Большое колесо",
+   "scene": "rear",
+   "tray": 0.96
+  },
+  {
+   "id": "front",
+   "type": "smallwheel",
+   "name": "Маленькое колесо",
+   "scene": "front",
+   "tray": 0.58
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "name": "Кабина",
+   "scene": "cab"
+  },
+  {
+   "id": "hood",
+   "type": "hood",
+   "name": "Капот",
+   "scene": "hood"
+  },
+  {
+   "id": "eyes",
+   "type": "eyes",
+   "name": "Фары",
+   "scene": "eyes"
+  },
+  {
+   "id": "pipe",
+   "type": "pipe",
+   "name": "Труба",
+   "scene": "pipe"
+  },
+  {
+   "id": "backhoe",
+   "type": "backhoe",
+   "name": "Ковш",
+   "scene": "backhoe"
+  }
+ ],
+ "wrong": [
+  "propeller",
+  "battery",
+  "brush",
+  "spring",
+  "track",
+  "sail",
+  "anchor",
+  "tail"
+ ],
+ "wrongN": 8,
+ "far": {
+  "rear": "farR",
+  "front": "farF"
+ },
+ "pipe": [
+  424,
+  14
+ ],
+ "phrases": {
+  "intro": [
+   "intro"
+  ],
+  "win2": [
+   "win2"
+  ],
+  "no": [
+   "no1",
+   "no2",
+   "no3",
+   "no4",
+   "noA",
+   "noB",
+   "noC"
+  ]
+ }
+}

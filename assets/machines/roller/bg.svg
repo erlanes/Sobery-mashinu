@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#f1fbff"/></linearGradient>
+<g id="cl4" fill="#fff"><ellipse cx="0" cy="0" rx="60" ry="30"/><circle cx="-35" cy="-10" r="30"/><circle cx="10" cy="-28" r="38"/><circle cx="45" cy="-8" r="28"/></g>
+<g id="bush4"><circle cx="-30" cy="0" r="30" fill="#5aab2c"/><circle cx="10" cy="-12" r="36" fill="#66bb33"/><circle cx="45" cy="2" r="26" fill="#5aab2c"/></g>
+</defs>
+<rect width="1200" height="800" fill="url(#sky4)"/>
+<g transform="translate(980 120)"><g stroke="#ffd54f" stroke-width="10" stroke-linecap="round"><path d="M0 -95 V-75 M0 75 V95 M-95 0 H-75 M75 0 H95 M-67 -67 L-53 -53 M53 53 L67 67 M-67 67 L-53 53 M53 -53 L67 -67"/></g><circle r="58" fill="#ffd54f" stroke="#ffb300" stroke-width="6"/></g>
+<use href="#cl4" transform="translate(250 120)"/><use href="#cl4" transform="translate(640 80) scale(.8)"/><use href="#cl4" transform="translate(1120 250) scale(.6)"/>
+<path d="M0 500 Q250 430 520 480 Q800 420 1200 480 L1200 800 L0 800 Z" fill="#a5dc72"/>
+<g transform="translate(150 380)">
+<rect x="0" y="50" width="150" height="110" fill="#ffd59e" stroke="#b5762c" stroke-width="5"/>
+<path d="M-15 55 L75 -10 L165 55 Z" fill="#ef6c4a" stroke="#a63d22" stroke-width="5" stroke-linejoin="round"/>
+<rect x="110" y="-2" width="20" height="38" fill="#a1887f" stroke="#5d4037" stroke-width="4"/>
+<rect x="20" y="80" width="40" height="36" fill="#81d4fa" stroke="#b5762c" stroke-width="4"/><rect x="85" y="90" width="40" height="70" fill="#a1683a" stroke="#6d3f1c" stroke-width="4"/>
+</g>
+<g stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M110 560 V510 M140 560 V510 M170 560 V510 M200 560 V510 M230 560 V510 M260 560 V510 M290 560 V510 M320 560 V510 M95 525 H335 M95 545 H335"/></g>
+<g transform="translate(980 430)"><rect x="-12" y="0" width="24" height="110" fill="#8d6e63" stroke="#5d4037" stroke-width="4"/><circle cx="0" cy="-20" r="62" fill="#66bb33" stroke="#3f7d1c" stroke-width="5"/><circle cx="-40" cy="14" r="40" fill="#5aab2c" stroke="#3f7d1c" stroke-width="5"/><circle cx="42" cy="12" r="40" fill="#5aab2c" stroke="#3f7d1c" stroke-width="5"/></g>
+<use href="#bush4" transform="translate(470 560)"/><use href="#bush4" transform="translate(760 555) scale(.8)"/>
+<!-- road: fresh asphalt on the left, sand ahead -->
+<rect x="0" y="620" width="1200" height="180" fill="#e3c79a"/>
+<rect x="0" y="620" width="560" height="180" fill="#4f565e"/>
+<path d="M560 620 Q585 710 560 800 L620 800 Q640 710 620 620 Z" fill="#4f565e" opacity=".5"/>
+<g fill="#c9a979"><circle cx="760" cy="680" r="6"/><circle cx="880" cy="740" r="5"/><circle cx="1010" cy="700" r="7"/><circle cx="1120" cy="760" r="5"/><circle cx="700" cy="770" r="4"/></g>
+<rect x="0" y="612" width="1200" height="12" fill="#8bc65a"/>
+</svg>

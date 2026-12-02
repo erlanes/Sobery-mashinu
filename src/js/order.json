@@ -1,0 +1,31 @@
+{
+ "scripts": [
+  "data/levels.js",
+  "audio/synth.js",
+  "audio/voice.js",
+  "game/scene.js",
+  "game/drag.js",
+  "audio/clips.js",
+  "game/tray.js",
+  "audio/music.js",
+  "game/win.js",
+  "game/hint.js",
+  "finales/drive.js",
+  "finales/stage.js",
+  "finales/roller.js",
+  "finales/ramps.js",
+  "finales/shark.js",
+  "finales/bull.js",
+  "finales/tractor.js",
+  "finales/truck.js",
+  "finales/water.js",
+  "finales/dog.js",
+  "finales/index.js",
+  "audio/fx.js",
+  "game/wheels.js",
+  "ui/intro.js",
+  "finales/spray.js",
+  "main.js",
+  "ui/menu.js"
+ ]
+}

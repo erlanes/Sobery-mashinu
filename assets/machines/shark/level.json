@@ -1,0 +1,161 @@
+{
+ "color": "#e9c27a",
+ "title": "Собери Акулу",
+ "act": "shark",
+ "slots": {
+  "frame": {
+   "type": "frame",
+   "name": "Рама"
+  },
+  "wheelR": {
+   "type": "mwheel",
+   "name": "Колесо"
+  },
+  "wheelF": {
+   "type": "mwheel",
+   "name": "Колесо"
+  },
+  "shockL": {
+   "type": "shock",
+   "name": "Амортизатор",
+   "after": "frame"
+  },
+  "shockR": {
+   "type": "shock",
+   "name": "Амортизатор",
+   "after": "frame"
+  },
+  "exh": {
+   "type": "exh",
+   "name": "Выхлоп",
+   "after": "frame"
+  },
+  "body": {
+   "type": "shark",
+   "name": "Акула"
+  },
+  "fin": {
+   "type": "fin",
+   "name": "Плавник",
+   "after": "body"
+  },
+  "tail": {
+   "type": "stail",
+   "name": "Хвост",
+   "after": "body"
+  },
+  "win": {
+   "type": "swin",
+   "name": "Стекло",
+   "after": "body"
+  },
+  "pec": {
+   "type": "pec",
+   "name": "Плавник",
+   "after": "body"
+  }
+ },
+ "parts": [
+  {
+   "id": "sframe",
+   "type": "frame",
+   "name": "Рама",
+   "scene": "frame"
+  },
+  {
+   "id": "swheel1",
+   "type": "mwheel",
+   "name": "Колесо",
+   "scene": "wheelR",
+   "tray": 0.8
+  },
+  {
+   "id": "swheel2",
+   "type": "mwheel",
+   "name": "Колесо",
+   "scene": "wheelF",
+   "tray": 0.8
+  },
+  {
+   "id": "shock1",
+   "type": "shock",
+   "name": "Амортизатор",
+   "scene": "shockL",
+   "tray": 0.8
+  },
+  {
+   "id": "shock2",
+   "type": "shock",
+   "name": "Амортизатор",
+   "scene": "shockR",
+   "tray": 0.8
+  },
+  {
+   "id": "exh",
+   "type": "exh",
+   "name": "Выхлоп",
+   "scene": "exh",
+   "tray": 0.75
+  },
+  {
+   "id": "shark",
+   "type": "shark",
+   "name": "Акула",
+   "scene": "body"
+  },
+  {
+   "id": "fin",
+   "type": "fin",
+   "name": "Плавник",
+   "scene": "fin",
+   "tray": 0.75
+  },
+  {
+   "id": "stail",
+   "type": "stail",
+   "name": "Хвост",
+   "scene": "tail",
+   "tray": 0.75
+  },
+  {
+   "id": "swin",
+   "type": "swin",
+   "name": "Стекло",
+   "scene": "win",
+   "tray": 0.7
+  },
+  {
+   "id": "pec",
+   "type": "pec",
+   "name": "Плавник",
+   "scene": "pec",
+   "tray": 0.7
+  }
+ ],
+ "wrong": {
+  "allExcept": [
+   "spring",
+   "tail",
+   "muffler",
+   "wing"
+  ]
+ },
+ "wrongN": 6,
+ "far": {},
+ "phrases": {
+  "intro": [
+   "introMonster"
+  ],
+  "win2": [
+   "winShark"
+  ],
+  "no": [
+   "no1",
+   "no2",
+   "no3",
+   "noA",
+   "noB",
+   "noC"
+  ]
+ }
+}

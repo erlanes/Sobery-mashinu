@@ -1,0 +1,190 @@
+{
+ "static": {},
+ "slots": {
+  "frame": {
+   "art": "<image href=\"@file:img/slots-frame-art_1.png\" x=\"73.8\" y=\"184.0\" width=\"622.1\" height=\"200.9\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-frame-ghost_1.png\" x=\"73.8\" y=\"184.0\" width=\"622.1\" height=\"200.9\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    73.84999999999968,
+    184.0,
+    622.0500000000002,
+    200.85000000000005
+   ],
+   "png": "@file:img/slots-frame-png.png"
+  },
+  "shockL": {
+   "art": "<image href=\"@file:img/slots-shockL-art_1.png\" x=\"543.7\" y=\"164.8\" width=\"103.5\" height=\"171.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-shockL-ghost_1.png\" x=\"543.7\" y=\"164.8\" width=\"103.5\" height=\"171.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    543.7249999999999,
+    164.8,
+    103.5,
+    171.0
+   ],
+   "png": "@file:img/slots-shockL-png.png"
+  },
+  "shockR": {
+   "art": "<image href=\"@file:img/slots-shockR-art_1.png\" x=\"136.2\" y=\"153.0\" width=\"64.5\" height=\"183.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-shockR-ghost_1.png\" x=\"136.2\" y=\"153.0\" width=\"64.5\" height=\"183.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    136.17499999999973,
+    152.95000000000005,
+    64.5,
+    183.0
+   ],
+   "png": "@file:img/slots-shockR-png.png"
+  },
+  "wheelR": {
+   "art": "<image href=\"@file:img/slots-wheelR-art_1.png\" x=\"472.7\" y=\"250.0\" width=\"291.2\" height=\"287.3\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-wheelR-ghost_1.png\" x=\"472.7\" y=\"250.0\" width=\"291.2\" height=\"287.3\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    472.7,
+    250.0,
+    291.1999999999999,
+    287.29999999999984
+   ],
+   "png": "@file:img/slots-wheelR-png.png"
+  },
+  "wheelF": {
+   "art": "<image href=\"@file:img/slots-wheelF-art_1.png\" x=\"0.0\" y=\"252.0\" width=\"289.9\" height=\"286.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-wheelF-ghost_1.png\" x=\"0.0\" y=\"252.0\" width=\"289.9\" height=\"286.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    0.0,
+    252.0,
+    289.89999999999986,
+    285.9999999999999
+   ],
+   "png": "@file:img/slots-wheelF-png.png"
+  },
+  "horns": {
+   "art": "<image href=\"@file:img/slots-horns-art_1.png\" x=\"333.0\" y=\"0.0\" width=\"214.9\" height=\"132.2\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-horns-ghost_1.png\" x=\"333.0\" y=\"0.0\" width=\"214.9\" height=\"132.2\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    333.0099999999999,
+    0,
+    214.89,
+    132.24
+   ],
+   "png": "@file:img/slots-horns-png.png"
+  },
+  "win": {
+   "art": "<image href=\"@file:img/slots-win-art_1.png\" x=\"328.8\" y=\"47.2\" width=\"199.9\" height=\"97.4\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-win-ghost_1.png\" x=\"328.8\" y=\"47.2\" width=\"199.9\" height=\"97.4\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    328.82499999999976,
+    47.225,
+    199.87500000000006,
+    97.37500000000003
+   ],
+   "png": "@file:img/slots-win-png.png"
+  },
+  "body": {
+   "art": "<image href=\"@file:img/slots-body-art_1.png\" x=\"10.0\" y=\"38.0\" width=\"731.9\" height=\"213.2\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-body-ghost_1.png\" x=\"10.0\" y=\"38.0\" width=\"731.9\" height=\"213.2\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    10.049999999999613,
+    38.0,
+    731.8500000000003,
+    213.20000000000007
+   ],
+   "png": "@file:img/slots-body-png.png"
+  },
+  "gate": {
+   "art": "<image href=\"@file:img/slots-gate-art_1.png\" x=\"5.9\" y=\"99.5\" width=\"116.9\" height=\"55.4\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-gate-ghost_1.png\" x=\"5.9\" y=\"99.5\" width=\"116.9\" height=\"55.4\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    5.9499999999995765,
+    99.50000000000003,
+    116.85000000000004,
+    55.35000000000002
+   ],
+   "png": "@file:img/slots-gate-png.png"
+  },
+  "sticker": {
+   "art": "<image href=\"@file:img/slots-sticker-art_1.png\" x=\"118.7\" y=\"108.7\" width=\"139.4\" height=\"87.1\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-sticker-ghost_1.png\" x=\"118.7\" y=\"108.7\" width=\"139.4\" height=\"87.1\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    118.69999999999965,
+    108.72500000000002,
+    139.40000000000003,
+    87.12500000000003
+   ],
+   "png": "@file:img/slots-sticker-png.png"
+  }
+ },
+ "order": [
+  [
+   "slot",
+   "frame"
+  ],
+  [
+   "slot",
+   "shockL"
+  ],
+  [
+   "slot",
+   "shockR"
+  ],
+  [
+   "slot",
+   "wheelR"
+  ],
+  [
+   "slot",
+   "wheelF"
+  ],
+  [
+   "slot",
+   "horns"
+  ],
+  [
+   "slot",
+   "win"
+  ],
+  [
+   "slot",
+   "body"
+  ],
+  [
+   "slot",
+   "gate"
+  ],
+  [
+   "slot",
+   "sticker"
+  ]
+ ],
+ "view": [
+  -12,
+  -10,
+  787.8999999999999,
+  557.9999999999999
+ ],
+ "final": "<image href=\"@file:img/final_1.png\" x=\"0.0\" y=\"0.0\" width=\"763.9\" height=\"538.0\" preserveAspectRatio=\"none\" class=\"final\"/>",
+ "spin": [
+  {
+   "cx": 618.3,
+   "cy": 393.6499999999999,
+   "k": 1.0135746606334843,
+   "r": 137.9039999999999,
+   "x": 472.7,
+   "y": 250.0,
+   "w": 291.1999999999999,
+   "h": 287.29999999999984,
+   "sp": "@file:img/spin-0-sp.png",
+   "oc": "@file:img/spin-0-oc.png"
+  },
+  {
+   "cx": 144.94999999999993,
+   "cy": 394.99999999999994,
+   "k": 1.0136363636363637,
+   "r": 137.27999999999994,
+   "x": 0.0,
+   "y": 252.0,
+   "w": 289.89999999999986,
+   "h": 285.9999999999999,
+   "sp": "@file:img/spin-1-sp.png",
+   "oc": "@file:img/spin-1-oc.png"
+  }
+ ]
+}

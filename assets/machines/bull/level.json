@@ -1,0 +1,147 @@
+{
+ "color": "#d9a066",
+ "title": "Собери Бычка",
+ "act": "bull",
+ "slots": {
+  "frame": {
+   "type": "bframe",
+   "name": "Рама"
+  },
+  "wheelR": {
+   "type": "bwheel",
+   "name": "Колесо"
+  },
+  "wheelF": {
+   "type": "bwheel",
+   "name": "Колесо"
+  },
+  "shockL": {
+   "type": "bshock",
+   "name": "Амортизатор",
+   "after": "frame"
+  },
+  "shockR": {
+   "type": "bshock",
+   "name": "Амортизатор",
+   "after": "frame"
+  },
+  "body": {
+   "type": "bbody",
+   "name": "Кузов"
+  },
+  "horns": {
+   "type": "horns",
+   "name": "Рога",
+   "after": "body"
+  },
+  "win": {
+   "type": "bwin",
+   "name": "Стекло",
+   "after": "body"
+  },
+  "gate": {
+   "type": "gate",
+   "name": "Задний борт",
+   "after": "body"
+  },
+  "sticker": {
+   "type": "sticker",
+   "name": "Наклейка",
+   "after": "body"
+  }
+ },
+ "parts": [
+  {
+   "id": "bframe",
+   "type": "bframe",
+   "name": "Рама",
+   "scene": "frame"
+  },
+  {
+   "id": "bwheel1",
+   "type": "bwheel",
+   "name": "Колесо",
+   "scene": "wheelR",
+   "tray": 0.8
+  },
+  {
+   "id": "bwheel2",
+   "type": "bwheel",
+   "name": "Колесо",
+   "scene": "wheelF",
+   "tray": 0.8
+  },
+  {
+   "id": "bshock1",
+   "type": "bshock",
+   "name": "Амортизатор",
+   "scene": "shockL",
+   "tray": 0.8
+  },
+  {
+   "id": "bshock2",
+   "type": "bshock",
+   "name": "Амортизатор",
+   "scene": "shockR",
+   "tray": 0.8
+  },
+  {
+   "id": "bbody",
+   "type": "bbody",
+   "name": "Кузов",
+   "scene": "body"
+  },
+  {
+   "id": "horns",
+   "type": "horns",
+   "name": "Рога",
+   "scene": "horns",
+   "tray": 0.8
+  },
+  {
+   "id": "bwin",
+   "type": "bwin",
+   "name": "Стекло",
+   "scene": "win",
+   "tray": 0.7
+  },
+  {
+   "id": "gate",
+   "type": "gate",
+   "name": "Задний борт",
+   "scene": "gate",
+   "tray": 0.75
+  },
+  {
+   "id": "sticker",
+   "type": "sticker",
+   "name": "Наклейка",
+   "scene": "sticker",
+   "tray": 0.7
+  }
+ ],
+ "wrong": {
+  "allExcept": [
+   "spring",
+   "bumper"
+  ]
+ },
+ "wrongN": 6,
+ "far": {},
+ "phrases": {
+  "intro": [
+   "introMonster"
+  ],
+  "win2": [
+   "winBull"
+  ],
+  "no": [
+   "no1",
+   "no2",
+   "no3",
+   "noA",
+   "noB",
+   "noC"
+  ]
+ }
+}

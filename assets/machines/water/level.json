@@ -1,0 +1,103 @@
+{
+ "color": "#6d7680",
+ "title": "Собери поливалку",
+ "act": "water",
+ "slots": {
+  "wheelR": {
+   "type": "wheel",
+   "name": "Колесо"
+  },
+  "wheelF": {
+   "type": "wheel",
+   "name": "Колесо"
+  },
+  "tank": {
+   "type": "tank",
+   "name": "Цистерна"
+  },
+  "cab": {
+   "type": "cab",
+   "name": "Кабина",
+   "with": "bow"
+  },
+  "nozL": {
+   "type": "noz",
+   "name": "Форсунки",
+   "with": "nozR"
+  }
+ },
+ "parts": [
+  {
+   "id": "wheel1",
+   "type": "wheel",
+   "name": "Колесо",
+   "scene": "wheelR",
+   "tray": 0.8
+  },
+  {
+   "id": "wheel2",
+   "type": "wheel",
+   "name": "Колесо",
+   "scene": "wheelF",
+   "tray": 0.8
+  },
+  {
+   "id": "tcab",
+   "type": "cab",
+   "name": "Кабина",
+   "scene": "cab"
+  },
+  {
+   "id": "tank",
+   "type": "tank",
+   "name": "Цистерна",
+   "scene": "tank"
+  },
+  {
+   "id": "noz1",
+   "type": "noz",
+   "name": "Форсунки",
+   "scene": "nozL",
+   "tray": 0.8
+  }
+ ],
+ "wrong": {
+  "allExcept": [
+   "hose"
+  ]
+ },
+ "wrongN": 8,
+ "far": {},
+ "hideUntil": {
+  "fender": "wheelR"
+ },
+ "spray": [
+  [
+   680,
+   426
+  ],
+  [
+   769,
+   416
+  ]
+ ],
+ "ground": 494,
+ "zoom": 1.14,
+ "phrases": {
+  "intro": [
+   "introWater"
+  ],
+  "win2": [
+   "winWater"
+  ],
+  "no": [
+   "no1",
+   "no2",
+   "no3",
+   "noWater",
+   "noA",
+   "noB",
+   "noC"
+  ]
+ }
+}
