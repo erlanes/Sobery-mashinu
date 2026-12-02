@@ -37,7 +37,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 #tray::-webkit-scrollbar{display:none}
 @media (orientation:portrait){#tray{height:20%}}
 #tray.won .item{transition:opacity .6s,transform .6s;opacity:0;transform:scale(.3)}
-.item{flex:0 0 auto;position:relative;border-radius:20px;background:#fffbe9;box-shadow:0 4px 0 #c9b98a,0 6px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;touch-action:pan-x;transition:transform .15s}
+.item{flex:0 0 auto;position:relative;border-radius:20px;background:#fffbe9;box-shadow:0 4px 0 #c9b98a,0 6px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;touch-action:none;transition:transform .15s}
 .item:first-child{margin-left:auto}.item:last-child{margin-right:auto}
 .item img{max-width:84%;max-height:84%}
 .item.hidden{visibility:hidden}
@@ -131,6 +131,7 @@ body.short .item{border-radius:14px}
 body.short #label{font-size:clamp(22px,9vh,44px);top:6px}
 body.short #mute,body.short #home{width:44px;height:44px;top:6px}
 .tarr{position:fixed;z-index:48;display:none;border-radius:50%;border:4px solid #fff;background:#1d3c8f;color:#fff;font:900 44px/1 Rubik,system-ui,sans-serif;padding:0 0 4px;box-shadow:0 4px 8px rgba(0,0,0,.35);cursor:pointer;align-items:center;justify-content:center}
-@media (hover:hover) and (pointer:fine){ .tarr.on{display:flex} #tray{cursor:grab} }
+.tarr.on{display:flex}
+@media (hover:hover) and (pointer:fine){ #tray{cursor:grab} }
 #spray{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
