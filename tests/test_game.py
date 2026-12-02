@@ -145,6 +145,7 @@ def test_finale(game, i, machine):
     g = game(); g.js('loadFx()'); g.wait(1200)
     g.js("window._fx = []; const pf = playFx; playFx = (n, v) => { _fx.push(n); return pf(n, v); }")
     g.open_level(i); g.finish_level(); g.wait(4800)
+    vb = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
     g.js('_fx = []; act()'); g.wait(500)
     assert g.js('driving'), 'the show did not start'
     for _ in range(60):
@@ -154,6 +155,32 @@ def test_finale(game, i, machine):
     fx = g.js('_fx')
     assert fx.count('honk') == 1 and fx[-1] == 'honk', fx
     assert g.js("stage.style.transform === '' && stage.style.opacity === '' && fxl.innerHTML === ''"), 'the stage was not tidied up'
+    g.wait(800)   # the camera zooms back in
+    assert g.js("document.querySelector('#bg svg').getAttribute('viewBox')") == vb, 'the background did not come back'
+
+@pytest.mark.parametrize('size', [(1180, 820), (390, 844), (844, 390)])
+def test_roller_camera_follows(game, size):
+    """roller: the camera follows the roller near the edge of the screen — the background slides, the new road stays
+    solid and floats out of the picture on the left, never fades; «home» in the middle puts everything back (#25)"""
+    g = game(size=size); g.open_level(MACHINES.index('roller')); g.finish_level(); g.wait(4800)
+    vb = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
+    g.js('act()'); panned = left_out = False
+    for _ in range(80):
+        g.wait(250)
+        s = g.js("""(() => { const r = document.querySelector('.asph'), t = topEl.getBoundingClientRect(), q = stage.getBoundingClientRect();
+            return {off: bgOff, road: r ? {o: [r, r.parentNode, r.parentNode.parentNode].map(e => getComputedStyle(e).opacity).join(), a: r.getAnimations().length + r.parentNode.getAnimations().length,
+                    left: r.getBoundingClientRect().left} : null, inside: q.top >= t.top - 1 && q.bottom <= t.bottom + 1}; })()""")
+        assert s['inside'], f'the roller left the picture at the top or bottom: {s}'
+        if s['road']:
+            assert s['road']['o'] == '1,1,1' and s['road']['a'] == 0, f'the road fades: {s}'
+            if s['off'] > 0: panned = True
+            if s['road']['left'] < 0: left_out = True
+        if panned and left_out: break
+    assert panned, 'the background did not slide while the roller paved'
+    assert left_out, 'the road did not float out of the picture on the left'
+    g.js('stopDrive()'); g.wait(100)
+    assert g.js("bgOff === 0 && fxl.innerHTML === '' && stage.style.transform === '' && camK === 1"), 'home did not tidy up'
+    assert g.js("document.querySelector('#bg svg').getAttribute('viewBox')") == vb, 'the background did not come back'
 
 def test_truck_body_lifts_without_a_jump(game):
     """the dump body that lifts in the finale is cut out of the finished picture: putting it in changes nothing
