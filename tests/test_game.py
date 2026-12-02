@@ -154,3 +154,32 @@ def test_finale(game, i, machine):
     fx = g.js('_fx')
     assert fx.count('honk') == 1 and fx[-1] == 'honk', fx
     assert g.js("stage.style.transform === '' && stage.style.opacity === '' && fxl.innerHTML === ''"), 'the stage was not tidied up'
+
+def test_truck_body_lifts_without_a_jump(game):
+    """the dump body that lifts in the finale is cut out of the finished picture: putting it in changes nothing
+    on screen; «home» in the middle of the lift takes it out and puts the whole picture back (#14)"""
+    from io import BytesIO
+    from PIL import Image, ImageChops, ImageStat
+    g = game(); g.open_level(MACHINES.index('truck')); g.finish_level(); g.wait(4800)
+    g.js('hideHand()')   # the pointing hand must not come up between the shots
+    shot = lambda: Image.open(BytesIO(g.page.locator('#stage').screenshot())).convert('RGB')
+    def diff(x, y): return sum(ImageStat.Stat(ImageChops.difference(x, y)).mean) / 3
+    before = shot(); g.wait(300); again = shot()
+    g.js('window._rig = dumpRig(); 0'); g.wait(400)
+    rigged = shot()
+    g.js('_rig.done(); delete window._rig; 0'); g.wait(300)
+    # measured: still 0.01, rigged 0.55 (WebP), the old switch to the separate parts 13.5
+    assert diff(before, again) < .2, 'the finished truck is not standing still'
+    assert diff(before, rigged) < 1, f'the picture changes when the dump body is cut out: {diff(before, rigged):.2f}'
+    assert diff(before, shot()) < .2, 'the picture is not the same after the rig is taken out'
+    # the finale itself: «home» while the body is up
+    kids = g.js("stage.querySelector('svg').children.length")
+    href = g.js("stage.querySelector('svg image.final').getAttribute('href')")
+    g.js('act()'); g.wait(1500)
+    assert g.js('!!window._actRig'), 'the body is not lifted from the cut-out picture'
+    assert g.js("stage.querySelector('svg image.final').getAttribute('href')") != href
+    g.js('stopDrive()'); g.wait(100)
+    assert g.js('window._actRig') is None
+    assert g.js("stage.querySelector('svg').children.length") == kids, 'the dump body was left on the stage'
+    assert g.js("stage.querySelector('svg image.final').getAttribute('href')") == href, 'the whole picture was not put back'
+    assert g.js('camK') == 1, 'the camera did not come back'

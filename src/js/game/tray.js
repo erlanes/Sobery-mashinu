@@ -118,11 +118,6 @@ function showFinal(){
   const svg = stage.querySelector('svg');
   [...svg.children].forEach(n=>{ if(!n.classList.contains('final')){ if(n.dataset.pd === undefined) n.dataset.pd = n.style.display; n.style.display='none'; } else { n.style.display=''; n.style.opacity='1'; } });
 }
-// the finished machine as separate parts again (so one part can move: the dump body, the backhoe)
-function showParts(){
-  const svg = stage.querySelector('svg');
-  [...svg.children].forEach(n=>{ if(n.classList.contains('final')) n.style.display='none'; else n.style.display = n.dataset.pd || ''; });
-}
 function success(k){
   hideLabel(900);
   const {el, d} = drag; drag.busy = true;

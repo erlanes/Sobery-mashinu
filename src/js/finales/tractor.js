@@ -13,8 +13,8 @@ function hoeRig(){   // the backhoe of the finished picture, in three jointed pa
     set(a, bb, c){ this.a=a; this.b=bb; this.c=c; const tA = J(H.J0,a), tB = tA+' '+J(H.J1,bb), tC = tB+' '+J(H.J2,c);
       gA.setAttribute('transform', tA); gB.setAttribute('transform', tB); gC.setAttribute('transform', tC); },
     pt(p, a=this.a, bb=this.b, c=this.c){ return rot(rot(rot(p, H.J2, c), H.J1, bb), H.J0, a); },   // where a bucket point is now (view coords)
-    done(){ gA.remove(); gB.remove(); gC.remove(); fin.setAttribute('href', href); window._hoeRig = null; } };
-  window._hoeRig = rig;
+    done(){ gA.remove(); gB.remove(); gC.remove(); fin.setAttribute('href', href); if(window._actRig === rig) window._actRig = null; } };
+  window._actRig = rig;
   return rig;
 }
 // reach: teeth on the ground; dig: teeth deep in the pit; scoop: curled up full; lift: straight up out of the pit;
