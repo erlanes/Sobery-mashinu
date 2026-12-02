@@ -13,14 +13,15 @@ function arrows(){
   tarrL.classList.toggle('on', on && tray.scrollLeft > 4); tarrR.classList.toggle('on', on && tray.scrollLeft < max - 4);
 }
 tray.addEventListener('scroll', arrows, {passive:true}); setInterval(arrows, 500);
+let HOLD_MS = 150, TAP_R = 36;   // a still finger picks the part up after HOLD_MS; let go within TAP_R px of the touch = a tap
 function pend(e, d){
   if(drag || pending || !d.isConnected) return;
   pending = {d, id:e.pointerId, x:e.clientX, y:e.clientY, last:e};
   d.classList.add('press');
-  pending.t = setTimeout(()=>{ if(pending){ const p = pending; clearPend(); startDrag(p.last, p.d, false); } }, 150);   // a still finger: pick it up soon
+  pending.t = setTimeout(()=>{ if(pending){ const p = pending; clearPend(); startDrag(p.last, p.d, p.x, p.y); } }, HOLD_MS);
 }
 function clearPend(){ if(pending){ clearTimeout(pending.t); pending.d.classList.remove('press'); pending = null; } }
-function startDrag(e, d, moved){
+function startDrag(e, d, sx, sy){
   if(drag || !d.isConnected) return;
   if(e.cancelable) e.preventDefault(); audio(); sndPick(); showLabel(labelFor(d._it)); playVoice(d._it.id);
   let [w,h] = sceneSize(d._it);
@@ -28,7 +29,7 @@ function startDrag(e, d, moved){
   const el = document.createElement('div'); el.id='drag'; addImg(el, d._it.img, '');
   document.body.appendChild(el);
   const lift = Math.min(h*.45, 70);
-  drag = {d, el, w, h, lift, id:e.pointerId, x:e.clientX, y:e.clientY, sx:e.clientX, sy:e.clientY, moved};
+  drag = {d, el, w, h, lift, id:e.pointerId, x:e.clientX, y:e.clientY, sx, sy};
   const tr = d.getBoundingClientRect();
   drag.home = {x:tr.left+tr.width/2, y:tr.top+tr.height/2, w:tr.width*.84, h:tr.height*.84};
   place(el, e.clientX, e.clientY - lift, w, h);
@@ -52,26 +53,26 @@ function place(el, cx, cy, w, h){ Object.assign(el.style,{left:(cx-w/2)+'px', to
 addEventListener('pointermove', e=>{
   if(pending && e.pointerId===pending.id){
     pending.last = e;
-    if(Math.hypot(e.clientX-pending.x, e.clientY-pending.y) > 10){ const p = pending; clearPend(); startDrag(e, p.d, true); }   // any direction picks the part up
+    if(Math.hypot(e.clientX-pending.x, e.clientY-pending.y) > 10){ const p = pending; clearPend(); startDrag(e, p.d, p.x, p.y); }   // any direction picks the part up
     return;
   }
   if(mscroll && e.pointerId===mscroll.id){ tray.scrollLeft = mscroll.s0 - (e.clientX - mscroll.x0); return;
   }
   if(!drag || e.pointerId!==drag.id || drag.busy) return;
   e.preventDefault(); drag.x=e.clientX; drag.y=e.clientY;
-  if(!drag.moved && Math.hypot(drag.x-drag.sx, drag.y-drag.sy) > 12) drag.moved = true;
   place(drag.el, e.clientX, e.clientY-drag.lift, drag.w, drag.h);
 }, {passive:false});
 addEventListener('pointerup', e=>{
   mscroll = null;
   if(pending && e.pointerId===pending.id){   // a quick tap: in easy mode the part goes to its place
     const p = pending; clearPend(); const k = easyMode && easySlot(p.d._it);
-    if(k){ startDrag(e, p.d, false); if(drag) autoPlace(k); }
+    if(k){ startDrag(e, p.d, p.x, p.y); if(drag) autoPlace(k); }
     return;
   }
   if(drag && e.pointerId===drag.id && !drag.busy){
-    const k = easyMode && !drag.moved && easySlot(drag.d._it);   // pressed and let go on the spot
-    if(k) autoPlace(k); else if(easyMode && !drag.moved) goHome(false); else drop();
+    if(Math.hypot(e.clientX-drag.sx, e.clientY-drag.sy) > TAP_R) return drop();
+    const k = easyMode && easySlot(drag.d._it);   // pressed (a slow or shaky tap) and let go on the spot: easy mode places it, otherwise it just goes back
+    if(k) autoPlace(k); else goHome(false);
   }
 });
 addEventListener('pointercancel', e=>{ if(pending && e.pointerId===pending.id) clearPend(); if(drag && e.pointerId===drag.id && !drag.busy) goHome(false); });

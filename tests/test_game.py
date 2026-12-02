@@ -38,6 +38,7 @@ def test_drag_parts_onto_the_tractor(game, size):
     """real touch drags: the finger first goes up, sideways, down or slantwise — the part is picked up anyway;
     every tractor part dropped on its place, then the win"""
     g = game(size=size); g.open_level(0); touch = touch_screen(g)
+    g.js('HOLD_MS = 60000')   # the move itself must pick the part up, not the hold timer
     ways = [(0, -1), (1, 0), (-1, 0), (1, 1), (-1, 1), (0, 1), (-1, -1)]
     for part, (wx, wy) in zip(TRACTOR, ways):
         sx, sy = part_center(g, part)
@@ -90,9 +91,25 @@ def test_easy_tap_places_parts(game):
         sx, sy = part_center(g, part)
         touch('touchStart', sx, sy)
         if n == 3: g.wait(400)   # a slow press, let go on the spot
+        if n == 5:   # a shaky press: the finger slides a little
+            for i in range(1, 6): touch('touchMove', sx + 4*i, sy + 2*i); g.wait(16)
         touch('touchEnd'); g.wait(1800)
         assert g.js('Object.keys(filled).length') == n, f'{part} was not placed by a tap'
     g.wait(800); assert g.js("stage.classList.contains('done')")
+
+@pytest.mark.parametrize('size', [(844, 390), (390, 844)])
+def test_slow_press_in_normal_mode_does_nothing(game, size):
+    """normal mode: a slow press let go on the spot puts the part back — no red cross, nothing placed by itself"""
+    g = game(size=size); touch = touch_screen(g)
+    for i in range(len(MACHINES)):
+        if i: g.js("home.click()"); g.wait(600)
+        g.open_level(i)
+        g.js("window._marks = 0; if(!window._mark0){ window._mark0 = mark; mark = (...a) => { _marks++; return _mark0(...a); }; } 0")
+        for part in g.js('L.parts.map(p => p.id)'):
+            sx, sy = part_center(g, part)
+            touch('touchStart', sx, sy); g.wait(300)
+            touch('touchMove', sx + 6, sy - 5); touch('touchEnd'); g.wait(500)
+        assert g.js('Object.keys(filled).length') == 0 and g.js('_marks') == 0, f'level {i}: a slow press placed a part or showed a mark'
 
 def test_mouse_picks_a_part_sideways(game):
     """computer: dragging a part sideways picks it up; dragging the strip itself scrolls it"""
