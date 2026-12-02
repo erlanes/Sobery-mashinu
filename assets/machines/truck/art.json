@@ -136,5 +136,20 @@
  "hinge": [
   106.1,
   286.2
- ]
+ ],
+ "dump": {
+  "body": "@file:img/dump-body.png",
+  "base": "@file:img/dump-base.png",
+  "under": "@file:img/dump-under.png",
+  "bbox": [
+   0.0,
+   0.0,
+   730.0,
+   491.0
+  ],
+  "tip": [
+   527.5,
+   14.1
+  ]
+ }
 }

@@ -5,3 +5,5 @@ pytest
 playwright
 # picture generation (tools/images/generate.py); not needed for the build or tests
 openai
+# cutting the dump truck body out of its picture (tools/images/cut_truck_dump.py); not needed for the build or tests
+numpy
