@@ -1,4 +1,4 @@
-// ---------- the parts strip scrolls with a swipe on its background, the arrows or the mouse wheel; a part is picked up by a move in any direction ----------
+// ---------- the parts strip scrolls with a sideways swipe (also over the parts), the arrows or the mouse wheel; a part is picked up by a move up, down or slantwise, or after a short hold in any direction ----------
 tray.addEventListener('pointerdown', e=>{ if(e.pointerType==='mouse' && !e.target.closest('.item')) mscroll = {id:e.pointerId, x0:e.clientX, s0:tray.scrollLeft}; });
 tray.addEventListener('wheel', e=>{ const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if(!d) return; e.preventDefault(); tray.scrollLeft += d; }, {passive:false});
 document.body.insertAdjacentHTML('beforeend', '<button class="tarr" id="tarrL" aria-label="Назад">‹</button><button class="tarr" id="tarrR" aria-label="Вперёд">›</button>');
@@ -16,7 +16,7 @@ tray.addEventListener('scroll', arrows, {passive:true}); setInterval(arrows, 500
 let HOLD_MS = 150, TAP_R = 36;   // a still finger picks the part up after HOLD_MS; let go within TAP_R px of the touch = a tap
 function pend(e, d){
   if(drag || pending || !d.isConnected) return;
-  pending = {d, id:e.pointerId, x:e.clientX, y:e.clientY, last:e};
+  pending = {d, id:e.pointerId, x:e.clientX, y:e.clientY, last:e, mouse:e.pointerType === 'mouse'};
   d.classList.add('press');
   pending.t = setTimeout(()=>{ if(pending){ const p = pending; clearPend(); startDrag(p.last, p.d, p.x, p.y); } }, HOLD_MS);
 }
@@ -53,7 +53,13 @@ function place(el, cx, cy, w, h){ Object.assign(el.style,{left:(cx-w/2)+'px', to
 addEventListener('pointermove', e=>{
   if(pending && e.pointerId===pending.id){
     pending.last = e;
-    if(Math.hypot(e.clientX-pending.x, e.clientY-pending.y) > 10){ const p = pending; clearPend(); startDrag(e, p.d, p.x, p.y); }   // any direction picks the part up
+    const dx = e.clientX-pending.x, dy = e.clientY-pending.y;
+    if(Math.hypot(dx,dy) > 10){
+      const p = pending;
+      if(Math.abs(dy) >= Math.abs(dx)*0.7){ clearPend(); startDrag(e, p.d, p.x, p.y); }   // up, down or slantwise: pick the part up
+      else if(p.mouse){ clearPend(); mscroll = {id:e.pointerId, x0:p.x, s0:tray.scrollLeft}; }   // mouse sideways: scroll the strip
+      else { clearTimeout(p.t); p.t = 0; p.d.classList.remove('press'); }   // finger sideways: the browser scrolls the strip (pointercancel); a short slide is still a tap
+    }
     return;
   }
   if(mscroll && e.pointerId===mscroll.id){ tray.scrollLeft = mscroll.s0 - (e.clientX - mscroll.x0); return;
@@ -65,7 +71,7 @@ addEventListener('pointermove', e=>{
 addEventListener('pointerup', e=>{
   mscroll = null;
   if(pending && e.pointerId===pending.id){   // a quick tap: in easy mode the part goes to its place
-    const p = pending; clearPend(); const k = easyMode && easySlot(p.d._it);
+    const p = pending; clearPend(); const k = easyMode && Math.hypot(e.clientX-p.x, e.clientY-p.y) <= TAP_R && easySlot(p.d._it);
     if(k){ startDrag(e, p.d, p.x, p.y); if(drag) autoPlace(k); }
     return;
   }
