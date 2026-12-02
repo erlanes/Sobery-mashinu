@@ -70,10 +70,11 @@ function wideBg(svg){   // the scene plus its mirror image on both sides (withou
   const mir = m[2].replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/<g transform="translate\([^)]*\)">\s*<g stroke="#ffd54f"[\s\S]*?<\/g>\s*<circle[^>]*\/>\s*<\/g>/, '');
   return m[1] + m[2] + '<g transform="translate(1 0) scale(-1 1)">' + mir + '</g><g transform="translate(2399 0) scale(-1 1)">' + mir + '</g></svg>';
 }
+var bgOff = 0;   // the background slid sideways during a show (its 1200x800 units; a finale sets it with bgPan)
 function fitBg(){   // wide screens: show the whole height of the scene and fill the sides with its mirror image
   const b = document.getElementById('bg'), sv = b && b.querySelector('svg'); if(!sv || !b.clientHeight) return;
   const a = b.clientWidth / b.clientHeight, w = Math.min(3600, 800*a);
-  sv.setAttribute('viewBox', a > 1.5 ? `${600 - w/2} 0 ${w} 800` : '0 0 1200 800');
+  sv.setAttribute('viewBox', a > 1.5 ? `${600 - w/2 + bgOff} 0 ${w} 800` : `${bgOff} 0 1200 800`);
 }
 function layout(){ setShort(); fitBg(); layoutStage(); layoutTray(); }
 document.addEventListener('touchmove', e=>{ if(drag) e.preventDefault(); }, {passive:false});
