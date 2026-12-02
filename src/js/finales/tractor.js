@@ -60,25 +60,25 @@ async function actTractor(){
   let cur = HOE.rest; const idle = sfxLoop('idle', .6);   // the engine purrs while it digs
   for(let i=0;i<2;i++){
     sfx('hoe', .8, ()=>tone(200, 0, .5, 'sawtooth', .04, 260));
-    if(!await go(cur, HOE.reach, 650)) return;
+    if(!await go(cur, HOE.reach, 500)) return;
     sfx('scrape', .9, ()=>noise(0, .45, .25, 500, .8));
     // the teeth bite into the ground and drag back: the pit opens (deeper the second time)
-    if(!await go(HOE.reach, HOE.dig, 650, ease, v=>{ const p = i*.6 + v*(i ? .4 : .6); pit.style.transform = `scale(${.4+.6*p},${p})`; })) return;
+    if(!await go(HOE.reach, HOE.dig, 500, ease, v=>{ const p = i*.6 + v*(i ? .4 : .6); pit.style.transform = `scale(${.4+.6*p},${p})`; })) return;
     { const t = rig.pt(H.tip); clods(fx(t[0]), g.gy, 3, pw*.5); }
     // then the bucket curls up, full of earth
     rig.dirt.removeAttribute('transform');
-    if(!await go(HOE.dig, HOE.scoop, 600, ease, v=>{ rig.dirt.style.opacity = clamp(v*2, 0, 1); })) return;
+    if(!await go(HOE.dig, HOE.scoop, 450, ease, v=>{ rig.dirt.style.opacity = clamp(v*2, 0, 1); })) return;
     { const t = rig.pt(H.tip); clods(fx(t[0]), g.gy - ph*.1, 4, pw*.6); }
     // up out of the pit, then out over the place for the pile, keeping the bucket level so nothing spills
     sfx('hoe', .8, ()=>tone(220, 0, .5, 'sawtooth', .04, 300));
-    if(!await go(HOE.scoop, HOE.lift, 550)) return;
-    if(!await go(HOE.lift, HOE.carry, 600)) return;
+    if(!await go(HOE.scoop, HOE.lift, 400)) return;
+    if(!await go(HOE.lift, HOE.carry, 450)) return;
     // the bucket turns over slowly: the earth slides out over the teeth and pours down onto the pile
     const s0 = i ? .62 : 0, s1 = i ? 1 : .62, N = 28, tv = [H.tip[0]-H.mouth[0], H.tip[1]-H.mouth[1]];
     let sent = 0, landed = 0, heard = false;
     const land = ()=>{ landed++; if(!heard){ heard = true; sfx('dirt', .7, ()=>noise(0, .25, .2, 400, .8)); } grow(s0 + (s1 - s0)*Math.min(1, landed/(N - 2))); };
     sfx('sand', .6);
-    if(!await go(HOE.carry, HOE.pour, 1400, t=>t<.5 ? 2*t*t : 1-Math.pow(-2*t+2, 2)/2, v=>{
+    if(!await go(HOE.carry, HOE.pour, 1000, t=>t<.5 ? 2*t*t : 1-Math.pow(-2*t+2, 2)/2, v=>{
       const c = rig.c, p = clamp((c - 10)/(C - 25), 0, 1), q = p*p;
       rig.dirt.setAttribute('transform', `translate(${tv[0]*q*.45} ${tv[1]*q*.45}) translate(${H.tip[0]} ${H.tip[1]}) scale(${1 - .6*q}) translate(${-H.tip[0]} ${-H.tip[1]})`);
       rig.dirt.style.opacity = clamp(2.2*(1 - p), 0, 1);
@@ -88,12 +88,12 @@ async function actTractor(){
     // and a shake to knock the last crumbs out
     let sh = HOE.pour;
     for(const dc of [-14, 8, -8, 0]){ const to = [sh[0], sh[1], C + dc];
-      if(!await go(sh, to, 110, t=>t)) return; sh = to;
+      if(!await go(sh, to, 90, t=>t)) return; sh = to;
       if(dc === -14){ sfx('dirt', .35, ()=>noise(0, .15, .12, 400, .8)); for(let j=0;j<3;j++){ const o = scr(rig.pt(spout())); lump(o[0] + (Math.random()-.5)*H.bw*sc*.3, o[1], false, null); } } }
-    await sleep(250); if(tok !== actTok) return; grow(s1);
+    await sleep(150); if(tok !== actTok) return; grow(s1);
     cur = HOE.pour;
   }
-  if(!await go(cur, HOE.rest, 700)) return;
+  if(!await go(cur, HOE.rest, 550)) return;
   rig.done(); idle();
   await sleep(400); if(tok !== actTok) return;
   // drive off with a puff of smoke; the piles go while it is away
