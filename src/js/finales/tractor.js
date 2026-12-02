@@ -1,4 +1,4 @@
-// tractor: the backhoe really digs: reach out, scoop the earth, lift it and pour it onto a new pile, twice; then a drive with a honk
+// tractor: the backhoe really digs: reach out, scoop the earth, lift it out over a new pile and slowly turn the bucket over so the earth pours down onto it, twice; then a drive with a honk
 function hoeRig(){   // the backhoe of the finished picture, in three jointed parts: arm (A), stick (B), bucket (C)
   const H = T.hoe, svg = stage.querySelector('svg'), fin = svg && svg.querySelector('image.final'), b = H && H.bbox; if(!H || !fin) return null;
   const href = fin.getAttribute('href'); fin.setAttribute('href', H.base);   // the same picture without its backhoe
@@ -17,7 +17,9 @@ function hoeRig(){   // the backhoe of the finished picture, in three jointed pa
   window._hoeRig = rig;
   return rig;
 }
-const HOE = {rest:[0,0,0], reach:[-56,66,32], dig:[-60,56,44], scoop:[-64,68,-28], lift:[20,14,-58], dump:[-52,108,80]};   // reach: teeth on the ground; dig: teeth deep in the pit; scoop: curled up full
+// reach: teeth on the ground; dig: teeth deep in the pit; scoop: curled up full; lift: straight up out of the pit;
+// carry: held out over the pile, still full; pour: turned over, mouth down (the earth slides out over the teeth)
+const HOE = {rest:[0,0,0], reach:[-56,66,32], dig:[-60,56,44], scoop:[-64,68,-28], lift:[-25,45,-40], carry:[-46,98,-72], pour:[-46,98,95]};
 async function actTractor(){
   const a = startAct(), g = geo(), {tok, svg} = a, k = g.k; a.bob.cancel(); if(actSpin) actSpin();
   const wx = vx => g.c0 + (g.X(vx) - g.c0)*k;
@@ -26,19 +28,35 @@ async function actTractor(){
   if(!await glide(tok, 1000, 0, fwd, ease, (x,p)=>pose(x, 0, 0, 1+(k-1)*p))) return;
   if(actSpin) actSpin(); actSpin = null;
   const rig = hoeRig(); if(!rig){ endAct(a); return; }
-  const H = T.hoe, fx = vx => wx(vx) + fwd, sc = g.s*k;
+  const H = T.hoe, fx = vx => wx(vx) + fwd, sc = g.s*k, scr = p => [fx(p[0]), g.vy(p[1])];
   const img = (src, x, y, w, h)=>svgEl(`<img src="${src}" draggable="false" style="width:100%;height:100%;display:block">`, x, y, w, h);
-  // the pit is dug where the bucket bites into the ground; the earth goes onto a pile further out
-  const tR = rig.pt(H.tip, ...HOE.reach), pS = rig.pt(H.tip, ...HOE.dig), pD = rig.pt(H.mouth, ...HOE.dump);
+  const C = HOE.pour[2], lerp = (p, q, u)=>[p[0] + (q[0]-p[0])*u, p[1] + (q[1]-p[1])*u];
+  // where the earth leaves the bucket: over the teeth while it tips, out of the whole mouth once it is upside down
+  const spout = (c=rig.c)=>lerp(H.tip, H.mouth, clamp((c - 20)/(C - 20), 0, 1)*.6);
+  // the pit is dug where the bucket bites into the ground; the earth goes onto a pile right under the turned-over bucket
+  const pS = rig.pt(H.tip, ...HOE.dig);
   const pw = H.bw*1.6*sc, ph = pw*H.pitR*1.35, hx = fx(pS[0] + 10);
   const pit = img(H.pit, hx - pw/2, g.gy - ph*.16, pw, ph); pit.style.transformOrigin = '50% 16%'; pit.style.transform = 'scale(0)';
-  const dw = H.bw*1.5*sc, dh = dw*H.heapR, dxp = Math.max(dw*.5, Math.min(fx(pD[0]), hx - pw*.42 - dw*.42));
+  const under = c => fx(rig.pt(spout(c), HOE.pour[0], HOE.pour[1], c)[0]);
+  const dw = H.bw*1.5*sc, dh = dw*H.heapR, dxp = Math.max(dw*.5, Math.min((under(50) + under(C))/2, hx - pw*.42 - dw*.42));
   const pile = img(H.heap, dxp - dw/2, g.gy - dh*.92, dw, dh); pile.style.transformOrigin = '50% 92%'; pile.style.transform = 'scale(0)';
+  let heap = 0; const grow = s=>{ heap = Math.max(heap, s); pile.style.transition = 'transform .14s cubic-bezier(.3,1.6,.5,1)'; pile.style.transform = `scale(${heap})`; };
   const go = (from, to, ms, ez=ease, extra)=>glide(tok, ms, 0, 1, ez, v=>{ rig.set(...from.map((f,i)=>f + (to[i]-f)*v)); if(extra) extra(v); });
-  const clods = (x, y, n, spread, down)=>{ for(let c=0;c<n;c++){ const sz = H.bw*sc*(.16+Math.random()*.12);
+  const clods = (x, y, n, spread)=>{ for(let c=0;c<n;c++){ const sz = H.bw*sc*(.16+Math.random()*.12);   // kicked up out of the pit
       const d = img(H.clods[c % H.clods.length], x - sz/2, y - sz/2, sz, sz*.6);
-      const dx = (Math.random()-.5)*spread, up = down ? 0 : ph*(.8+Math.random()*1.2), fall = g.gy - y - (down ? dh*.4 : 0);
+      const dx = (Math.random()-.5)*spread, up = ph*(.8+Math.random()*1.2), fall = g.gy - y;
       d.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:`translate(${dx*.6}px,${-up}px) rotate(${dx*.5}deg)`,offset:.4},{transform:`translate(${dx}px,${fall}px) rotate(${dx}deg)`,opacity:.3}],{duration:600+Math.random()*250, easing:'ease-in', fill:'forwards'}).onfinish=()=>d.remove(); } };
+  // one lump of the pour: it slips off the bucket, falls under gravity and lands on the pile, which grows a bit
+  const G = 1900*sc, lump = (x0, y0, big, onLand)=>{
+    const sz = H.bw*sc*(big ? .17+Math.random()*.13 : .07+Math.random()*.06), off = (Math.random()-.5)*dw*.4, x1 = dxp + off;
+    const y1 = g.gy - dh*.82*Math.max(heap, .25)*(1 - Math.abs(off)/(dw*.5)) - sz*.2;
+    const vy0 = G*.04, h = Math.max(4, y1 - y0), t = (-vy0 + Math.sqrt(vy0*vy0 + 2*G*h))/G, spin = (Math.random()-.5)*240;
+    const d = big ? img(H.clods[Math.floor(Math.random()*H.clods.length)], x0 - sz/2, y0 - sz*.3, sz, sz*.6)
+                  : svgEl(`<div style="width:100%;height:100%;border-radius:50%;background:${Math.random() < .5 ? '#7a4a24' : '#94602f'}"></div>`, x0 - sz/2, y0 - sz/2, sz, sz);
+    const kf = []; for(let s=0;s<=8;s++){ const u = s/8, tt = t*u;
+      kf.push({transform:`translate(${(x1 - x0)*u}px,${vy0*tt + G*tt*tt/2}px) rotate(${spin*u}deg)`, opacity: s === 8 ? .2 : 1}); }
+    d.animate(kf, {duration:Math.max(220, t*1000), fill:'forwards'}).onfinish = ()=>{ d.remove(); if(tok === actTok && onLand) onLand(); };
+  };
   let cur = HOE.rest; const idle = sfxLoop('idle', .6);   // the engine purrs while it digs
   for(let i=0;i<2;i++){
     sfx('hoe', .8, ()=>tone(200, 0, .5, 'sawtooth', .04, 260));
@@ -46,16 +64,34 @@ async function actTractor(){
     sfx('scrape', .9, ()=>noise(0, .45, .25, 500, .8));
     // the teeth bite into the ground and drag back: the pit opens (deeper the second time)
     if(!await go(HOE.reach, HOE.dig, 650, ease, v=>{ const p = i*.6 + v*(i ? .4 : .6); pit.style.transform = `scale(${.4+.6*p},${p})`; })) return;
-    { const t = rig.pt(H.tip); clods(fx(t[0]), g.gy, 3, pw*.5, false); }
+    { const t = rig.pt(H.tip); clods(fx(t[0]), g.gy, 3, pw*.5); }
     // then the bucket curls up, full of earth
+    rig.dirt.removeAttribute('transform');
     if(!await go(HOE.dig, HOE.scoop, 600, ease, v=>{ rig.dirt.style.opacity = clamp(v*2, 0, 1); })) return;
-    { const t = rig.pt(H.tip); clods(fx(t[0]), g.gy - ph*.1, 4, pw*.6, false); }
+    { const t = rig.pt(H.tip); clods(fx(t[0]), g.gy - ph*.1, 4, pw*.6); }
+    // up out of the pit, then out over the place for the pile, keeping the bucket level so nothing spills
     sfx('hoe', .8, ()=>tone(220, 0, .5, 'sawtooth', .04, 300));
-    if(!await go(HOE.scoop, HOE.lift, 650)) return;
-    if(!await go(HOE.lift, HOE.dump, 700, ease, v=>{ if(v > .55) rig.dirt.style.opacity = clamp(1-(v-.55)*3, 0, 1); })) return;
-    { const m = rig.pt(H.mouth); clods(fx(m[0]), g.vy(m[1]), 6, dw*.5, true); }
-    setTimeout(()=>{ sfx('dirt', .7, ()=>noise(0, .25, .2, 400, .8)); pile.style.transition = 'transform .3s cubic-bezier(.3,1.5,.5,1)'; pile.style.transform = `scale(${i ? 1 : .65})`; }, 420);
-    cur = HOE.dump;
+    if(!await go(HOE.scoop, HOE.lift, 550)) return;
+    if(!await go(HOE.lift, HOE.carry, 600)) return;
+    // the bucket turns over slowly: the earth slides out over the teeth and pours down onto the pile
+    const s0 = i ? .62 : 0, s1 = i ? 1 : .62, N = 28, tv = [H.tip[0]-H.mouth[0], H.tip[1]-H.mouth[1]];
+    let sent = 0, landed = 0, heard = false;
+    const land = ()=>{ landed++; if(!heard){ heard = true; sfx('dirt', .7, ()=>noise(0, .25, .2, 400, .8)); } grow(s0 + (s1 - s0)*Math.min(1, landed/(N - 2))); };
+    sfx('sand', .6);
+    if(!await go(HOE.carry, HOE.pour, 1400, t=>t<.5 ? 2*t*t : 1-Math.pow(-2*t+2, 2)/2, v=>{
+      const c = rig.c, p = clamp((c - 10)/(C - 25), 0, 1), q = p*p;
+      rig.dirt.setAttribute('transform', `translate(${tv[0]*q*.45} ${tv[1]*q*.45}) translate(${H.tip[0]} ${H.tip[1]}) scale(${1 - .6*q}) translate(${-H.tip[0]} ${-H.tip[1]})`);
+      rig.dirt.style.opacity = clamp(2.2*(1 - p), 0, 1);
+      const want = Math.round(N*clamp((c - 10)/(C - 10), 0, 1));   // the earth leaves evenly as the bucket turns
+      while(sent < want){ const o = scr(rig.pt(spout())); lump(o[0] + (Math.random()-.5)*H.bw*sc*.14, o[1] + (Math.random()-.5)*H.bw*sc*.06, sent % 3 !== 2, land); sent++; }
+    })) return;
+    // and a shake to knock the last crumbs out
+    let sh = HOE.pour;
+    for(const dc of [-14, 8, -8, 0]){ const to = [sh[0], sh[1], C + dc];
+      if(!await go(sh, to, 110, t=>t)) return; sh = to;
+      if(dc === -14){ sfx('dirt', .35, ()=>noise(0, .15, .12, 400, .8)); for(let j=0;j<3;j++){ const o = scr(rig.pt(spout())); lump(o[0] + (Math.random()-.5)*H.bw*sc*.3, o[1], false, null); } } }
+    await sleep(250); if(tok !== actTok) return; grow(s1);
+    cur = HOE.pour;
   }
   if(!await go(cur, HOE.rest, 700)) return;
   rig.done(); idle();
