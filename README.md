@@ -25,7 +25,8 @@ python3 -m pytest -q                # проверки (нужны: pip install 
 python3 tools/build.py --publish    # собрать и положить сайт в корень репозитория -> git commit + push = сайт обновлён
 ```
 
-Нужен только Python 3.10+ (сборка — стандартная библиотека). Для тестов — pytest и Playwright,
+Нужен Python 3.10+ и Pillow (`pip install pillow`): сборка перекодирует PNG-картинки в WebP — игра втрое легче
+(без Pillow соберётся, но с PNG и предупреждением). Для тестов — pytest и Playwright,
 для обработки звука — ffmpeg.
 
 ## Устройство репозитория
