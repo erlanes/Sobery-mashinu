@@ -37,7 +37,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 #tray::-webkit-scrollbar{display:none}
 @media (orientation:portrait){#tray{height:20%}}
 #tray.won .item{transition:opacity .6s,transform .6s;opacity:0;transform:scale(.3)}
-.item{flex:0 0 auto;position:relative;border-radius:20px;background:#fffbe9;box-shadow:0 4px 0 #c9b98a,0 6px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;touch-action:none;transition:transform .15s}
+.item{flex:0 0 auto;position:relative;border-radius:20px;background:#fffbe9;box-shadow:0 4px 0 #c9b98a,0 6px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;touch-action:pan-x;transition:transform .15s}
 .item:first-child{margin-left:auto}.item:last-child{margin-right:auto}
 .item img{max-width:84%;max-height:84%}
 .item.hidden{visibility:hidden}

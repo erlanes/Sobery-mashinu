@@ -35,17 +35,19 @@ TRACTOR = ['rear', 'front', 'cab', 'hood', 'eyes', 'pipe', 'backhoe']
 
 @pytest.mark.parametrize('size', [(390, 844), (1180, 820)])
 def test_drag_parts_onto_the_tractor(game, size):
-    """real touch drags: the finger first goes up, sideways, down or slantwise — the part is picked up anyway;
-    every tractor part dropped on its place, then the win"""
+    """real touch drags: the finger goes up, down or slantwise — or holds a moment and goes sideways — and the part
+    is picked up; every tractor part dropped on its place, then the win"""
     g = game(size=size); g.open_level(0); touch = touch_screen(g)
-    g.js('HOLD_MS = 60000')   # the move itself must pick the part up, not the hold timer
-    ways = [(0, -1), (1, 0), (-1, 0), (1, 1), (-1, 1), (0, 1), (-1, -1)]
-    for part, (wx, wy) in zip(TRACTOR, ways):
+    # (dx, dy, hold): hold = a short still press first; without it the move itself must pick the part up
+    ways = [(0, -1, 0), (0, 1, 0), (1, -1, 0), (-1, 1, 0), (1, 1, 0), (1, 0, 1), (-1, 0, 1)]
+    for part, (wx, wy, hold) in zip(TRACTOR, ways):
         sx, sy = part_center(g, part)
         tx, ty = g.js("k => { const q = slotRect(k); return [q.x + q.w/2, q.y + q.h/2]; }", part)
+        g.js(f'HOLD_MS = {150 if hold else 60000}')
         touch('touchStart', sx, sy)
+        if hold: g.wait(300)
         for i in range(1, 5): touch('touchMove', sx + 4*i*wx, sy + 4*i*wy); g.wait(16)
-        lift = g.js('drag ? drag.lift : -1'); assert lift >= 0, f'drag did not start for {part} moving {(wx, wy)}'
+        lift = g.js('drag ? drag.lift : -1'); assert lift >= 0, f'drag did not start for {part} moving {(wx, wy, hold)}'
         x0, y0 = sx + 16*wx, sy + 16*wy
         for i in range(1, 11): touch('touchMove', x0 + (tx - x0)*i/10, y0 + ((ty + lift) - y0)*i/10); g.wait(16)
         touch('touchEnd'); g.wait(500)
@@ -54,8 +56,8 @@ def test_drag_parts_onto_the_tractor(game, size):
 
 @pytest.mark.parametrize('size', [(390, 844), (1180, 820), (844, 390)])
 def test_tray_still_scrolls(game, size):
-    """a swipe on the strip under the parts scrolls it, and so do the arrows (shown on touch screens too);
-    the short landscape strip has no room under the parts: there it is the arrows"""
+    """a sideways swipe scrolls the strip — over the parts or under them — and so do the arrows (shown on touch
+    screens too); the short landscape strip has no room under the parts"""
     g = game(size=size); g.open_level(0); touch = touch_screen(g)
     assert g.js('tray.scrollWidth > tray.clientWidth + 4'), 'the strip has nothing to scroll'
     g.js('tray.scrollLeft = 0'); g.wait(700)
@@ -75,6 +77,16 @@ def test_tray_still_scrolls(game, size):
         touch('touchEnd'); g.wait(700)
         assert g.js('drag') is None, 'a swipe under the parts picked one up'
         assert g.js('tray.scrollLeft') < before - 40, 'a swipe on the strip did not scroll it'
+    g.js('tray.scrollLeft = tray.scrollWidth'); g.wait(300)
+    x, y = g.js("""(() => { const t = tray.getBoundingClientRect();
+        const r = items.map(d => d.getBoundingClientRect()).find(r => r.left > t.left + 80 && r.right < t.right - 80);
+        return [(r.left + r.right)/2, (r.top + r.bottom)/2]; })()""")
+    before = g.js('tray.scrollLeft')
+    touch('touchStart', x, y)
+    for i in range(1, 13): touch('touchMove', x + 15*i, y + i); g.wait(16)
+    touch('touchEnd'); g.wait(700)
+    assert g.js('drag') is None, 'a sideways swipe over a part picked it up'
+    assert g.js('tray.scrollLeft') < before - 40, 'a sideways swipe over a part did not scroll the strip'
 
 def test_easy_tap_places_parts(game):
     """easy mode: a tap puts the part on its place (eyes wait for the hood); normal mode: a tap places nothing"""
@@ -92,7 +104,7 @@ def test_easy_tap_places_parts(game):
         touch('touchStart', sx, sy)
         if n == 3: g.wait(400)   # a slow press, let go on the spot
         if n == 5:   # a shaky press: the finger slides a little
-            for i in range(1, 6): touch('touchMove', sx + 4*i, sy + 2*i); g.wait(16)
+            for i in range(1, 6): touch('touchMove', sx + 2*i, sy - 4*i); g.wait(16)
         touch('touchEnd'); g.wait(1800)
         assert g.js('Object.keys(filled).length') == n, f'{part} was not placed by a tap'
     g.wait(800); assert g.js("stage.classList.contains('done')")
@@ -111,18 +123,21 @@ def test_slow_press_in_normal_mode_does_nothing(game, size):
             touch('touchMove', sx + 6, sy - 5); touch('touchEnd'); g.wait(500)
         assert g.js('Object.keys(filled).length') == 0 and g.js('_marks') == 0, f'level {i}: a slow press placed a part or showed a mark'
 
-def test_mouse_picks_a_part_sideways(game):
-    """computer: dragging a part sideways picks it up; dragging the strip itself scrolls it"""
+def test_mouse_picks_a_part_and_scrolls(game):
+    """computer, like a finger: dragging a part up picks it up; dragging sideways — over a part or the strip — scrolls"""
     g = game(size=(1180, 820)); g.open_level(0); m = g.page.mouse
     sx, sy = part_center(g, 'cab')
-    m.move(sx, sy); m.down(); m.move(sx + 40, sy, steps=4)
-    assert g.js('drag !== null'), 'a sideways mouse drag did not pick the part up'
+    m.move(sx, sy); m.down(); m.move(sx + 10, sy - 40, steps=4)
+    assert g.js('drag !== null'), 'a mouse drag up did not pick the part up'
     m.up(); g.wait(600)
-    g.js('tray.scrollLeft = tray.scrollWidth'); g.wait(300)
-    x, y = g.js("(() => { const t = tray.getBoundingClientRect(); return [t.left + t.width/2, t.bottom - 10]; })()")
-    before = g.js('tray.scrollLeft')
-    m.move(x, y); m.down(); m.move(x + 120, y, steps=6); m.up()
-    assert g.js('drag') is None and g.js('tray.scrollLeft') < before - 60
+    for where in ('part', 'strip'):
+        g.js('tray.scrollLeft = tray.scrollWidth'); g.wait(300)
+        x, y = g.js("""w => { const t = tray.getBoundingClientRect();
+            const r = items.map(d => d.getBoundingClientRect()).find(r => r.left > t.left + 80 && r.right < t.right - 80);
+            return w === 'part' ? [(r.left + r.right)/2, (r.top + r.bottom)/2] : [(r.left + r.right)/2, t.bottom - 10]; }""", where)
+        before = g.js('tray.scrollLeft')
+        m.move(x, y); m.down(); m.move(x + 120, y, steps=6); m.up(); g.wait(100)
+        assert g.js('drag') is None and g.js('tray.scrollLeft') < before - 60, f'a sideways mouse drag on the {where} did not scroll'
 
 @pytest.mark.parametrize('i,machine', list(enumerate(MACHINES)))
 def test_finale(game, i, machine):
