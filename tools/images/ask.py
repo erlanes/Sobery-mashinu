@@ -6,20 +6,45 @@
     python tools/images/ask.py part fire "the roof ladder"               # new machine: follows the picture in the chat
     python tools/images/ask.py wrong "a yellow rubber duck"
 
-The style and the rules live in the project's instructions (tools/images/chatgpt-project.md), so requests are short.
+Attach the picture it names to the same message (the folder opens with it selected): ChatGPT follows an attached
+sample far better than the project's files. The style is repeated in every request for the same reason.
 The last request is remembered for take.py (it goes into the picture's .json, then into CREDITS.md).
 """
-import argparse, datetime, json, os, subprocess, sys
+import argparse, datetime, json, os, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LAST = os.path.join(ROOT, 'art-inbox', '.last-ask.json')
 
+# repeated in every request: the project's instructions alone were not enough (the first try came out realistic)
+STYLE = ('Style: flat 2D cartoon for a toddler game, exactly like {sample}: thick dark navy outlines, '
+         'bright saturated colours, simple soft shading. NOT realistic, NOT 3D, NOT a photo. '
+         'Transparent background, no text.')
+STYLE_SAMPLE = 'truck'   # the style sample attached to requests for new things
+
+def ref_file(machine):
+    """art-inbox/refs/ref-<machine>.png (made from the game's picture if missing), or None for a machine not in the game yet"""
+    src = os.path.join(ROOT, 'assets', 'machines', machine, 'img', 'final_1.png')
+    if not os.path.exists(src): return None
+    dst = os.path.join(ROOT, 'art-inbox', 'refs', f'ref-{machine}.png')
+    if not os.path.exists(dst): os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(src, dst)
+    return dst
+
 def request(kind, what, machine=None):
-    if kind == 'whole': return f'Whole vehicle: {what}.'
-    if kind == 'wrong': return f'Wrong part: {what}.'
-    has_ref = machine and os.path.exists(os.path.join(ROOT, 'assets', 'machines', machine, 'img', 'final_1.png'))
-    sample = f'the vehicle in ref-{machine}.png' if has_ref else 'the vehicle drawn earlier in this chat'
-    return f'Part of {sample}: {what}. Only this part, nothing else.'
+    """(the text, the picture to attach to the message or None)"""
+    if kind == 'part':
+        ref = machine and ref_file(machine)
+        if ref:
+            return (f'Part of the attached vehicle: {what}. Draw ONLY this part, separately, in exactly the same position, '
+                    f'angle and orientation as it has on the attached vehicle (the vehicle faces right), with the same colours. '
+                    + STYLE.format(sample='the attached vehicle'), ref)
+        return (f'Part of the vehicle drawn earlier in this chat: {what}. Draw ONLY this part, separately, in the same '
+                f'position and orientation as on that vehicle (it faces right). ' + STYLE.format(sample='that vehicle'), None)
+    sample = ref_file(STYLE_SAMPLE)
+    note = ' The attached picture is only a style sample: do not copy its shape.'
+    if kind == 'whole':
+        return (f'Whole vehicle: {what}. Side view, facing right, friendly face with big round eyes on the front. '
+                + STYLE.format(sample='the attached picture') + note, sample)
+    return (f'Wrong part: {what}. One object. ' + STYLE.format(sample='the attached picture') + note, sample)
 
 def win_clipboard(text):
     """CF_UNICODETEXT through the Windows API: any language, no stray BOM (as clip.exe would add)"""
@@ -50,19 +75,23 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('kind', choices=['whole', 'part', 'wrong'])
     ap.add_argument('args', nargs='+', help='whole/wrong: "what"; part: <machine> "what"')
+    ap.add_argument('--no-open', action='store_true', help='do not open the folder with the picture to attach')
     a = ap.parse_args()
     if a.kind == 'part':
         if len(a.args) != 2: sys.exit('part: <machine> "what to draw"')
         machine, what = a.args
     else:
         machine, what = None, ' '.join(a.args)
-    text = request(a.kind, what.rstrip('. '), machine)
+    text, attach = request(a.kind, what.rstrip('. '), machine)
     os.makedirs(os.path.dirname(LAST), exist_ok=True)
     with open(LAST, 'w', encoding='utf-8') as f:
         json.dump({'request': text, 'time': datetime.datetime.now().isoformat(timespec='seconds')}, f, ensure_ascii=False)
     sys.stdout.reconfigure(encoding='utf-8')
     print(text)
     print('-> copied: paste into the ChatGPT project chat' if to_clipboard(text) else '-> copy the line above into the ChatGPT project chat')
+    if attach:
+        print(f'-> and ATTACH this picture to the same message: {attach}')
+        if sys.platform == 'win32' and not a.no_open: subprocess.Popen(['explorer', '/select,', attach])   # the folder opens with it selected
 
 if __name__ == '__main__':
     main()
