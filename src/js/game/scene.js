@@ -9,7 +9,7 @@ let partEls={}, ghostEls={};
 function loadLevel(n){
   lv = n; L = LEVELS[n]; T = L.T; SLOTS = L.slots; RATIO = T.view[2]/T.view[3]; if(typeof camZoom === 'function' && camK < 1) camZoom(1, 0);
   document.title = L.title; document.body.style.background = L.color;
-  document.getElementById('bg').innerHTML = wideBg(L.bg);
+  document.getElementById('bg').innerHTML = L.bgLoop ? loopBg(L.bg) : wideBg(L.bg);
   let html='';
   for(const [kind,k] of T.order){
     if(kind==='s') html += (L.hideUntil && L.hideUntil[k]) ? '<g id="hu_'+k+'" class="hu" style="display:none">'+T.static[k]+'</g>' : T.static[k];   // e.g. the rear fender waits for its wheel
@@ -69,6 +69,27 @@ function wideBg(svg){   // the scene plus its mirror image on both sides (withou
   const m = svg.match(/^(<svg[^>]*>)([\s\S]*)<\/svg>\s*$/); if(!m) return svg;
   const mir = m[2].replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/<g transform="translate\([^)]*\)">\s*<g stroke="#ffd54f"[\s\S]*?<\/g>\s*<circle[^>]*\/>\s*<\/g>/, '');
   return m[1] + m[2] + '<g transform="translate(1 0) scale(-1 1)">' + mir + '</g><g transform="translate(2399 0) scale(-1 1)">' + mir + '</g></svg>';
+}
+// a background that repeats every BG_T units without seams (mirror, itself, mirror, …), for a camera that rides on and
+// comes back to the very same picture (roller). Copies go layer by layer: each top-level element is followed by its own
+// copies, so the grass of a copy never lies over the sky of the next one. The sun is not repeated in the mirrors.
+// An element `g.far` (sky, sun, clouds) stays one group with its copies inside, so bgPan can hold it still.
+const BG_T = 2398, BG_COPIES = [[1, -1], [2399, -1], [2398, 1], [4797, -1]];   // [shift, 1 = as is / -1 = mirrored]
+function loopBg(svg){
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml'), root = doc.documentElement;
+  if(root.nodeName !== 'svg' || doc.getElementsByTagName('parsererror').length) return wideBg(svg);
+  const isSun = e => e.getAttribute('stroke') === '#ffd54f' || !!e.querySelector('[stroke="#ffd54f"]');
+  const copy = (e, [tx, f]) => { const w = doc.createElementNS(SVGNS, 'g');
+    w.setAttribute('transform', f < 0 ? `translate(${tx} 0) scale(-1 1)` : `translate(${tx} 0)`); w.appendChild(e.cloneNode(true)); return w; };
+  const spread = (e, into) => { into.appendChild(e);
+    for(const c of BG_COPIES) if(!(c[1] < 0 && isSun(e))) into.appendChild(copy(e, c)); };
+  for(const e of [...root.children]){
+    if(e.nodeName === 'defs') continue;
+    if(e.nodeName === 'g' && e.classList.contains('far')){ const kids = [...e.children]; kids.forEach(k=>spread(k, e)); continue; }
+    const next = e.nextSibling, tmp = doc.createElementNS(SVGNS, 'g'); spread(e, tmp);
+    root.insertBefore(tmp, next); tmp.replaceWith(...tmp.childNodes);
+  }
+  return new XMLSerializer().serializeToString(root);
 }
 var bgOff = 0;   // the background slid sideways during a show (its 1200x800 units; a finale sets it with bgPan)
 function fitBg(){   // wide screens: show the whole height of the scene and fill the sides with its mirror image

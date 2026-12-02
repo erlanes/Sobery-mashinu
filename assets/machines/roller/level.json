@@ -2,6 +2,7 @@
  "color": "#4f565e",
  "title": "Собери каток",
  "act": "roller",
+ "bgLoop": true,
  "slots": {
   "drum": {
    "type": "drum",

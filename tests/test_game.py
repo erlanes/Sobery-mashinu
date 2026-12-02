@@ -158,29 +158,71 @@ def test_finale(game, i, machine):
     g.wait(800)   # the camera zooms back in
     assert g.js("document.querySelector('#bg svg').getAttribute('viewBox')") == vb, 'the background did not come back'
 
-@pytest.mark.parametrize('size', [(1180, 820), (390, 844), (844, 390)])
+ROLLER_SIZES = [(1180, 820), (390, 844), (844, 390)]
+
+@pytest.mark.parametrize('size', ROLLER_SIZES)
 def test_roller_camera_follows(game, size):
-    """roller: the camera follows the roller near the edge of the screen — the background slides, the new road stays
-    solid and floats out of the picture on the left, never fades; «home» in the middle puts everything back (#25)"""
+    """roller: it paves all the time and the camera rides along over a looping background (#27): the new road is drawn
+    into the background picture, never fades, its end stays right behind the drum, the first road floats out on the left,
+    the sky stands; after one turn of the picture everything is back where it was; «home» in the middle tidies up"""
     g = game(size=size); g.open_level(MACHINES.index('roller')); g.finish_level(); g.wait(4800)
     vb = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
-    g.js('act()'); panned = left_out = False
-    for _ in range(80):
-        g.wait(250)
-        s = g.js("""(() => { const r = document.querySelector('.asph'), t = topEl.getBoundingClientRect(), q = stage.getBoundingClientRect();
-            return {off: bgOff, road: r ? {o: [r, r.parentNode, r.parentNode.parentNode].map(e => getComputedStyle(e).opacity).join(), a: r.getAnimations().length + r.parentNode.getAnimations().length,
-                    left: r.getBoundingClientRect().left} : null, inside: q.top >= t.top - 1 && q.bottom <= t.bottom + 1}; })()""")
-        assert s['inside'], f'the roller left the picture at the top or bottom: {s}'
-        if s['road']:
-            assert s['road']['o'] == '1,1,1' and s['road']['a'] == 0, f'the road fades: {s}'
-            if s['off'] > 0: panned = True
-            if s['road']['left'] < 0: left_out = True
-        if panned and left_out: break
-    assert panned, 'the background did not slide while the roller paved'
-    assert left_out, 'the road did not float out of the picture on the left'
-    g.js('stopDrive()'); g.wait(100)
-    assert g.js("bgOff === 0 && fxl.innerHTML === '' && stage.style.transform === '' && camK === 1"), 'home did not tidy up'
+    r = g.js("""() => new Promise(res => { const t0 = performance.now(), bg = document.getElementById('bg'); let n = 0, last = -1e9;
+        const out = {gaps: [], bad: [], panned: false, leftOut: false, eDown: false, farMoved: false, noWorld: false};
+        act();
+        (function f(){ const now = performance.now() - t0, w = document.querySelector('#bg .fxbg'), t = topEl.getBoundingClientRect(), q = stage.getBoundingClientRect();
+          if(!(q.top >= t.top - 1 && q.bottom <= t.bottom + 1)) out.bad.push(['outside', Math.round(now)]);
+          if(bgOff > 0 && !w) out.noWorld = true;
+          if(w){ const E = +w.getAttribute('data-e'), m = bgMap(), o = [w, w.parentNode, bg].map(e => getComputedStyle(e).opacity).join();
+            if(o !== '1,1,1' || bg.getAnimations({subtree: true}).length) out.bad.push(['fades', o, Math.round(now)]);
+            if(E < last - 1e-6) out.eDown = true; last = E;
+            if(E > 562) out.gaps.push(m.x(E) - (lrect(stage).left - lrect(fxl).left));   // road end vs the roller, on screen
+            if(bgOff > 0) out.panned = true;
+            if(m.x(560) < 0) out.leftOut = true;
+            const fx = lrect(bg.querySelector('.far')).left - lrect(fxl).left;   // the sky, in the scene's own pixels
+            if(Math.abs(fx - (out.far0 === undefined ? (out.far0 = fx) : out.far0)) > 1) out.farMoved = true; }
+          if(!driving){ out.total = Math.round(now); return res(out); }
+          requestAnimationFrame(f); })(); })""")
+    assert not r['bad'], r['bad'][:5]
+    assert not r['noWorld'], 'the background slid without the new road in it'
+    assert not r['eDown'], 'the road got shorter'
+    assert r['gaps'] and max(r['gaps']) - min(r['gaps']) <= 2, f'the road end does not keep to the roller: {min(r["gaps"]):.1f}..{max(r["gaps"]):.1f}'
+    assert r['panned'], 'the background did not slide while the roller paved'
+    assert r['leftOut'], 'the road did not float out of the picture on the left'
+    assert not r['farMoved'], 'the sky moved'
+    assert r['total'] <= (12000 if size == (390, 844) else 11000), f'the show is too long: {r["total"]} ms'
+    tidy = "bgOff === 0 && !document.querySelector('#bg .fxbg') && !document.querySelector('#bg .far').hasAttribute('transform') && fxl.innerHTML === '' && stage.style.transform === '' && stage._pan === undefined"
+    assert g.js(tidy), 'the show did not tidy up'
+    g.wait(800)   # the camera zooms back in
     assert g.js("document.querySelector('#bg svg').getAttribute('viewBox')") == vb, 'the background did not come back'
+    # «home» in the middle of the drive
+    g.js('act()'); g.wait(4000)
+    assert g.js('bgOff > 0 && !!document.querySelector("#bg .fxbg")'), 'the roller is not on its way at 4 s'
+    g.js('stopDrive()'); g.wait(100)
+    assert g.js(tidy + ' && camK === 1'), 'home did not tidy up'
+    assert g.js("document.querySelector('#bg svg').getAttribute('viewBox')") == vb, 'the background did not come back'
+
+@pytest.mark.parametrize('size', ROLLER_SIZES)
+def test_roller_loop_is_seamless(game, size):
+    """roller: the background with the new road in it is the very same picture at the start of the drive and one turn
+    (BG_T units) further on, where the show ends — so nothing jumps when it is put back (#27)"""
+    from io import BytesIO
+    from PIL import Image, ImageChops
+    g = game(size=size); g.open_level(MACHINES.index('roller')); g.finish_level(); g.wait(4800)
+    g.js("hideHand(); const kz = clamp(topEl.clientWidth / (stage.offsetWidth * 1.8), .58, 1); if(kz < .97) camZoom(kz, 0)"); g.wait(300)
+    g.page.add_style_tag(content='body *{visibility:hidden !important} #bg, #bg *{visibility:visible !important}')
+    shot = lambda: Image.open(BytesIO(g.page.locator('#bg').screenshot())).convert('RGB')
+    def diff(x, y):
+        d = ImageChops.difference(x, y)
+        r, gr, b = d.split(); m = ImageChops.lighter(ImageChops.lighter(r, gr), b)   # the biggest difference of the three colours
+        return m.getextrema()[1], sum(m.histogram()[9:])
+    rest = shot()
+    g.js('rollerWorld(560)'); g.wait(150); start = shot()
+    g.js('rollerWorld(560 + BG_T); bgPan(BG_T, 0)'); g.wait(150); turn = shot()
+    for name, im in (('start', start), ('one turn on', turn)):
+        mx, n = diff(rest, im)
+        assert mx <= 24 and n <= 10, f'{name}: the picture differs (max {mx}, {n} pixels)'
+    g.js('bgPan(0); bgTidy(); camZoom(1, 0)')
 
 def test_truck_body_lifts_without_a_jump(game):
     """the dump body that lifts in the finale is cut out of the finished picture: putting it in changes nothing
