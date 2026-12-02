@@ -1,55 +1,69 @@
-# Картинки: генерация через OpenAI (ChatGPT)
+# Картинки: ChatGPT
 
-Картинки рисует модель OpenAI — та же, что рисует в ChatGPT (`chatgpt-image-latest`). Работает через API:
-скрипт `tools/images/generate.py` кладёт варианты в `art-inbox/` (не в git), автор выбирает,
-`tools/images/prep.py` готовит выбранное для игры.
+Машины, детали и «лишние» детали рисует ChatGPT. Основной способ — **подписка ChatGPT Plus**: автор вставляет
+запрос в проект ChatGPT и скачивает картинку, всё остальное делает Claude. Запасной — **API OpenAI**
+(отдельная оплата за картинки): Claude рисует сам, без кликов, удобно для пачки деталей.
 
-## Ключ (один раз)
+**Фоны не рисуем:** фон машины — `bg.svg`, нарисованный кодом, на его геометрию опираются концовки
+(море акулы, рампа быка). Новый фон — задача для кода, не для ChatGPT.
 
-Подписка ChatGPT Plus **не даёт** доступа к API — это отдельный счёт с оплатой за картинки.
+## Способ 1: ChatGPT Plus
 
-1. https://platform.openai.com → войти тем же аккаунтом → Billing: пополнить баланс (несколько долларов хватит надолго).
-   Для моделей картинок OpenAI может попросить подтвердить организацию (Settings → Organization → Verify).
-2. API keys → Create new secret key → скопировать.
-3. Сохранить ключ в переменной окружения пользователя Windows (в PowerShell, вставив ключ вместо `...`):
+Программно управлять сайтом ChatGPT нельзя (условия OpenAI запрещают автоматически забирать оттуда результаты),
+поэтому три шага остаются за автором — вставить, выбрать, скачать.
+
+### Настройка (один раз)
+1. ChatGPT → **Projects** → New project → «Собери машину — художник».
+2. Project settings → **Instructions**: вставить текст из `tools/images/chatgpt-project.md` (всё, что ниже линии).
+3. Образцы стиля: `python tools/images/refs.py --open` — откроется папка `art-inbox/refs/` с готовыми машинами игры;
+   перетащить все `ref-*.png` в **Files** проекта. Новая машина в игре → догрузить её `ref-<машина>.png`.
+
+### Каждая картинка
+| Шаг | Кто | Что |
+|---|---|---|
+| 1 | автор | «Нужна лестница для пожарной» |
+| 2 | Claude | `python tools/images/ask.py part fire "the roof ladder"` — запрос в буфере обмена |
+| 3 | автор | новый чат в проекте → вставить (Ctrl+V) → если не нравится, «ещё вариант» → **скачать** понравившуюся |
+| 4 | автор | «готово» |
+| 5 | Claude | `python tools/images/take.py fire ladder` — забирает свежую картинку из «Загрузок» в `art-inbox/fire/` |
+| 6 | Claude | `python tools/images/prep.py ... --max 800` — обрезка, фон, размер, имя по роли → в `assets/`, строчка в `CREDITS.md` |
+
+Виды запросов `ask.py`: `whole "<машина>"` — машина целиком (с неё начинаем новую машину);
+`part <машина> "<деталь>"` — деталь в стиле машины (её образец из проекта или картинка выше в том же чате);
+`wrong "<предмет>"` — «лишняя» деталь, которую ребёнок не должен поставить.
+Детали новой машины просите **в том же чате**, где нарисована сама машина: так ChatGPT держит цвета.
+
+Если ChatGPT нарисовал не на прозрачном фоне — `take.py` предупредит, `prep.py --key-bg` уберёт однотонный фон.
+Если машина смотрит влево — `prep.py --flip`.
+
+## Способ 2: API OpenAI
+
+Подписка Plus к API не относится: нужен ключ на https://platform.openai.com и пополненный баланс (Billing).
+Для моделей картинок OpenAI может попросить подтвердить организацию (Settings → Organization → Verify).
+
+1. API keys → Create new secret key → сохранить в переменной окружения пользователя (вставив ключ вместо `...`):
    ```powershell
    [Environment]::SetEnvironmentVariable('OPENAI_API_KEY', '...', 'User')
    ```
    Перезапустить терминал и Claude. Ключ **никогда** не пишем в файлы проекта и не отправляем в чат.
-4. `pip install -r requirements.txt` (там есть `openai`).
-
-Другая модель: переменная `OPENAI_IMAGE_MODEL` или `--model gpt-image-2`.
-
-## Без API
-
-Можно рисовать прямо в ChatGPT: возьмите текст из `tools/images/style.txt` + описание, приложите `final_1.png`
-машины как образец, сохраните картинку в `art-inbox/<машина>/` — дальше тот же `prep.py`.
-
-## Как рисуем машину
-
-1. **Машина целиком** — образец для всего остального:
+2. Рисует `generate.py` (стиль из `tools/images/style.txt` добавляется сам), варианты — в `art-inbox/<машина>/`:
    ```powershell
-   python tools/images/generate.py fire whole "a red fire truck with a ladder on the roof and a water cannon" -n 3
+   python tools/images/generate.py fire whole "a red fire truck with a ladder on the roof" -n 3
+   python tools/images/generate.py fire ladder "only the roof ladder of this fire truck" --ref art-inbox/fire/whole-....png
    ```
-2. **Детали** — по одной, с образцом, чтобы совпали цвета и обводка:
-   ```powershell
-   python tools/images/generate.py fire ladder "only the roof ladder of this fire truck, nothing else" --ref art-inbox/fire/whole-....png
-   ```
-3. **Фон** (1200×800, низ — земля):
-   ```powershell
-   python tools/images/generate.py fire bg "a quiet town street with small houses and trees, flat ground in the lower part" --opaque --size 1536x1024
-   ```
-4. **Выбранное — в игру** (имя по роли, см. `docs/adding-a-machine.md`):
-   ```powershell
-   python tools/images/prep.py art-inbox/fire/whole-....png assets/machines/fire/img/final_1.png --max 820
-   ```
-   `--key-bg` — если модель нарисовала на белом фоне; `--flip` — если машина смотрит влево.
+   Модель — `chatgpt-image-latest` (как в ChatGPT); другая — `OPENAI_IMAGE_MODEL` или `--model gpt-image-2`.
 
-Рядом с каждой картинкой лежит `.json` с промптом, моделью и датой — оттуда строчка в `CREDITS.md`.
+## В игру (оба способа)
+
+```powershell
+python tools/images/prep.py art-inbox/fire/whole-....png assets/machines/fire/img/final_1.png --max 820
+```
+Имена — по роли (`final_1.png`, `slots-ladder-png.png`, см. `docs/adding-a-machine.md`), никогда по имени скачанного файла.
+Рядом с каждой картинкой в `art-inbox/` лежит `.json` с источником, запросом и датой — оттуда строчка в `CREDITS.md`.
 
 ## Правила
 
-- Общий стиль — `tools/images/style.txt` (добавляется сам; правьте его, а не каждый промпт).
+- Стиль: инструкции проекта (`tools/images/chatgpt-project.md`) и `tools/images/style.txt` — менять их вместе.
 - Нельзя: чужие бренды, логотипы, надписи, реальные модели машин и мультгерои, страшное.
-- Варианты выбирает автор. Один запрос = до 4 вариантов, каждый платный.
+- Варианты выбирает автор. `art-inbox/` — не в git; в игру попадает только выбранное.
 - Не совпадает с местом детали — не подгонять молча, сказать автору.

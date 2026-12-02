@@ -26,7 +26,8 @@ python3 tools/frames.py bull --size 390x844   # кадры концовки -> d
 python3 tools/audio/clean_voice.py rec.m4a introDog --start 0.4 --end 2.7
 python3 tools/audio/prep_sfx.py splash.wav splashBig --end 2.2 --lufs -17
 python3 tools/build.py --serve         # собрать и показать на планшете в домашней Wi-Fi
-python3 tools/images/generate.py fire ladder "..." --ref .../final_1.png -n 3   # варианты картинки -> art-inbox/
+python3 tools/images/ask.py part fire "the roof ladder"   # запрос для проекта ChatGPT -> буфер обмена
+python3 tools/images/take.py fire ladder                # скачанная автором картинка -> art-inbox/fire/
 python3 tools/images/prep.py art-inbox/fire/x.png assets/machines/fire/img/slots-ladder-png.png --max 800
 ```
 В песочнице без скачанного Chromium: `CHROME=/usr/bin/google-chrome python3 -m pytest -q`.
