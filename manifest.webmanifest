@@ -1,1 +1,0 @@
-{"name": "Собери машину", "short_name": "Собери машину", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any", "background_color": "#8fd3ff", "theme_color": "#8fd3ff", "icons": [{"src": "icon180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon512.png", "sizes": "512x512", "type": "image/png"}]}

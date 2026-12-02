@@ -15,7 +15,7 @@ import build as builder  # noqa: E402
 def main():
     a = argparse.ArgumentParser(); a.add_argument('machine'); a.add_argument('--size', default='1180x820')
     a.add_argument('--frames', type=int, default=30); a.add_argument('--every', type=int, default=250); o = a.parse_args()
-    machines = json.load(open(os.path.join(ROOT, 'assets', 'machines', 'machines.json')))
+    machines = json.load(open(os.path.join(ROOT, 'assets', 'machines', 'machines.json'), encoding='utf-8'))
     i = machines.index(o.machine); w, h = map(int, o.size.split('x'))
     builder.build(); out = os.path.join(ROOT, 'dist', 'frames'); os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:

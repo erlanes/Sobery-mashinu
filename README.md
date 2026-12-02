@@ -22,10 +22,11 @@
 python3 tools/build.py              # собрать игру в dist/
 open dist/web/index.html            # или просто открыть dist/sobery-mashinu.html в браузере
 python3 -m pytest -q                # проверки (нужны: pip install pytest playwright; python3 -m playwright install chromium)
-python3 tools/build.py --publish    # собрать и положить сайт в корень репозитория -> git commit + push = сайт обновлён
+python3 tools/build.py --serve      # собрать и открыть на планшете в той же Wi-Fi
 ```
 
-Нужен только Python 3.10+ (сборка — стандартная библиотека). Для тестов — pytest и Playwright,
+Нужен Python 3.10+ и Pillow (`pip install pillow`): сборка перекодирует PNG-картинки в WebP — игра втрое легче
+(без Pillow соберётся, но с PNG и предупреждением). Для тестов — pytest и Playwright,
 для обработки звука — ffmpeg.
 
 ## Устройство репозитория
@@ -42,10 +43,11 @@ assets/                 всё содержимое игры
   common/               «лишние» детали, дым, капли
   audio/voice|sfx|music голос папы, звуковые эффекты, музыка
   fonts/  pwa/          шрифт Rubik, иконки и манифест приложения
-tools/                  build.py, frames.py (покадровые снимки концовок), audio/ (подготовка голоса и звуков)
+tools/                  build.py, frames.py (покадровые снимки концовок), audio/ (голос и звуки), images/ (картинки)
 tests/                  автотесты (pytest + Playwright)
 docs/                   документация: архитектура, как добавить машину, концовки, звук, выпуск, план
-index.html, sw.js, …    опубликованный сайт (собирается командой build.py --publish, руками не править)
+.claude/agents/         исполнители Claude Code: planner, artist, animator, sound, reviewer
+.github/workflows/      CI: тесты на каждый PR; тег vX.Y.Z -> сайт на GitHub Pages и релиз
 ```
 
 ## Документация
@@ -54,7 +56,9 @@ index.html, sw.js, …    опубликованный сайт (собирае�
 - [docs/adding-a-machine.md](docs/adding-a-machine.md) — как добавить новую машину
 - [docs/finales.md](docs/finales.md) — как сделать концовку (анимацию)
 - [docs/audio.md](docs/audio.md) — голос, звуки, музыка
-- [docs/release.md](docs/release.md) — сборка, проверка, публикация, версии
+- [docs/workflow.md](docs/workflow.md) — **как мы разрабатываем**: роли, ветки, PR, релизы, разовая настройка GitHub
+- [docs/images.md](docs/images.md) — картинки через OpenAI (ChatGPT)
+- [docs/release.md](docs/release.md) — выпуск версии
 - [docs/roadmap.md](docs/roadmap.md) — план развития
 - [CHANGELOG.md](CHANGELOG.md) — история изменений, [CREDITS.md](CREDITS.md) — источники звуков и шрифтов
 - [CLAUDE.md](CLAUDE.md) — правила проекта для Claude Code

@@ -1,13 +1,19 @@
 """The game in a browser: loads, every level builds, every part has its voice, every finale plays to the end."""
 import json, os, pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MACHINES = json.load(open(os.path.join(ROOT, 'assets', 'machines', 'machines.json')))
+MACHINES = json.load(open(os.path.join(ROOT, 'assets', 'machines', 'machines.json'), encoding='utf-8'))
 
 def test_offline_file_and_site_load(game):
     for f in ('web/index.html', 'sobery-mashinu.html'):
         g = game(file=f)
         assert g.js('LEVELS.length') == len(MACHINES)
         assert g.js("document.querySelectorAll('.lvl').length") == len(MACHINES)
+
+def test_pictures_are_webp_and_the_page_fits(dist):
+    html = open(os.path.join(dist, 'web', 'index.html'), encoding='utf-8').read()
+    # a few tiny pictures stay PNG when WebP would be bigger
+    assert html.count('data:image/webp') > 3 * html.count('data:image/png'), 'pictures were not converted (is Pillow installed?)'
+    assert len(html.encode()) < 15 * 2**20, 'index.html must stay under 15 MB'
 
 def test_every_part_has_a_recorded_name(game):
     g = game()

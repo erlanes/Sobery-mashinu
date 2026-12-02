@@ -14,7 +14,9 @@
 6. **Гудок «би-бип» — один раз, в самом конце концовки** (не в начале и не в середине).
 7. Игра — **один HTML-файл** со всем внутри; держать `dist/web/index.html` < 15 МБ.
 8. Не угадывать при несоответствиях (нет записи, деталь не совпадает с картинкой) — сообщить автору.
-9. Публикация сайта (`--publish` + push в main) — только когда автор одобрил изменения.
+9. **Слияние PR в `main` и релиз (тег `vX.Y.Z` = публикация сайта) — только по слову автора** («сливай», «выпускаем»).
+   В `main` напрямую не коммитим: всё через ветку и PR.
+10. **Ключи и секреты** (OPENAI_API_KEY) — только в переменных окружения; не выводить, не писать в файлы.
 
 ## Команды
 ```bash
@@ -23,7 +25,9 @@ python3 -m pytest -q                   # все тесты (~2,5 мин); -k fin
 python3 tools/frames.py bull --size 390x844   # кадры концовки -> dist/frames/ (смотри контакт-лист глазами)
 python3 tools/audio/clean_voice.py rec.m4a introDog --start 0.4 --end 2.7
 python3 tools/audio/prep_sfx.py splash.wav splashBig --end 2.2 --lufs -17
-python3 tools/build.py --publish       # обновить сайт в корне репозитория (потом commit + push)
+python3 tools/build.py --serve         # собрать и показать на планшете в домашней Wi-Fi
+python3 tools/images/generate.py fire ladder "..." --ref .../final_1.png -n 3   # варианты картинки -> art-inbox/
+python3 tools/images/prep.py art-inbox/fire/x.png assets/machines/fire/img/slots-ladder-png.png --max 800
 ```
 В песочнице без скачанного Chromium: `CHROME=/usr/bin/google-chrome python3 -m pytest -q`.
 
@@ -31,10 +35,17 @@ python3 tools/build.py --publish       # обновить сайт в корне
 - Скрипты в `src/js/` — обычные (не модули) скрипты с общей глобальной областью; сборщик склеивает их
   в порядке `src/js/order.json` в один `<script>`. Порядок важен для кода верхнего уровня. Бандлера нет — намеренно.
 - Данные подставляются сборщиком вместо `__MACHINES__`, `__CLIPS__`, `__FX__`, `__MUSICS__`, `__WRONG__`, `__PUFFS__`, `__DROPS__`.
-- `@file:путь` в JSON/CSS → data-URI при сборке (картинки и шрифты лежат файлами).
+- `@file:путь` в JSON/CSS → data-URI при сборке (картинки и шрифты лежат файлами; PNG встраиваются как WebP, нужен Pillow).
 - Машина = папка `assets/machines/<id>/` (`level.json`, `art.json` + `img/`, `bg.svg`) + концовка `ACTS[level.act]`.
 - Сцена: `#cam` (камера, масштаб) ⊃ `#bg` (фон) → `#fxl` (эффекты позади) → `#stage` (машина) → `#fxf` (эффекты впереди).
 - Подробно: `docs/architecture.md`, концовки — `docs/finales.md`, новая машина — `docs/adding-a-machine.md`.
+
+## Процесс (подробно — `docs/workflow.md`)
+- Ты — оркестратор: задача = Issue → план (агент `planner`, показать автору) → ветка `feat/…`/`fix/…`/`art/…`
+  → исполнители (`artist`, `animator`, `sound`; независимые части — параллельно в worktree) → `reviewer`
+  → PR с чек-листом → автор смотрит (`--serve`) → по его слову squash merge → по «выпускаем» — релиз (`docs/release.md`).
+- Что нужно от автора (записи голоса, выбор картинок, решения) — спрашивать сразу, списком, в начале задачи.
+- Картинки — `docs/images.md`; варианты в `art-inbox/` (не в git), в игру — только выбранное автором.
 
 ## Как работать
 - Каждая концовка — `async function actX()`: `startAct()` … `endAct(a)`; после каждого `await` проверять

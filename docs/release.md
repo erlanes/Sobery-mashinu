@@ -1,17 +1,19 @@
 # Выпуск версии
 
-1. `python3 -m pytest -q` — все тесты зелёные.
-2. Изменённые анимации просмотрены кадрами (`tools/frames.py`) на планшете и телефоне.
-3. Автор посмотрел и одобрил.
-4. В `CHANGELOG.md` раздел «Не выпущено» переименовать в новую версию с датой.
-   Версии: MAJOR — большая перестройка, MINOR — новая машина/концовка/функция, PATCH — правки.
-5. `python3 tools/build.py --publish` — сайт в корне репозитория (`index.html`, `sw.js`, манифест, иконки).
-   Версия кэша в `sw.js` — хеш сборки, поэтому установленное приложение обновится само.
-6. `git commit`, `git tag vX.Y.Z`, `git push --follow-tags` — через минуту сайт обновлён.
-7. Офлайн-файл и архив приложения — в `dist/` (`sobery-mashinu.html`, `sobery-mashinu-pwa.zip`);
-   приложить к релизу на GitHub (Releases).
+Сайт и релиз выкладывает GitHub Actions по тегу `vX.Y.Z` (`.github/workflows/ci.yml`). Руками ничего не копируем.
+Весь процесс разработки — в [workflow.md](workflow.md).
 
-## Почему сайт лежит в корне
-GitHub Pages сейчас раздаёт ветку `main` из корня. Поэтому опубликованные файлы лежат в корне рядом с исходниками
-(их создаёт только `build.py --publish`). Можно перейти на публикацию из GitHub Actions: Settings → Pages →
-Source: GitHub Actions — тогда корневые файлы можно убрать (задача в roadmap).
+1. В `main` всё нужное слито, CI зелёный, автор посмотрел и сказал «выпускаем».
+2. Ветка `chore/release-X.Y.Z`: в `CHANGELOG.md` раздел «Не выпущено» → `## [X.Y.Z] — ГГГГ-ММ-ДД`
+   (над ним — новый пустой «Не выпущено»). PR → слияние.
+   Версии: MAJOR — большая перестройка, MINOR — новая машина/концовка/функция, PATCH — правки.
+3. Тег на `main`:
+   ```powershell
+   git switch main; git pull; git tag vX.Y.Z; git push origin vX.Y.Z
+   ```
+4. Actions → CI для тега: тесты → сайт https://erlanes.github.io/Sobery-mashinu/ → GitHub Release с текстом
+   из `CHANGELOG.md` и файлами `sobery-mashinu.html` (офлайн, открыть с диска) и `sobery-mashinu-pwa.zip`.
+   Если в `CHANGELOG.md` нет раздела этой версии, публикация остановится — `tools/release_notes.py X.Y.Z` проверяет это.
+5. Версия кэша в `sw.js` — хеш сборки, поэтому установленное приложение обновится само.
+
+Переопубликовать тег (например, после сбоя GitHub): Actions → CI → Run workflow → выбрать тег.
