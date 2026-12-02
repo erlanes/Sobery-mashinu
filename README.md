@@ -57,7 +57,7 @@ docs/                   документация: архитектура, как
 - [docs/finales.md](docs/finales.md) — как сделать концовку (анимацию)
 - [docs/audio.md](docs/audio.md) — голос, звуки, музыка
 - [docs/workflow.md](docs/workflow.md) — **как мы разрабатываем**: роли, ветки, PR, релизы, разовая настройка GitHub
-- [docs/images.md](docs/images.md) — картинки через OpenAI (ChatGPT)
+- [docs/images.md](docs/images.md) — картинки через ChatGPT Plus (или API OpenAI)
 - [docs/release.md](docs/release.md) — выпуск версии
 - [docs/roadmap.md](docs/roadmap.md) — план развития
 - [CHANGELOG.md](CHANGELOG.md) — история изменений, [CREDITS.md](CREDITS.md) — источники звуков и шрифтов
