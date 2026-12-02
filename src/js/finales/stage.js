@@ -23,8 +23,15 @@ function bgMap(){
   const bw = b.offsetWidth, bh = b.offsetHeight, s = Math.max(bw/vb[2], bh/vb[3]);   // «slice», centred, bottom-aligned
   return {x: x => (bw - vb[2]*s)/2 + (x - vb[0])*s, y: y => bh - (vb[1] + vb[3] - y)*s};
 }
-// slide the background picture sideways by `units` of its 1200x800 units (the camera follows a machine); bgPan(0) puts it back
-function bgPan(units){ bgOff = units; fitBg(); }
+// slide the background picture sideways by `units` of its 1200x800 units (the camera follows a machine); bgPan(0) puts it back.
+// farK: how fast its far layer `g.far` (sky, sun, clouds) goes along: 1 — with the rest, 0 — it stands still
+function bgPan(units, farK=1){
+  bgOff = units; fitBg();
+  const f = document.querySelector('#bg .far'), d = units * (1 - farK);
+  if(f){ if(d) f.setAttribute('transform', `translate(${d} 0)`); else f.removeAttribute('transform'); }
+}
+// take out what a show drew into the background picture itself (the roller's road: `#bg .fxbg`)
+function bgTidy(){ document.querySelectorAll('#bg .fxbg').forEach(e=>e.remove()); }
 // a rectangle in the effect layer's own (unzoomed) pixels, kept in screen-like numbers so the shows can use it as before
 function lrect(el){
   const F = fxl.getBoundingClientRect(), z = F.width / Math.max(1, fxl.offsetWidth), R = el.getBoundingClientRect();
@@ -73,6 +80,6 @@ function startAct(){
   const bob = svg.animate([{transform:'translateY(0)'},{transform:'translateY(-1.2%)'},{transform:'translateY(0)'}],{duration:190,iterations:Infinity});
   return {tok, svg, bob};
 }
-function endAct(a){ stopLoops(); bgPan(0); if(actSpin) actSpin(); actSpin = null; a.bob.cancel(); stage.style.transform = ''; delete stage._tx; delete stage._flip; fxl.innerHTML = ''; fxf.innerHTML = ''; topEl.style.overflow = ''; driving = false; camZoom(1, 700); scheduleHand(5000); }
+function endAct(a){ stopLoops(); bgPan(0); bgTidy(); if(actSpin) actSpin(); actSpin = null; a.bob.cancel(); stage.style.transform = ''; delete stage._tx; delete stage._flip; delete stage._pan; fxl.innerHTML = ''; fxf.innerHTML = ''; topEl.style.overflow = ''; driving = false; camZoom(1, 700); scheduleHand(5000); }
 function engine(v=.8, d=1.8){ if(!playFx('engine', v)) sndEngine(d); }
 
