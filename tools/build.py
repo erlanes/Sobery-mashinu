@@ -2,7 +2,9 @@
 """Build the game from src/ and assets/ into dist/.
 
     python3 tools/build.py              build dist/
-    python3 tools/build.py --publish    build, then copy dist/web/ to the repository root (served by GitHub Pages)
+    python3 tools/build.py --serve      build, then serve dist/web/ on the home network (open it on the tablet)
+
+The site is published by GitHub Actions when a version tag is pushed (.github/workflows/ci.yml, docs/workflow.md).
 
 Outputs
     dist/web/                       the website / installable app (index.html + sw.js + manifest + icons)
@@ -124,10 +126,18 @@ def build():
     if mb > 15.5: print('warning: close to the 16 MB artifact limit')
     return version
 
-def publish():
-    for f in PUBLISHED: shutil.copy(os.path.join(DIST, 'web', f), os.path.join(ROOT, f))
-    print('copied dist/web/ to the repository root — commit and push to update the site')
+def serve(port=8000):
+    """dist/web/ over http for the phone or tablet on the same Wi-Fi"""
+    import functools, http.server, socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try: s.connect(('10.255.255.255', 1)); ip = s.getsockname()[0]   # no packet is sent: only picks the LAN address
+    except OSError: ip = 'localhost'
+    finally: s.close()
+    print(f'open on the tablet: http://{ip}:{port}/   (Ctrl+C to stop)')
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=os.path.join(DIST, 'web'))
+    http.server.ThreadingHTTPServer(('', port), handler).serve_forever()
 
 if __name__ == '__main__':
     build()
-    if '--publish' in sys.argv: publish()
+    if '--publish' in sys.argv: sys.exit('--publish is gone: the site is published by pushing a version tag (docs/workflow.md)')
+    if '--serve' in sys.argv: serve()

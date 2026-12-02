@@ -1,0 +1,7 @@
+# build: pictures -> WebP
+pillow
+# tests: python -m playwright install chromium (once)
+pytest
+playwright
+# picture generation (tools/images/generate.py); not needed for the build or tests
+openai

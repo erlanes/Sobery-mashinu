@@ -1,0 +1,11 @@
+# text files: always LF in the repository and in the working copy (also on Windows)
+* text=auto eol=lf
+# binary content: never touch
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.m4a binary
+*.wav binary
+*.woff2 binary
+*.zip binary
