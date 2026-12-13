@@ -11,7 +11,7 @@ let startLevel = function(){
   const intro = playPhrase('intro', 750), n = lastPhrase.intro;
   // the next phrase waits until the first one has been said to the end (it would cut it off)
   const len = !intro ? 0 : clipBuf[n] ? clipBuf[n].duration*1000 : atob(CLIPS[n]).length*8/64;   // 64 kbit/s recordings
-  setTimeout(()=>{ if(!drag && !Object.keys(filled).length) playClip('intro2'); }, intro ? 750 + len + 350 : 900);
+  setTimeout(()=>{ if(!drag && !Object.keys(filled).length) (playPhrase('start') || playClip('intro2')); }, intro ? 750 + len + 350 : 900);   // level's own start phrase («Для начала поставь корпус ракеты»), else the common one
 }
 playBtn.innerHTML = PLAY;
 playBtn.addEventListener('click', ()=>{ if(stage.classList.contains('done')) newGame(); startLevel(); });

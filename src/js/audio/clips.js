@@ -40,14 +40,31 @@ function playClip(name, delay=0, tries=0){
   }, delay);
   return true;
 }
+// a wheel when a wheel of the same kind is already on (truck, water truck, monster trucks): «Ещё одно колесо»
+const anotherWheel = it => /wheel/.test(it.type) && Object.keys(filled).some(k => SLOTS[k] && SLOTS[k].type === it.type);
 function labelFor(it){
-  if(/^wheel[12]$/.test(it.id) && (filled.wheelR || filled.wheelF)) return 'Ещё одно колесо';
+  if(anotherWheel(it)) return 'Ещё одно колесо';
   return it.name;
 }
 function playVoice(id, delay=0){
-  // second wheel of the truck: «Ещё одно колесо»
-  if(/^wheel[12]$/.test(id) && (filled.wheelR || filled.wheelF) && hasClip('wheel2')) return playClip('wheel2', delay);
+  const it = L.parts.find(p => p.id === id);
+  if(it && anotherWheel(it) && hasClip('wheel2')) return playClip('wheel2', delay);
   if(VOICE[id]) playClip(VOICE[id], delay);
+}
+// a part that has to wait for another one: «Сначала поставь раму» (by the type of the part it waits for)
+const FIRST = {hood:'firstHood', cab:'firstCab', frame:'firstFrame', bframe:'firstFrame', dframe:'firstFrame',
+               bbody:'firstBody', dbody:'firstBody', shark:'firstShark', rbody:'firstHull'};
+function blockedBy(it){   // the slot this part is waiting for, if every free place for it waits for that slot
+  let pre = null;
+  for(const k in SLOTS){
+    if(filled[k] || SLOTS[k].type !== it.type) continue;
+    const a = SLOTS[k].after; if(!a || filled[a]) return null; pre = pre || a;
+  }
+  return pre;
+}
+function sayFirst(k){
+  showLabel('Сначала: ' + SLOTS[k].name);
+  playClip(FIRST[SLOTS[k].type], 150);
 }
 function playPhrase(kind, delay=0){
   const list = (L.phrases[kind] || PHRASES[kind] || []).filter(hasClip); if(!list.length) return false; let n = list[rnd(list.length)];
