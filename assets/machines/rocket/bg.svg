@@ -5,7 +5,7 @@
 <g id="bush8"><circle cx="-30" cy="0" r="30" fill="#5aab2c"/><circle cx="10" cy="-12" r="36" fill="#66bb33"/><circle cx="45" cy="2" r="26" fill="#5aab2c"/></g>
 </defs>
 <rect x="-40" width="1280" height="800" fill="url(#sky8)"/>
-<g transform="translate(980 120)"><g stroke="#ffd54f" stroke-width="10" stroke-linecap="round"><path d="M0 -95 V-75 M0 75 V95 M-95 0 H-75 M75 0 H95 M-67 -67 L-53 -53 M53 53 L67 67 M-67 67 L-53 53 M53 -53 L67 -67"/></g><circle r="58" fill="#ffd54f" stroke="#ffb300" stroke-width="6"/></g>
+<g transform="translate(1130 125)"><g stroke="#ffd54f" stroke-width="10" stroke-linecap="round"><path d="M0 -95 V-75 M0 75 V95 M-95 0 H-75 M75 0 H95 M-67 -67 L-53 -53 M53 53 L67 67 M-67 67 L-53 53 M53 -53 L67 -67"/></g><circle r="58" fill="#ffd54f" stroke="#ffb300" stroke-width="6"/></g>
 <use href="#cl8" transform="translate(230 130)"/><use href="#cl8" transform="translate(640 70) scale(.8)"/><use href="#cl8" transform="translate(1110 280) scale(.6)"/><use href="#cl8" transform="translate(90 300) scale(.55)"/>
 <!-- far hills and the field -->
 <path d="M-40 547 L0 560 Q160 500 330 545 Q520 490 700 540 Q900 485 1200 545 L1240 537 L1240 800 L-40 800 Z" fill="#9ed47a"/>
@@ -22,17 +22,19 @@
 <path d="M-40 678 L0 680 Q600 655 1200 680 L1240 678 L1240 800 L-40 800 Z" fill="#cfd8dc"/>
 <path d="M-40 678 L0 680 Q600 655 1200 680 L1240 678" fill="none" stroke="#b0bec5" stroke-width="6"/>
 <g stroke="#b0bec5" stroke-width="4" stroke-linecap="round"><path d="M120 720 L40 800 M300 705 L250 800 M900 705 L950 800 M1080 720 L1160 800"/></g>
-<!-- the service tower on the right (not under the rocket): its three lamps light up one by one for the countdown
-     (#lamp1..#lamp3, the colour to light each one with is in its data-on); class "solo": not repeated in the mirrors -->
+<!-- the service tower on the right, clear of the rocket's fins on every screen: its three lamps light up one by one
+     for the countdown (#lamp1..#lamp3, the colour to light each one with is in its data-on). The lamp box hangs on the
+     tower's left side, so it stays in sight on a phone too (there the finale pulls the camera back: x up to ~979);
+     class "solo": not repeated in the mirrors -->
 <g class="solo">
-<path d="M820 790 V230 M880 790 V230" stroke="#e53935" stroke-width="12" stroke-linecap="round"/>
-<path d="M820 780 L880 720 L820 660 L880 600 L820 540 L880 480 L820 420 L880 360 L820 300 L880 240 M880 780 L820 720 L880 660 L820 600 L880 540 L820 480 L880 420 L820 360 L880 300 L820 240" fill="none" stroke="#ef5350" stroke-width="6"/>
-<path d="M808 230 H892" stroke="#c62828" stroke-width="12" stroke-linecap="round"/>
-<path d="M820 520 H770 M820 610 H780" stroke="#e53935" stroke-width="10" stroke-linecap="round"/>
-<rect x="746" y="246" width="66" height="206" rx="22" fill="#37474f" stroke="#263238" stroke-width="6"/>
-<circle id="lamp1" class="lamp lamp1" data-on="#ff5252" cx="779" cy="286" r="23" fill="#5d4037" stroke="#263238" stroke-width="4"/>
-<circle id="lamp2" class="lamp lamp2" data-on="#ffd740" cx="779" cy="349" r="23" fill="#5d4037" stroke="#263238" stroke-width="4"/>
-<circle id="lamp3" class="lamp lamp3" data-on="#69f0ae" cx="779" cy="412" r="23" fill="#5d4037" stroke="#263238" stroke-width="4"/>
+<path d="M975 790 V250 M1035 790 V250" stroke="#e53935" stroke-width="12" stroke-linecap="round"/>
+<path d="M975 780 L1035 720 L975 660 L1035 600 L975 540 L1035 480 L975 420 L1035 360 L975 300 L1035 250 M1035 780 L975 720 L1035 660 L975 600 L1035 540 L975 480 L1035 420 L975 360 L1035 300 L975 250" fill="none" stroke="#ef5350" stroke-width="6"/>
+<path d="M963 250 H1047" stroke="#c62828" stroke-width="12" stroke-linecap="round"/>
+<path d="M975 560 H930 M975 640 H940" stroke="#e53935" stroke-width="10" stroke-linecap="round"/>
+<rect x="912" y="282" width="64" height="222" rx="22" fill="#37474f" stroke="#263238" stroke-width="6"/>
+<circle id="lamp1" class="lamp lamp1" data-on="#ff5252" cx="944" cy="325" r="24" fill="#5d4037" stroke="#263238" stroke-width="4"/>
+<circle id="lamp2" class="lamp lamp2" data-on="#ffd740" cx="944" cy="393" r="24" fill="#5d4037" stroke="#263238" stroke-width="4"/>
+<circle id="lamp3" class="lamp lamp3" data-on="#69f0ae" cx="944" cy="461" r="24" fill="#5d4037" stroke="#263238" stroke-width="4"/>
 </g>
 <!-- the launch pad: a low flat platform in the middle; its top (y 742..790) is where the rocket stands on any screen.
      class "solo": the mirrors on wide screens have no pads -->

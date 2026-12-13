@@ -31,7 +31,19 @@ function bgPan(units, farK=1){
   if(f){ if(d) f.setAttribute('transform', `translate(${d} 0)`); else f.removeAttribute('transform'); }
 }
 // take out what a show drew into the background picture itself (the roller's road, space over the launch pad: `#bg .fxbg`)
-function bgTidy(){ document.querySelectorAll('#bg .fxbg').forEach(e=>e.remove()); }
+// and put out the lamps it lit (bgLampOn)
+function bgTidy(){ bgLampsOff(); document.querySelectorAll('#bg .fxbg').forEach(e=>e.remove()); }
+// light a lamp of the background picture (the rocket's countdown: #lamp1..#lamp3) with the colour in its data-on, with a
+// soft glow (a `.fxbg.glow` circle put before `under`, so it lies under all the lamps); it keeps its own colour in data-off
+function bgLampOn(l, under){
+  if(!l || l.dataset.off) return;
+  l.dataset.off = l.getAttribute('fill'); l.setAttribute('fill', l.dataset.on);
+  (under || l).insertAdjacentHTML('beforebegin', `<circle class="fxbg glow" cx="${l.getAttribute('cx')}" cy="${l.getAttribute('cy')}" r="${+l.getAttribute('r') * 1.5}" fill="${l.dataset.on}" opacity=".45"/>`);
+}
+function bgLampsOff(){
+  document.querySelectorAll('#bg [data-off]').forEach(l=>{ l.setAttribute('fill', l.dataset.off); l.removeAttribute('data-off'); });
+  document.querySelectorAll('#bg .glow').forEach(e=>e.remove());
+}
 // the sky colour at the top of this level's background picture (its first gradient stop): the pulled-back camera fills the top with it
 function bgSky(){ const m = L.bg.match(/stop-color="(#[0-9a-fA-F]{3,6})"/); return m ? m[1] : ''; }
 // the colour of the strip over the scene while the camera is pulled back (camZoom): a colour, or none — the picture's sky

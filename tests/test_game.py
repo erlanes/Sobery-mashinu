@@ -255,6 +255,29 @@ def test_camera_rises_into_space_and_comes_back(game, size):
     g.js("stopDrive()"); g.wait(100)
     assert g.js(tidy), 'home did not put the background back'
 
+@pytest.mark.parametrize('size', [(1180, 820), (390, 844)])
+def test_rocket_finale_home_mid_flight_tidies_up(game, size):
+    """rocket (#29): «home» in the middle of the flight puts everything back — the camera, space, the flames and smoke,
+    the stage, the strip over the scene, the countdown lamps, the roar; nothing moves on after it"""
+    g = game(size=size); g.open_level(MACHINES.index('rocket')); g.finish_level(); g.wait(4800)
+    vb = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
+    lamps = "[1, 2, 3].map(i => document.querySelector('#bg #lamp' + i).getAttribute('fill')).join()"
+    unlit = g.js(lamps)
+    g.js('act()'); g.wait(7500)
+    assert g.js("driving && bgOffY > 0 && !!document.querySelector('#bg .space') && fxl.children.length > 0"
+                " && stage.style.transform !== ''"), 'the rocket is not flying at 7.5 s'
+    assert g.js(lamps) != unlit and g.js('loops.length') > 0, 'no lit lamps or no roar during the flight'
+    tidy = ("bgOffY === 0 && !document.querySelector('#bg .fxbg') && fxl.innerHTML === '' && fxf.innerHTML === ''"
+            " && stage.style.transform === '' && stage.style.opacity === '' && topEl.style.background === ''"
+            " && topEl.style.overflow === '' && loops.length === 0 && camK === 1 && !driving"
+            " && !document.querySelector('#bg [data-off]')")
+    g.js('stopDrive()'); g.wait(150)
+    assert g.js(tidy), 'home did not tidy up'
+    g.wait(600)   # no frame of the show runs on after it
+    assert g.js(tidy), 'the show went on after home'
+    assert g.js(lamps) == unlit, 'the countdown lamps stayed lit'
+    assert g.js("document.querySelector('#bg svg').getAttribute('viewBox')") == vb, 'the background did not come back'
+
 def test_truck_body_lifts_without_a_jump(game):
     """the dump body that lifts in the finale is cut out of the finished picture: putting it in changes nothing
     on screen; «home» in the middle of the lift takes it out and puts the whole picture back (#14)"""

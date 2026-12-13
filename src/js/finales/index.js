@@ -1,4 +1,4 @@
-const ACTS = {roller:actRoller, shark:actSharkSea, bull:actBull, tractor:actTractor, truck:actTruck, water:actWater, dog:actDog};
+const ACTS = {roller:actRoller, shark:actSharkSea, bull:actBull, tractor:actTractor, truck:actTruck, water:actWater, dog:actDog, rocket:actRocket};
 function act(){
   if(!canDrive || driving || !stage.classList.contains('done')) return;
   const f = ACTS[L.act]; if(f) f(); else drive();
