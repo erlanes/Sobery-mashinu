@@ -7,6 +7,12 @@
 Новые картинки, нарисованные ChatGPT (проект ChatGPT Plus или API OpenAI), записываются сюда:
 файл в `assets/`, источник и дата — из `.json` рядом с картинкой в `art-inbox/`.
 
+| Файл (`assets/machines/`) | Источник |
+|---|---|
+| rocket/img/final_1.png, rocket/img/slots-*.png (ракета: корпус с отсеками, крылья, двери, кабина) | ChatGPT Plus, проект „Собери машину — художник“, 13.12.2026; крылья вырезаны автором вручную |
+| rocket/img/smoke-1..4.png (дым) | ChatGPT Plus, проект „Собери машину — художник“, 13.12.2026 |
+| rocket/img/planet.png, rocket/img/moon.png (планета и луна) | ChatGPT Plus, проект „Собери машину — художник“, 13.12.2026 |
+
 ## Шрифт
 Rubik — SIL Open Font License 1.1 (Google Fonts).
 

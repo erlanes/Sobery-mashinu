@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab8f5"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient>
+<g id="cl8" fill="#fff"><ellipse cx="0" cy="0" rx="60" ry="30"/><circle cx="-35" cy="-10" r="30"/><circle cx="10" cy="-28" r="38"/><circle cx="45" cy="-8" r="28"/></g>
+<g id="bush8"><circle cx="-30" cy="0" r="30" fill="#5aab2c"/><circle cx="10" cy="-12" r="36" fill="#66bb33"/><circle cx="45" cy="2" r="26" fill="#5aab2c"/></g>
+</defs>
+<rect x="-40" width="1280" height="800" fill="url(#sky8)"/>
+<g transform="translate(1130 125)"><g stroke="#ffd54f" stroke-width="10" stroke-linecap="round"><path d="M0 -95 V-75 M0 75 V95 M-95 0 H-75 M75 0 H95 M-67 -67 L-53 -53 M53 53 L67 67 M-67 67 L-53 53 M53 -53 L67 -67"/></g><circle r="58" fill="#ffd54f" stroke="#ffb300" stroke-width="6"/></g>
+<use href="#cl8" transform="translate(230 130)"/><use href="#cl8" transform="translate(640 70) scale(.8)"/><use href="#cl8" transform="translate(1110 280) scale(.6)"/><use href="#cl8" transform="translate(90 300) scale(.55)"/>
+<!-- far hills and the field -->
+<path d="M-40 547 L0 560 Q160 500 330 545 Q520 490 700 540 Q900 485 1200 545 L1240 537 L1240 800 L-40 800 Z" fill="#9ed47a"/>
+<path d="M-40 607 L0 610 Q300 585 600 600 Q900 585 1200 610 L1240 607 L1240 800 L-40 800 Z" fill="#7cc44f"/>
+<use href="#bush8" transform="translate(150 610)"/><use href="#bush8" transform="translate(1060 612) scale(.85)"/>
+<!-- the hangar on the left -->
+<g transform="translate(180 470)">
+<path d="M0 140 V60 Q90 -10 180 60 V140 Z" fill="#eceff1" stroke="#78909c" stroke-width="6" stroke-linejoin="round"/>
+<path d="M40 140 V80 H140 V140" fill="#b0bec5" stroke="#78909c" stroke-width="5"/>
+<path d="M40 100 H140 M40 120 H140 M90 80 V140" stroke="#90a4ae" stroke-width="3"/>
+<circle cx="90" cy="45" r="14" fill="#81d4fa" stroke="#78909c" stroke-width="4"/>
+</g>
+<!-- the concrete ground of the launch site -->
+<path d="M-40 678 L0 680 Q600 655 1200 680 L1240 678 L1240 800 L-40 800 Z" fill="#cfd8dc"/>
+<path d="M-40 678 L0 680 Q600 655 1200 680 L1240 678" fill="none" stroke="#b0bec5" stroke-width="6"/>
+<g stroke="#b0bec5" stroke-width="4" stroke-linecap="round"><path d="M120 720 L40 800 M300 705 L250 800 M900 705 L950 800 M1080 720 L1160 800"/></g>
+<!-- the service tower on the right, clear of the rocket's fins on every screen: its three lamps light up one by one
+     for the countdown (#lamp1..#lamp3, the colour to light each one with is in its data-on). The lamp box hangs on the
+     tower's left side, so it stays in sight on a phone too (there the finale pulls the camera back: x up to ~979);
+     class "solo": not repeated in the mirrors -->
+<g class="solo">
+<path d="M975 790 V250 M1035 790 V250" stroke="#e53935" stroke-width="12" stroke-linecap="round"/>
+<path d="M975 780 L1035 720 L975 660 L1035 600 L975 540 L1035 480 L975 420 L1035 360 L975 300 L1035 250 M1035 780 L975 720 L1035 660 L975 600 L1035 540 L975 480 L1035 420 L975 360 L1035 300 L975 250" fill="none" stroke="#ef5350" stroke-width="6"/>
+<path d="M963 250 H1047" stroke="#c62828" stroke-width="12" stroke-linecap="round"/>
+<path d="M975 560 H930 M975 640 H940" stroke="#e53935" stroke-width="10" stroke-linecap="round"/>
+<rect x="912" y="282" width="64" height="222" rx="22" fill="#37474f" stroke="#263238" stroke-width="6"/>
+<circle id="lamp1" class="lamp lamp1" data-on="#ff5252" cx="944" cy="325" r="24" fill="#5d4037" stroke="#263238" stroke-width="4"/>
+<circle id="lamp2" class="lamp lamp2" data-on="#ffd740" cx="944" cy="393" r="24" fill="#5d4037" stroke="#263238" stroke-width="4"/>
+<circle id="lamp3" class="lamp lamp3" data-on="#69f0ae" cx="944" cy="461" r="24" fill="#5d4037" stroke="#263238" stroke-width="4"/>
+</g>
+<!-- the launch pad: a low flat platform in the middle; its top (y 742..790) is where the rocket stands on any screen.
+     class "solo": the mirrors on wide screens have no pads -->
+<g class="solo">
+<path d="M372 742 L828 742 L866 790 L334 790 Z" fill="#b0bec5" stroke="#78909c" stroke-width="6" stroke-linejoin="round"/>
+<ellipse cx="600" cy="766" rx="170" ry="12" fill="#90a4ae"/>
+<path d="M334 790 L866 790 L866 800 L334 800 Z" fill="#78909c"/>
+<path d="M350 790 h26 l-8 10 h-26 Z M430 790 h26 l-8 10 h-26 Z M510 790 h26 l-8 10 h-26 Z M590 790 h26 l-8 10 h-26 Z M670 790 h26 l-8 10 h-26 Z M750 790 h26 l-8 10 h-26 Z M830 790 h26 l-8 10 h-26 Z" fill="#ffca28"/>
+</g>
+</svg>

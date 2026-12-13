@@ -4,6 +4,7 @@ const VOICE = {   // part id -> clip (recorded by dad); both wheels share one cl
   tail:'tail', propeller:'propeller', sail:'sail', anchor:'anchor', battery:'battery', brush:'brush', spring:'spring', track:'track',
   wheel1:'wheel', wheel2:'wheel', tcab:'cab', body:'body',
   drum:'drum', rwheel:'wheel', rcab:'cab', win:'glass', brk:'holder',
+  rdome:'cab',   // rocket: the dome is called «Кабина»; the other rocket parts have no recordings yet
   tank:'tank', bow:'bow', noz1:'noz', noz2:'noz',
   swheel1:'wheel', swheel2:'wheel', shock1:'spring', shock2:'spring', swin:'glass',
   sframe:'frame', exh:'exh', shark:'shark', fin:'fin', pec:'fin', stail:'tailF', bframe:'frame', horns:'horns', gate:'gate', sticker:'sticker', dframe:'frame', dexh:'exh', ear:'ear', dtail:'tailF',

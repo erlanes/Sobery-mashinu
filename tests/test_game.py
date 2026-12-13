@@ -224,6 +224,60 @@ def test_roller_loop_is_seamless(game, size):
         assert mx <= 24 and n <= 10, f'{name}: the picture differs (max {mx}, {n} pixels)'
     g.js('bgPan(0); bgTidy(); camZoom(1, 0)')
 
+@pytest.mark.parametrize('size', [(390, 844), (844, 390)])
+def test_camera_rises_into_space_and_comes_back(game, size):
+    """the vertical camera for the rocket (#29): bgRise moves the background picture down in both fitBg branches
+    (narrow and wide), spaceAbove draws space over it, the strip over a pulled-back camera goes dark with it;
+    endAct and stopDrive (home) put the picture, the space and the strip back"""
+    g = game(size=size); g.open_level(0); g.finish_level(); g.wait(4800)
+    vb = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
+    def risen(units, was):   # only y of the viewBox changed (x and the width depend on the zoom)
+        v = g.js("document.querySelector('#bg svg').getAttribute('viewBox')").split()
+        return v[0] == was.split()[0] and float(v[1]) == -units and v[2:] == was.split()[2:]
+    tidy = ("bgOffY === 0 && !document.querySelector('#bg .fxbg') && topEl.style.background === ''"
+            " && document.querySelector('#bg svg').getAttribute('viewBox') === " + repr(vb))
+    # 1. pulled back (as on a phone), risen, then the show ends
+    g.js("window._a = startAct(); camZoom(.7, 0)")
+    vbz = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
+    g.js("window._sp = spaceAbove(); bgRise(1500)"); g.wait(100)
+    assert risen(1500, vbz), 'the background did not go down'
+    assert g.js("_sp === document.querySelector('#bg svg > .fxbg.space') && _sp.querySelectorAll('.star').length >= 60"
+                " && !!_sp.querySelector('.planet') && !!_sp.querySelector('.moon')"), 'no space with stars, planet and moon'
+    assert g.js("Math.abs(bgMap().y(-1500)) < 1"), 'bgMap does not know the camera went up'
+    assert g.js("topEl.style.background.includes('gradient') && !topEl.style.background.includes('rgb(90, 184, 245)')"), \
+        'the strip over the pulled-back camera stayed blue'
+    g.js("endAct(_a)"); g.wait(800)
+    assert g.js(tidy + " && camK === 1"), 'endAct did not put the background back'
+    # 2. no pull-back (startAct({zoom:false})), risen, the strip recoloured by hand, then «home»
+    g.js("window._a = startAct({zoom: false}); spaceAbove({stars: 70}); bgRise(800); topSky('#0a1235')"); g.wait(100)
+    assert g.js('camK') == 1, 'startAct({zoom:false}) pulled the camera back'
+    assert risen(800, vb) and g.js("topEl.style.background !== ''")
+    g.js("stopDrive()"); g.wait(100)
+    assert g.js(tidy), 'home did not put the background back'
+
+@pytest.mark.parametrize('size', [(1180, 820), (390, 844)])
+def test_rocket_finale_home_mid_flight_tidies_up(game, size):
+    """rocket (#29): «home» in the middle of the flight puts everything back — the camera, space, the flames and smoke,
+    the stage, the strip over the scene, the countdown lamps, the roar; nothing moves on after it"""
+    g = game(size=size); g.open_level(MACHINES.index('rocket')); g.finish_level(); g.wait(4800)
+    vb = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
+    lamps = "[1, 2, 3].map(i => document.querySelector('#bg #lamp' + i).getAttribute('fill')).join()"
+    unlit = g.js(lamps)
+    g.js('act()'); g.wait(7500)
+    assert g.js("driving && bgOffY > 0 && !!document.querySelector('#bg .space') && fxl.children.length > 0"
+                " && stage.style.transform !== ''"), 'the rocket is not flying at 7.5 s'
+    assert g.js(lamps) != unlit and g.js('loops.length') > 0, 'no lit lamps or no roar during the flight'
+    tidy = ("bgOffY === 0 && !document.querySelector('#bg .fxbg') && fxl.innerHTML === '' && fxf.innerHTML === ''"
+            " && stage.style.transform === '' && stage.style.opacity === '' && topEl.style.background === ''"
+            " && topEl.style.overflow === '' && loops.length === 0 && camK === 1 && !driving"
+            " && !document.querySelector('#bg [data-off]')")
+    g.js('stopDrive()'); g.wait(150)
+    assert g.js(tidy), 'home did not tidy up'
+    g.wait(600)   # no frame of the show runs on after it
+    assert g.js(tidy), 'the show went on after home'
+    assert g.js(lamps) == unlit, 'the countdown lamps stayed lit'
+    assert g.js("document.querySelector('#bg svg').getAttribute('viewBox')") == vb, 'the background did not come back'
+
 def test_truck_body_lifts_without_a_jump(game):
     """the dump body that lifts in the finale is cut out of the finished picture: putting it in changes nothing
     on screen; «home» in the middle of the lift takes it out and puts the whole picture back (#14)"""
@@ -252,3 +306,12 @@ def test_truck_body_lifts_without_a_jump(game):
     assert g.js("stage.querySelector('svg').children.length") == kids, 'the dump body was left on the stage'
     assert g.js("stage.querySelector('svg image.final').getAttribute('href')") == href, 'the whole picture was not put back'
     assert g.js('camK') == 1, 'the camera did not come back'
+
+@pytest.mark.parametrize('size', [(844, 390), (390, 844), (1180, 820)])
+def test_menu_cards_fit_the_screen(game, size):
+    """every machine card in the menu is fully on screen: nothing to scroll for, even on a low landscape phone"""
+    g = game(size=size)
+    out = g.js("""[...document.querySelectorAll('.lvl')].map((c, i) => [i, c.getBoundingClientRect()])
+        .filter(([i, r]) => r.left < 0 || r.top < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5).map(([i]) => i)""")
+    assert g.js("document.querySelectorAll('.lvl').length") == len(MACHINES)
+    assert out == [], f'cards off screen: {out}'

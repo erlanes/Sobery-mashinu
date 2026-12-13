@@ -7,6 +7,8 @@ img{-webkit-user-drag:none;pointer-events:none}
 #stage{position:absolute}
 #stage svg{position:absolute;inset:0;overflow:visible}
 #bg{position:absolute;inset:0;overflow:hidden}#bg svg{width:100%;height:100%;display:block}
+#bg .space .star{animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
 #stage g.ghost{animation:glow 1.6s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
 #stage g.ghost.off{display:none}
@@ -59,7 +61,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 #overlay.win #play{width:min(20vw,17vh,120px);height:min(20vw,17vh,120px);background:#ff9800;box-shadow:0 8px 0 #b26a00,0 12px 20px rgba(0,0,0,.3);animation:none}
 #next{display:none;position:relative}
 #overlay.win #next{display:flex}
-#next img{position:absolute;width:62%;left:19%;bottom:58%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+#next img{position:absolute;width:62%;max-height:44%;object-fit:contain;object-position:50% 100%;left:19%;bottom:58%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
 #next svg{width:46%;height:46%;margin-top:24%}
 #levels{display:flex;flex-wrap:wrap;justify-content:center;gap:min(4vw,22px);max-width:calc(2*min(42vw,24vh,320px) + min(4vw,22px) + 2px)}
 #overlay.menu #btns{display:none}
@@ -80,7 +82,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 .lvl{border-color:#fb8c00}
 #overlay.easy .lvl{border-color:#43a047}
 @media (orientation:landscape){#levels{max-width:calc(3*min(22vw,27vh,280px) + 2*min(4vw,22px) + 2px)} .lvl{width:min(22vw,27vh,280px);height:min(16vw,19.5vh,200px)}}
-@media (orientation:landscape) and (max-height:560px){#levels{max-width:none;flex-wrap:nowrap;gap:min(2vw,14px)} .lvl{width:min(12.2vw,44vh,200px);height:min(9vw,32vh,145px);padding:4px;border-width:4px}}
+@media (orientation:landscape) and (max-height:560px){#levels{max-width:none;flex-wrap:nowrap;gap:min(2vw,14px)} .lvl{width:min(10.6vw,44vh,200px);height:min(7.8vw,32vh,145px);padding:4px;border-width:4px}}
 #reset{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));font:800 14px/1 Rubik,system-ui,sans-serif;color:#456;background:rgba(255,255,255,.6);border:2px solid rgba(69,85,102,.35);border-radius:16px;padding:8px 12px;cursor:pointer}
 #overlay.menu #reset{display:flex;align-items:center;gap:8px}
 #reset .ask{display:none}#reset.asking .ask{display:inline-flex;gap:8px}#reset.asking .lbl{display:none}
