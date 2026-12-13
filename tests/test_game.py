@@ -252,3 +252,12 @@ def test_truck_body_lifts_without_a_jump(game):
     assert g.js("stage.querySelector('svg').children.length") == kids, 'the dump body was left on the stage'
     assert g.js("stage.querySelector('svg image.final').getAttribute('href')") == href, 'the whole picture was not put back'
     assert g.js('camK') == 1, 'the camera did not come back'
+
+@pytest.mark.parametrize('size', [(844, 390), (390, 844), (1180, 820)])
+def test_menu_cards_fit_the_screen(game, size):
+    """every machine card in the menu is fully on screen: nothing to scroll for, even on a low landscape phone"""
+    g = game(size=size)
+    out = g.js("""[...document.querySelectorAll('.lvl')].map((c, i) => [i, c.getBoundingClientRect()])
+        .filter(([i, r]) => r.left < 0 || r.top < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5).map(([i]) => i)""")
+    assert g.js("document.querySelectorAll('.lvl').length") == len(MACHINES)
+    assert out == [], f'cards off screen: {out}'

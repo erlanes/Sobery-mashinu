@@ -1,0 +1,137 @@
+{
+ "color": "#3b6fd8",
+ "title": "Собери ракету",
+ "act": "rocket",
+ "slots": {
+  "body": {
+   "type": "rbody",
+   "name": "Корпус"
+  },
+  "doorL": {
+   "type": "rdoor",
+   "name": "Дверь",
+   "after": "body"
+  },
+  "doorR": {
+   "type": "rdoor",
+   "name": "Дверь",
+   "after": "body"
+  },
+  "dome": {
+   "type": "rdome",
+   "name": "Кабина",
+   "after": "body"
+  },
+  "finL": {
+   "type": "rfin",
+   "name": "Крыло",
+   "after": "body",
+   "with": "finLn"
+  },
+  "finR": {
+   "type": "rfin",
+   "name": "Крыло",
+   "after": "body",
+   "with": "finRn"
+  },
+  "nozL": {
+   "type": "rnoz",
+   "name": "Сопло",
+   "after": "body"
+  },
+  "nozM": {
+   "type": "rnoz",
+   "name": "Сопло",
+   "after": "body"
+  },
+  "nozR": {
+   "type": "rnoz",
+   "name": "Сопло",
+   "after": "body"
+  }
+ },
+ "parts": [
+  {
+   "id": "rbody",
+   "type": "rbody",
+   "name": "Корпус",
+   "scene": "body"
+  },
+  {
+   "id": "rdoor1",
+   "type": "rdoor",
+   "name": "Дверь",
+   "scene": "doorL",
+   "tray": 0.8
+  },
+  {
+   "id": "rdoor2",
+   "type": "rdoor",
+   "name": "Дверь",
+   "scene": "doorR",
+   "tray": 0.8
+  },
+  {
+   "id": "rdome",
+   "type": "rdome",
+   "name": "Кабина",
+   "scene": "dome",
+   "tray": 0.85
+  },
+  {
+   "id": "rfin1",
+   "type": "rfin",
+   "name": "Крыло",
+   "scene": "finL",
+   "tray": 0.8
+  },
+  {
+   "id": "rfin2",
+   "type": "rfin",
+   "name": "Крыло",
+   "scene": "finR",
+   "tray": 0.8
+  },
+  {
+   "id": "rnoz1",
+   "type": "rnoz",
+   "name": "Сопло",
+   "scene": "nozL",
+   "tray": 0.6
+  },
+  {
+   "id": "rnoz2",
+   "type": "rnoz",
+   "name": "Сопло",
+   "scene": "nozM",
+   "tray": 0.6
+  },
+  {
+   "id": "rnoz3",
+   "type": "rnoz",
+   "name": "Сопло",
+   "scene": "nozR",
+   "tray": 0.6
+  }
+ ],
+ "wrong": {
+  "allExcept": [
+   "wing",
+   "tail"
+  ]
+ },
+ "wrongN": 5,
+ "far": {},
+ "phrases": {
+  "intro": [],
+  "win2": [],
+  "no": [
+   "no1",
+   "no2",
+   "no3",
+   "noA",
+   "noB",
+   "noC"
+  ]
+ }
+}
