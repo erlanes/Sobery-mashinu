@@ -1,0 +1,144 @@
+{
+ "view": [
+  -10,
+  -10,
+  724,
+  800
+ ],
+ "static": {},
+ "slots": {
+  "finL": {
+   "bbox": [
+    0.0,
+    347.7,
+    164,
+    363
+   ],
+   "art": "<image href=\"@file:img/slots-finL-art_1.png\" x=\"0.0\" y=\"347.7\" width=\"164\" height=\"363\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-finL-ghost_1.png\" x=\"0.0\" y=\"347.7\" width=\"164\" height=\"363\" preserveAspectRatio=\"none\"/>",
+   "png": "@file:img/slots-finL-png.png"
+  },
+  "finR": {
+   "bbox": [
+    539.3,
+    348.4,
+    165,
+    362
+   ],
+   "art": "<image href=\"@file:img/slots-finR-art_1.png\" x=\"539.3\" y=\"348.4\" width=\"165\" height=\"362\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-finR-ghost_1.png\" x=\"539.3\" y=\"348.4\" width=\"165\" height=\"362\" preserveAspectRatio=\"none\"/>",
+   "png": "@file:img/slots-finR-png.png"
+  },
+  "body": {
+   "bbox": [
+    142.3,
+    0.0,
+    419,
+    780
+   ],
+   "art": "<image href=\"@file:img/slots-body-art_1.png\" x=\"142.3\" y=\"0.0\" width=\"419\" height=\"780\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-body-ghost_1.png\" x=\"142.3\" y=\"0.0\" width=\"419\" height=\"780\" preserveAspectRatio=\"none\"/>",
+   "png": "@file:img/slots-body-png.png"
+  },
+  "doorL": {
+   "bbox": [
+    156.2,
+    290.0,
+    197,
+    232
+   ],
+   "art": "<image href=\"@file:img/slots-doorL-art_1.png\" x=\"156.2\" y=\"290.0\" width=\"197\" height=\"232\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-doorL-ghost_1.png\" x=\"156.2\" y=\"290.0\" width=\"197\" height=\"232\" preserveAspectRatio=\"none\"/>",
+   "png": "@file:img/slots-doorL-png.png"
+  },
+  "doorR": {
+   "bbox": [
+    351.4,
+    290.0,
+    196,
+    232
+   ],
+   "art": "<image href=\"@file:img/slots-doorR-art_1.png\" x=\"351.4\" y=\"290.0\" width=\"196\" height=\"232\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-doorR-ghost_1.png\" x=\"351.4\" y=\"290.0\" width=\"196\" height=\"232\" preserveAspectRatio=\"none\"/>",
+   "png": "@file:img/slots-doorR-png.png"
+  },
+  "dome": {
+   "bbox": [
+    193.3,
+    69.9,
+    319,
+    181
+   ],
+   "art": "<image href=\"@file:img/slots-dome-art_1.png\" x=\"193.3\" y=\"69.9\" width=\"319\" height=\"181\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-dome-ghost_1.png\" x=\"193.3\" y=\"69.9\" width=\"319\" height=\"181\" preserveAspectRatio=\"none\"/>",
+   "png": "@file:img/slots-dome-png.png"
+  }
+ },
+ "order": [
+  [
+   "slot",
+   "finL"
+  ],
+  [
+   "slot",
+   "finR"
+  ],
+  [
+   "slot",
+   "body"
+  ],
+  [
+   "slot",
+   "doorL"
+  ],
+  [
+   "slot",
+   "doorR"
+  ],
+  [
+   "slot",
+   "dome"
+  ]
+ ],
+ "final": "<image href=\"@file:img/final_1.png\" x=\"0\" y=\"0\" width=\"704\" height=\"780\" preserveAspectRatio=\"none\" class=\"final\"/>",
+ "nozzles": [
+  {
+   "id": "finL",
+   "x": 103.0,
+   "y": 700.4,
+   "w": 54.1
+  },
+  {
+   "id": "nozL",
+   "x": 237.4,
+   "y": 749.0,
+   "w": 95.4
+  },
+  {
+   "id": "nozM",
+   "x": 351.7,
+   "y": 770.9,
+   "w": 131.9
+  },
+  {
+   "id": "nozR",
+   "x": 466.9,
+   "y": 749.0,
+   "w": 96.1
+  },
+  {
+   "id": "finR",
+   "x": 602.5,
+   "y": 699.8,
+   "w": 57.1
+  }
+ ],
+ "smoke": [
+  "@file:img/smoke-1.png",
+  "@file:img/smoke-2.png",
+  "@file:img/smoke-3.png",
+  "@file:img/smoke-4.png"
+ ],
+ "planet": "@file:img/planet.png",
+ "moon": "@file:img/moon.png"
+}
