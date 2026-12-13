@@ -73,12 +73,13 @@ addEventListener('pointerup', e=>{
   if(pending && e.pointerId===pending.id){   // a quick tap: in easy mode the part goes to its place
     const p = pending; clearPend(); const k = easyMode && Math.hypot(e.clientX-p.x, e.clientY-p.y) <= TAP_R && easySlot(p.d._it);
     if(k){ startDrag(e, p.d, p.x, p.y); if(drag) autoPlace(k); }
+    else if(easyMode){ const pre = blockedBy(p.d._it); if(pre) sayFirst(pre); }
     return;
   }
   if(drag && e.pointerId===drag.id && !drag.busy){
     if(Math.hypot(e.clientX-drag.sx, e.clientY-drag.sy) > TAP_R) return drop();
     const k = easyMode && easySlot(drag.d._it);   // pressed (a slow or shaky tap) and let go on the spot: easy mode places it, otherwise it just goes back
-    if(k) autoPlace(k); else goHome(false);
+    if(k) autoPlace(k); else { const pre = easyMode && blockedBy(drag.d._it); if(pre) sayFirst(pre); goHome(false); }
   }
 });
 addEventListener('pointercancel', e=>{ if(pending && e.pointerId===pending.id) clearPend(); if(drag && e.pointerId===drag.id && !drag.busy) goHome(false); });
@@ -99,7 +100,10 @@ function drop(){
     if(dist<thr && dist<bd){ bd=dist; best=k; }
   }
   if(best) return success(best);
-  for(const k in SLOTS) if(SLOTS[k].type===it.type && SLOTS[k].after && !filled[SLOTS[k].after]) return goHome(false);   // eyes go on after the hood
+  for(const k in SLOTS) if(SLOTS[k].type===it.type && SLOTS[k].after && !filled[SLOTS[k].after]){   // eyes go on after the hood
+    const pre = blockedBy(it); if(pre) sayFirst(pre);   // «Сначала поставь капот»
+    return goHome(false);
+  }
   const r = stage.getBoundingClientRect(), m = 20;
   const over = cx>r.left-m && cx<r.right+m && cy>r.top-m && cy<r.bottom+m;
   if(over) return fail(cx, cy);
@@ -136,6 +140,7 @@ function success(k){
     el.remove(); d.remove(); drag = null; layoutTray();
     sndSnap(); mark(true, s.x+s.w/2, s.y+s.h/2); setTimeout(sndDing, 120); 
     if(Object.keys(filled).length === Object.keys(SLOTS).length){ showFinal(); setTimeout(win, 300); }
+    else if(SLOTS[k].say){ showLabel(SLOTS[k].name); if(!playClip(SLOTS[k].say, 380)) playPhrase('good', 380); }   // «Левое крыло»
     else playPhrase('good', 380);
   }, 290);
 }

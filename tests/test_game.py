@@ -315,3 +315,22 @@ def test_menu_cards_fit_the_screen(game, size):
         .filter(([i, r]) => r.left < 0 || r.top < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5).map(([i]) => i)""")
     assert g.js("document.querySelectorAll('.lvl').length") == len(MACHINES)
     assert out == [], f'cards off screen: {out}'
+
+def test_voice_hints_first_part_and_another_wheel(game):
+    """a part that must wait says what goes first; a second wheel of the same kind is «Ещё одно колесо»"""
+    g = game()
+    order = {m: i for i, m in enumerate(MACHINES)}
+    # the shark: shock absorbers wait for the frame, the fin waits for the shark body
+    g.open_level(order['shark'])
+    assert g.js("blockedBy(L.parts.find(p => p.scene === 'shockL'))") == 'frame'
+    assert g.js("blockedBy(L.parts.find(p => p.scene === 'fin'))") == 'body'
+    g.js("sayFirst('frame')"); assert g.js("labelEl.textContent") == 'Сначала: Рама'
+    wheel = "L.parts.find(p => /wheel/.test(p.type))"
+    assert g.js(f"labelFor({wheel})") == 'Колесо'
+    g.js("filled.wheelR = true"); assert g.js(f"labelFor({wheel})") == 'Ещё одно колесо'
+    g.js("filled.frame = true"); assert g.js("blockedBy(L.parts.find(p => p.scene === 'shockL'))") is None
+    g.js("home.click()"); g.wait(600)
+    # the rocket: every part waits for the body; wings and doors are named by their side
+    g.open_level(order['rocket'])
+    assert g.js("blockedBy(L.parts.find(p => p.id === 'rfin1'))") == 'body'
+    assert g.js("SLOTS.finL.name") == 'Левое крыло' and g.js("SLOTS.doorR.name") == 'Правая дверь'

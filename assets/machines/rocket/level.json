@@ -9,23 +9,27 @@
   },
   "finL": {
    "type": "rfin",
-   "name": "Крыло",
-   "after": "body"
+   "name": "Левое крыло",
+   "after": "body",
+   "say": "rfinL"
   },
   "finR": {
    "type": "rfin",
-   "name": "Крыло",
-   "after": "body"
+   "name": "Правое крыло",
+   "after": "body",
+   "say": "rfinR"
   },
   "doorL": {
    "type": "rdoor",
-   "name": "Дверь",
-   "after": "body"
+   "name": "Левая дверь",
+   "after": "body",
+   "say": "rdoorL"
   },
   "doorR": {
    "type": "rdoor",
-   "name": "Дверь",
-   "after": "body"
+   "name": "Правая дверь",
+   "after": "body",
+   "say": "rdoorR"
   },
   "dome": {
    "type": "rdome",
