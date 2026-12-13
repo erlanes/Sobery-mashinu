@@ -224,6 +224,37 @@ def test_roller_loop_is_seamless(game, size):
         assert mx <= 24 and n <= 10, f'{name}: the picture differs (max {mx}, {n} pixels)'
     g.js('bgPan(0); bgTidy(); camZoom(1, 0)')
 
+@pytest.mark.parametrize('size', [(390, 844), (844, 390)])
+def test_camera_rises_into_space_and_comes_back(game, size):
+    """the vertical camera for the rocket (#29): bgRise moves the background picture down in both fitBg branches
+    (narrow and wide), spaceAbove draws space over it, the strip over a pulled-back camera goes dark with it;
+    endAct and stopDrive (home) put the picture, the space and the strip back"""
+    g = game(size=size); g.open_level(0); g.finish_level(); g.wait(4800)
+    vb = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
+    def risen(units, was):   # only y of the viewBox changed (x and the width depend on the zoom)
+        v = g.js("document.querySelector('#bg svg').getAttribute('viewBox')").split()
+        return v[0] == was.split()[0] and float(v[1]) == -units and v[2:] == was.split()[2:]
+    tidy = ("bgOffY === 0 && !document.querySelector('#bg .fxbg') && topEl.style.background === ''"
+            " && document.querySelector('#bg svg').getAttribute('viewBox') === " + repr(vb))
+    # 1. pulled back (as on a phone), risen, then the show ends
+    g.js("window._a = startAct(); camZoom(.7, 0)")
+    vbz = g.js("document.querySelector('#bg svg').getAttribute('viewBox')")
+    g.js("window._sp = spaceAbove(); bgRise(1500)"); g.wait(100)
+    assert risen(1500, vbz), 'the background did not go down'
+    assert g.js("_sp === document.querySelector('#bg svg > .fxbg.space') && _sp.querySelectorAll('.star').length >= 60"
+                " && !!_sp.querySelector('.planet') && !!_sp.querySelector('.moon')"), 'no space with stars, planet and moon'
+    assert g.js("Math.abs(bgMap().y(-1500)) < 1"), 'bgMap does not know the camera went up'
+    assert g.js("topEl.style.background.includes('gradient') && !topEl.style.background.includes('rgb(90, 184, 245)')"), \
+        'the strip over the pulled-back camera stayed blue'
+    g.js("endAct(_a)"); g.wait(800)
+    assert g.js(tidy + " && camK === 1"), 'endAct did not put the background back'
+    # 2. no pull-back (startAct({zoom:false})), risen, the strip recoloured by hand, then «home»
+    g.js("window._a = startAct({zoom: false}); spaceAbove({stars: 70}); bgRise(800); topSky('#0a1235')"); g.wait(100)
+    assert g.js('camK') == 1, 'startAct({zoom:false}) pulled the camera back'
+    assert risen(800, vb) and g.js("topEl.style.background !== ''")
+    g.js("stopDrive()"); g.wait(100)
+    assert g.js(tidy), 'home did not put the background back'
+
 def test_truck_body_lifts_without_a_jump(game):
     """the dump body that lifts in the finale is cut out of the finished picture: putting it in changes nothing
     on screen; «home» in the middle of the lift takes it out and puts the whole picture back (#14)"""
