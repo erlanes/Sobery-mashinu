@@ -65,9 +65,10 @@ function layoutTray(){
   const s = document.body.classList.contains('short') ? Math.max(48, tray.clientHeight - 14) : Math.max(60, Math.min(tray.clientHeight-28, 160, (tray.clientWidth-20)/3.4));
   items.forEach(d=>{ d.style.width = d.style.height = s+'px'; });
 }
-function wideBg(svg){   // the scene plus its mirror image on both sides (without a second sun), for wide screens
+function wideBg(svg){   // the scene plus its mirror image on both sides (without a second sun), for wide screens;
+                    // a `<g class="solo">` (with no groups inside) is not repeated either: the rocket's launch tower
   const m = svg.match(/^(<svg[^>]*>)([\s\S]*)<\/svg>\s*$/); if(!m) return svg;
-  const mir = m[2].replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/<g transform="translate\([^)]*\)">\s*<g stroke="#ffd54f"[\s\S]*?<\/g>\s*<circle[^>]*\/>\s*<\/g>/, '');
+  const mir = m[2].replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/<g class="solo">[\s\S]*?<\/g>/g, '').replace(/<g transform="translate\([^)]*\)">\s*<g stroke="#ffd54f"[\s\S]*?<\/g>\s*<circle[^>]*\/>\s*<\/g>/, '');
   return m[1] + m[2] + '<g transform="translate(1 0) scale(-1 1)">' + mir + '</g><g transform="translate(2399 0) scale(-1 1)">' + mir + '</g></svg>';
 }
 // a background that repeats every BG_T units without seams (mirror, itself, mirror, …), for a camera that rides on and
@@ -91,11 +92,11 @@ function loopBg(svg){
   }
   return new XMLSerializer().serializeToString(root);
 }
-var bgOff = 0;   // the background slid sideways during a show (its 1200x800 units; a finale sets it with bgPan)
+var bgOff = 0, bgOffY = 0;   // the background slid sideways / the camera risen during a show (its 1200x800 units; a finale sets them with bgPan / bgRise)
 function fitBg(){   // wide screens: show the whole height of the scene and fill the sides with its mirror image
   const b = document.getElementById('bg'), sv = b && b.querySelector('svg'); if(!sv || !b.clientHeight) return;
-  const a = b.clientWidth / b.clientHeight, w = Math.min(3600, 800*a);
-  sv.setAttribute('viewBox', a > 1.5 ? `${600 - w/2 + bgOff} 0 ${w} 800` : `${bgOff} 0 1200 800`);
+  const a = b.clientWidth / b.clientHeight, w = Math.min(3600, 800*a), y = -bgOffY;
+  sv.setAttribute('viewBox', a > 1.5 ? `${600 - w/2 + bgOff} ${y} ${w} 800` : `${bgOff} ${y} 1200 800`);
 }
 function layout(){ setShort(); fitBg(); layoutStage(); layoutTray(); }
 document.addEventListener('touchmove', e=>{ if(drag) e.preventDefault(); }, {passive:false});

@@ -7,6 +7,8 @@ img{-webkit-user-drag:none;pointer-events:none}
 #stage{position:absolute}
 #stage svg{position:absolute;inset:0;overflow:visible}
 #bg{position:absolute;inset:0;overflow:hidden}#bg svg{width:100%;height:100%;display:block}
+#bg .space .star{animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
 #stage g.ghost{animation:glow 1.6s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
 #stage g.ghost.off{display:none}
