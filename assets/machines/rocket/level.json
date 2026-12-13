@@ -8,28 +8,24 @@
    "name": "Корпус"
   },
   "finL": {
-   "type": "rfin",
+   "type": "rfinL",
    "name": "Левое крыло",
-   "after": "body",
-   "say": "rfinL"
+   "after": "body"
   },
   "finR": {
-   "type": "rfin",
+   "type": "rfinR",
    "name": "Правое крыло",
-   "after": "body",
-   "say": "rfinR"
+   "after": "body"
   },
   "doorL": {
-   "type": "rdoor",
+   "type": "rdoorL",
    "name": "Левая дверь",
-   "after": "body",
-   "say": "rdoorL"
+   "after": "body"
   },
   "doorR": {
-   "type": "rdoor",
+   "type": "rdoorR",
    "name": "Правая дверь",
-   "after": "body",
-   "say": "rdoorR"
+   "after": "body"
   },
   "dome": {
    "type": "rdome",
@@ -46,29 +42,29 @@
   },
   {
    "id": "rfin1",
-   "type": "rfin",
-   "name": "Крыло",
+   "type": "rfinL",
+   "name": "Левое крыло",
    "scene": "finL",
    "tray": 0.75
   },
   {
    "id": "rfin2",
-   "type": "rfin",
-   "name": "Крыло",
+   "type": "rfinR",
+   "name": "Правое крыло",
    "scene": "finR",
    "tray": 0.75
   },
   {
    "id": "rdoor1",
-   "type": "rdoor",
-   "name": "Дверь",
+   "type": "rdoorL",
+   "name": "Левая дверь",
    "scene": "doorL",
    "tray": 0.8
   },
   {
    "id": "rdoor2",
-   "type": "rdoor",
-   "name": "Дверь",
+   "type": "rdoorR",
+   "name": "Правая дверь",
    "scene": "doorR",
    "tray": 0.8
   },

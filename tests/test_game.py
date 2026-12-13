@@ -334,3 +334,7 @@ def test_voice_hints_first_part_and_another_wheel(game):
     g.open_level(order['rocket'])
     assert g.js("blockedBy(L.parts.find(p => p.id === 'rfin1'))") == 'body'
     assert g.js("SLOTS.finL.name") == 'Левое крыло' and g.js("SLOTS.doorR.name") == 'Правая дверь'
+    # left and right are different parts: the name is said when the part is picked up, and it fits only its own side
+    assert g.js("labelFor(L.parts.find(p => p.id === 'rfin1'))") == 'Левое крыло'
+    assert g.js("labelFor(L.parts.find(p => p.id === 'rdoor2'))") == 'Правая дверь'
+    assert g.js("SLOTS.finL.type !== SLOTS.finR.type && SLOTS.doorL.type !== SLOTS.doorR.type")
