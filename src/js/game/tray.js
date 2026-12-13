@@ -140,7 +140,6 @@ function success(k){
     el.remove(); d.remove(); drag = null; layoutTray();
     sndSnap(); mark(true, s.x+s.w/2, s.y+s.h/2); setTimeout(sndDing, 120); 
     if(Object.keys(filled).length === Object.keys(SLOTS).length){ showFinal(); setTimeout(win, 300); }
-    else if(SLOTS[k].say){ showLabel(SLOTS[k].name); if(!playClip(SLOTS[k].say, 380)) playPhrase('good', 380); }   // «Левое крыло»
     else playPhrase('good', 380);
   }, 290);
 }
