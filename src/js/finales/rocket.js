@@ -2,7 +2,7 @@
 // under the nozzles (art.json `nozzles`), smoke clouds over the pad (art.json `smoke`), a rumble; lift-off — the rocket
 // speeds up, the camera follows it up (bgRise) into space (spaceAbove: stars, the planet, the moon); the rocket flies
 // past them, gets smaller and leaves at the top; the camera comes quickly back down, the pad rises from below with a new
-// rocket on it, a little bounce, and only then the honk.
+// rocket on it, a little bounce. No honk at the end: the author asked for none for the rocket.
 
 // flame layers from the outside in: colour, share of the nozzle width, share of the flame length
 const RK_FLAME = [['#ff3d00', 1.06, 1], ['#ff9100', .84, .82], ['#ffd600', .6, .62], ['#fffde7', .32, .4]];
@@ -152,5 +152,5 @@ async function actRocket(){
   })) return;
   pose(0, 0, 0, 1);
   await sleep(200); if(tok !== actTok) return;
-  sndHonk(); endAct(a);                                      // the honk: once, at the very end
+  endAct(a);                                                 // no honk for the rocket (the author's wish)
 }

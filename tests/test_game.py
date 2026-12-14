@@ -139,6 +139,8 @@ def test_mouse_picks_a_part_and_scrolls(game):
         m.move(x, y); m.down(); m.move(x + 120, y, steps=6); m.up(); g.wait(100)
         assert g.js('drag') is None and g.js('tray.scrollLeft') < before - 60, f'a sideways mouse drag on the {where} did not scroll'
 
+NO_HONK = {'rocket'}   # finales that end without the honk, by the author's decision
+
 @pytest.mark.parametrize('i,machine', list(enumerate(MACHINES)))
 def test_finale(game, i, machine):
     """the finale show runs to the end, sounds play, the horn sounds once — at the very end"""
@@ -153,7 +155,8 @@ def test_finale(game, i, machine):
         if not g.js('driving'): break
     assert not g.js('driving'), 'the show did not finish in 30 s'
     fx = g.js('_fx')
-    assert fx.count('honk') == 1 and fx[-1] == 'honk', fx
+    if machine in NO_HONK: assert 'honk' not in fx, fx      # the author asked for no honk here
+    else: assert fx.count('honk') == 1 and fx[-1] == 'honk', fx
     assert g.js("stage.style.transform === '' && stage.style.opacity === '' && fxl.innerHTML === ''"), 'the stage was not tidied up'
     g.wait(800)   # the camera zooms back in
     assert g.js("document.querySelector('#bg svg').getAttribute('viewBox')") == vb, 'the background did not come back'
