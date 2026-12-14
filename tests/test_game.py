@@ -350,6 +350,20 @@ def test_voice_hints_first_part_and_another_wheel(game):
     assert g.js("labelFor(L.parts.find(p => p.id === 'rdoor2'))") == 'Правая дверь'
     assert g.js("SLOTS.finL.type !== SLOTS.finR.type && SLOTS.doorL.type !== SLOTS.doorR.type")
 
+def test_voice_clips_end_quietly(game):
+    """no click after a phrase: the last 10 ms of every recording are quiet (the noise filters once left full-scale garbage there)"""
+    g = game()
+    loud = g.js("""(async () => {
+      const c = new OfflineAudioContext(1, 44100, 44100), out = [];
+      for(const v in VOICES) for(const n in VOICES[v]){
+        const bin = atob(VOICES[v][n]), u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+        const d = (await c.decodeAudioData(u.buffer)).getChannelData(0), k = Math.round(d.length - 0.01*44100);
+        let pk = 0, end = 0; for(let i=0;i<d.length;i++){ const a = Math.abs(d[i]); if(a > pk) pk = a; if(i >= k && a > end) end = a; }
+        if(end > 0.1*pk) out.push(v + ':' + n);
+      }
+      return out; })()""")
+    assert loud == []
+
 def test_voice_switch_son_and_dad(game):
     """the menu switches the voice; the son's takes are used where he has recorded them, dad's everywhere else"""
     g = game()
