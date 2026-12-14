@@ -57,6 +57,8 @@ function waitPress(){
 addEventListener('pointerdown', ()=>waitPress(), {capture:true, passive:true});
 const _showMenu = showMenu;
 showMenu = function(){ _showMenu(); pressN = 0; waitPress(); };
+const _endIntro = endIntro;   // the wait starts when the menu is seen, not at the tap that started the intro
+endIntro = function(){ const first = !introDone; _endIntro(); if(first){ pressN = 0; waitPress(); } };
 drawMenu();
 newGame();
 showMenu();

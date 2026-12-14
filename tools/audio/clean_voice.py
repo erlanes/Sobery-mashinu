@@ -9,7 +9,7 @@
                a second take of the same phrase is <role>_2 (one of them is picked at random in the game).
   --auto       find the words by silence detection and keep 0.2 s of air around them (instead of --start/--end).
   --voice kid  the second voice (the son): saved to assets/audio/voice-kid/ under the same role names.
-Result: assets/audio/voice/<clip-name>.mp3 — noise removed (RNNoise), gentle EQ and compression,
+Result: assets/audio/voice/<clip-name>.mp3 (voice-kid/ with --voice kid) — noise removed (RNNoise), gentle EQ and compression,
 loudness -16 LUFS, mono 64 kbit/s. Needs ffmpeg.
 """
 import argparse, os, re, subprocess, tempfile
