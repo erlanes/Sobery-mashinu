@@ -131,7 +131,8 @@
  "far": {},
  "phrases": {
   "intro": [
-   "introMonster"
+   "introMonster",
+   "introDog"
   ],
   "win2": [
    "winDog"

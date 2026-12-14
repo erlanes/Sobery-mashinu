@@ -130,7 +130,8 @@
  "far": {},
  "phrases": {
   "intro": [
-   "introMonster"
+   "introMonster",
+   "introBull"
   ],
   "win2": [
    "winBull"

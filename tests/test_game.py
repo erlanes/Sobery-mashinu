@@ -18,7 +18,7 @@ def test_pictures_are_webp_and_the_page_fits(dist):
 def test_every_part_has_a_recorded_name(game):
     g = game()
     missing = g.js("""LEVELS.flatMap(L => [...L.parts.filter(p => VOICE[p.id] && !CLIPS[VOICE[p.id]] && !KID_CLIPS[VOICE[p.id]]).map(p => p.id),
-                                        ...Object.values(L.phrases).flat().filter(c => !CLIPS[c]).map(c => 'phrase ' + c)])""")
+                                        ...Object.values(L.phrases).flat().filter(c => !CLIPS[c] && !KID_CLIPS[c]).map(c => 'phrase ' + c)])""")
     assert missing == []
 
 def touch_screen(g):
@@ -357,14 +357,19 @@ def test_voice_switch_son_and_dad(game):
     g.js("document.querySelector('.vc[data-v=kid]').click()")
     assert g.js("voiceSet") == 'kid' and g.js("localStorage.getItem('voice')") == 'kid'
     assert g.js("document.querySelector('.vc[data-v=kid]').classList.contains('on')")
-    assert g.js("takes('wheel')") == ['kid:wheel', 'kid:wheel_2']      # two takes: one is picked at random
-    assert g.js("takes('horns')") == ['dad:horns']                     # not recorded by the son: dad says it
+    assert g.js("takes('wheel')") == ['kid:wheel', 'kid:wheel_2', 'kid:wheel_3', 'kid:wheel_4']   # several takes: one is picked at random
+    assert g.js("takes('rfinL')") == ['dad:rfinL']                     # not recorded by the son: dad says it
     assert g.js("hasClip('press')") and not g.js("CLIPS.press")        # «Нажимай» exists only in the son's voice
     # praise: only the son's «Молодец», never mixed with dad's
     g.js("L = LEVELS[0]")
     for _ in range(6):
         g.js("playPhrase('good')"); assert g.js("lastTake[lastPhrase.good]").startswith('kid:')
+    # the dog's own intro («Давай соберём собаку») exists only in the son's voice and wins over the common one
+    g.js("L = LEVELS.find(l => l.phrases.intro.includes('introDog'))"); g.js("playPhrase('intro')"); assert g.js("lastPhrase.intro") == 'introDog'
+    # the second wheel: the son says «Колесо» again, not dad's «Ещё одно колесо»
+    g.js("L = LEVELS.find(l => l.parts.some(p => p.id === 'wheel1')); SLOTS = L.slots; filled = {}; filled[L.parts.find(p => p.id === 'wheel1').scene] = true")
+    g.js("playVoice('wheel2')"); assert g.js("lastTake.wheel").startswith('kid:wheel') and not g.js("lastTake.wheel2")
     # every file of the son's is a known role (a typo in a file name would never be heard)
-    assert g.js("Object.keys(KID_CLIPS).map(k => k.replace(/_\\d+$/, '')).filter(k => !CLIPS[k] && !Object.values(VOICE).includes(k) && k !== 'press')") == []
+    assert g.js("Object.keys(KID_CLIPS).map(k => k.replace(/_\\d+$/, '')).filter(k => !CLIPS[k] && !Object.values(VOICE).includes(k) && !LEVELS.some(L => Object.values(L.phrases).flat().includes(k)) && k !== 'press')") == []
     g.js("document.querySelector('.vc[data-v=dad]').click()")
     assert g.js("voiceSet") == 'dad' and g.js("takes('wheel')") == ['dad:wheel']

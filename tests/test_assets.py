@@ -4,6 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, 'assets')
 MACHINES = json.load(open(os.path.join(A, 'machines', 'machines.json'), encoding='utf-8'))
 VOICE = {f[:-4] for f in os.listdir(os.path.join(A, 'audio', 'voice'))}
+KID_VOICE = {f[:-4] for f in os.listdir(os.path.join(A, 'audio', 'voice-kid'))}
 
 def test_every_machine_has_its_files():
     for m in MACHINES:
@@ -25,7 +26,7 @@ def test_phrases_are_recorded():
     for m in MACHINES:
         lv = json.load(open(os.path.join(A, 'machines', m, 'level.json'), encoding='utf-8'))
         for kind, clips in lv['phrases'].items():
-            for c in clips: assert c in VOICE, f'{m}: phrase {kind} -> {c}.mp3 missing in assets/audio/voice'
+            for c in clips: assert c in VOICE or c in KID_VOICE, f'{m}: phrase {kind} -> {c}.mp3 missing in assets/audio/voice and voice-kid'
 
 def test_embedded_files_exist():
     for dirpath, _, files in os.walk(A):
