@@ -62,7 +62,7 @@ function playTake(k, delay=0, tries=0){
     const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(c.currentTime + 0.02); voiceSrc = s;
   }, delay);
 }
-// a wheel when a wheel of the same kind is already on (truck, water truck, monster trucks): «Ещё одно колесо»
+// a wheel when a wheel of the same kind is already on (truck, water truck, monster trucks): «Ещё одно колесо» (dad's voice only)
 const anotherWheel = it => /wheel/.test(it.type) && Object.keys(filled).some(k => SLOTS[k] && SLOTS[k].type === it.type);
 function labelFor(it){
   if(anotherWheel(it)) return 'Ещё одно колесо';
@@ -70,7 +70,7 @@ function labelFor(it){
 }
 function playVoice(id, delay=0){
   const it = L.parts.find(p => p.id === id);
-  if(it && anotherWheel(it) && hasClip('wheel2')) return playClip('wheel2', delay);
+  if(it && anotherWheel(it) && voiceSet !== 'kid' && hasClip('wheel2')) return playClip('wheel2', delay);   // the son just says «Колесо» again
   if(VOICE[id]) playClip(VOICE[id], delay);
 }
 // a part that has to wait for another one: «Сначала поставь раму» (by the type of the part it waits for)

@@ -366,6 +366,9 @@ def test_voice_switch_son_and_dad(game):
         g.js("playPhrase('good')"); assert g.js("lastTake[lastPhrase.good]").startswith('kid:')
     # the dog's own intro («Давай соберём собаку») exists only in the son's voice and wins over the common one
     g.js("L = LEVELS.find(l => l.phrases.intro.includes('introDog'))"); g.js("playPhrase('intro')"); assert g.js("lastPhrase.intro") == 'introDog'
+    # the second wheel: the son says «Колесо» again, not dad's «Ещё одно колесо»
+    g.js("L = LEVELS.find(l => l.parts.some(p => p.id === 'wheel1')); SLOTS = L.slots; filled = {}; filled[L.parts.find(p => p.id === 'wheel1').scene] = true")
+    g.js("playVoice('wheel2')"); assert g.js("lastTake.wheel").startswith('kid:wheel') and not g.js("lastTake.wheel2")
     # every file of the son's is a known role (a typo in a file name would never be heard)
     assert g.js("Object.keys(KID_CLIPS).map(k => k.replace(/_\\d+$/, '')).filter(k => !CLIPS[k] && !Object.values(VOICE).includes(k) && !LEVELS.some(L => Object.values(L.phrases).flat().includes(k)) && k !== 'press')") == []
     g.js("document.querySelector('.vc[data-v=dad]').click()")
