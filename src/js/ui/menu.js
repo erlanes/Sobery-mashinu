@@ -38,6 +38,27 @@ startLevel = function(){ _startLevel(); homeBtn.classList.remove('hide'); };
 function drawModes(){ document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('on', (b.dataset.m==='easy')===easyMode)); overlay.classList.toggle('easy', easyMode); drawMenu(); }
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); audio(); sndPick(); easyMode = b.dataset.m==='easy'; try{ localStorage.setItem('mode', easyMode?'easy':'normal'); }catch(_){} drawModes(); }));
 drawModes();
+// voice: dad's or the son's recordings (a phrase the son has not recorded is said by dad); a tap says «Молодец» in it
+function drawVoices(){ document.querySelectorAll('.vc').forEach(b=>b.classList.toggle('on', b.dataset.v===voiceSet)); }
+document.querySelectorAll('.vc').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); audio(); loadClips(); voiceSet = b.dataset.v==='kid' ? 'kid' : 'dad';
+  try{ localStorage.setItem('voice', voiceSet); }catch(_){} drawVoices(); playPhrase('good', 150); }));
+drawVoices();
+// «Нажимай» when the menu waits a long time for a tap (twice at most; only the son has recorded it)
+let pressT = 0, pressN = 0;
+const menuWaits = () => overlay.classList.contains('menu') && !overlay.classList.contains('hide');
+function waitPress(){
+  clearTimeout(pressT); if(pressN >= 2 || !menuWaits()) return;
+  pressT = setTimeout(()=>{
+    if(!menuWaits()) return;
+    if(!introDone || document.hidden){ waitPress(); return; }   // the intro is still on: wait for the menu itself
+    playClip('press'); pressN++; waitPress();
+  }, pressN ? 25000 : 10000);
+}
+addEventListener('pointerdown', ()=>waitPress(), {capture:true, passive:true});
+const _showMenu = showMenu;
+showMenu = function(){ _showMenu(); pressN = 0; waitPress(); };
+const _endIntro = endIntro;   // the wait starts when the menu is seen, not at the tap that started the intro
+endIntro = function(){ const first = !introDone; _endIntro(); if(first){ pressN = 0; waitPress(); } };
 drawMenu();
 newGame();
 showMenu();
