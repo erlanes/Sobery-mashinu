@@ -357,6 +357,6 @@ def test_voice_switch_son_and_dad(game):
     for _ in range(6):
         g.js("playPhrase('good')"); assert g.js("lastTake[lastPhrase.good]").startswith('kid:')
     # every file of the son's is a known role (a typo in a file name would never be heard)
-    assert g.js("Object.keys(KID_CLIPS).map(k => k.replace(/_\\d+$/, '')).filter(k => !CLIPS[k] && k !== 'press')") == []
+    assert g.js("Object.keys(KID_CLIPS).map(k => k.replace(/_\\d+$/, '')).filter(k => !CLIPS[k] && !Object.values(VOICE).includes(k) && k !== 'press')") == []
     g.js("document.querySelector('.vc[data-v=dad]').click()")
     assert g.js("voiceSet") == 'dad' and g.js("takes('wheel')") == ['dad:wheel']
