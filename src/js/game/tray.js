@@ -46,7 +46,7 @@ function easySlot(it){
 // easy mode, a tap: the part says its name above the finger, then flies to its place by itself
 function autoPlace(k){
   const me = drag; me.busy = true;
-  const b = clipBuf[VOICE[me.d._it.id]], wait = b ? Math.max(250, Math.min(1000, b.duration*1000 - 550)) : 350;
+  const b = VOICE[me.d._it.id] && clipBufOf(VOICE[me.d._it.id]), wait = b ? Math.max(250, Math.min(1000, b.duration*1000 - 550)) : 350;
   setTimeout(()=>{ if(drag === me) success(k); }, wait);
 }
 function place(el, cx, cy, w, h){ Object.assign(el.style,{left:(cx-w/2)+'px', top:(cy-h/2)+'px', width:w+'px', height:h+'px'}); }

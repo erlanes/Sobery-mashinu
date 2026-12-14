@@ -85,7 +85,12 @@
  "wrongN": 5,
  "far": {},
  "phrases": {
-  "intro": [],
+  "intro": [
+   "introRocket"
+  ],
+  "start": [
+   "startRocket"
+  ],
   "win2": [],
   "no": [
    "no1",

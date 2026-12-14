@@ -17,7 +17,7 @@ def test_pictures_are_webp_and_the_page_fits(dist):
 
 def test_every_part_has_a_recorded_name(game):
     g = game()
-    missing = g.js("""LEVELS.flatMap(L => [...L.parts.filter(p => VOICE[p.id] && !CLIPS[VOICE[p.id]]).map(p => p.id),
+    missing = g.js("""LEVELS.flatMap(L => [...L.parts.filter(p => VOICE[p.id] && !CLIPS[VOICE[p.id]] && !KID_CLIPS[VOICE[p.id]]).map(p => p.id),
                                         ...Object.values(L.phrases).flat().filter(c => !CLIPS[c]).map(c => 'phrase ' + c)])""")
     assert missing == []
 
@@ -341,3 +341,20 @@ def test_voice_hints_first_part_and_another_wheel(game):
     assert g.js("labelFor(L.parts.find(p => p.id === 'rfin1'))") == 'Левое крыло'
     assert g.js("labelFor(L.parts.find(p => p.id === 'rdoor2'))") == 'Правая дверь'
     assert g.js("SLOTS.finL.type !== SLOTS.finR.type && SLOTS.doorL.type !== SLOTS.doorR.type")
+
+def test_voice_switch_son_and_dad(game):
+    """the menu switches the voice; the son's takes are used where he has recorded them, dad's everywhere else"""
+    g = game()
+    assert g.js("voiceSet") == 'dad' and g.js("takes('wheel')") == ['dad:wheel']
+    g.js("document.querySelector('.vc[data-v=kid]').click()")
+    assert g.js("voiceSet") == 'kid' and g.js("localStorage.getItem('voice')") == 'kid'
+    assert g.js("document.querySelector('.vc[data-v=kid]').classList.contains('on')")
+    assert g.js("takes('wheel')") == ['kid:wheel', 'kid:wheel_2']      # two takes: one is picked at random
+    assert g.js("takes('horns')") == ['dad:horns']                     # not recorded by the son: dad says it
+    assert g.js("hasClip('press')") and not g.js("CLIPS.press")        # «Нажимай» exists only in the son's voice
+    # praise: only the son's «Молодец», never mixed with dad's
+    g.js("L = LEVELS[0]")
+    for _ in range(6):
+        g.js("playPhrase('good')"); assert g.js("lastTake[lastPhrase.good]").startswith('kid:')
+    g.js("document.querySelector('.vc[data-v=dad]').click()")
+    assert g.js("voiceSet") == 'dad' and g.js("takes('wheel')") == ['dad:wheel']

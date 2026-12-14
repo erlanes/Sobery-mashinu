@@ -4,7 +4,7 @@ const VOICE = {   // part id -> clip (recorded by dad); both wheels share one cl
   tail:'tail', propeller:'propeller', sail:'sail', anchor:'anchor', battery:'battery', brush:'brush', spring:'spring', track:'track',
   wheel1:'wheel', wheel2:'wheel', tcab:'cab', body:'body',
   drum:'drum', rwheel:'wheel', rcab:'cab', win:'glass', brk:'holder',
-  rdome:'cab',   // rocket: the dome is called «Кабина»; the other rocket parts have no recordings yet
+  rdome:'cab', rbody:'hull', rfin1:'rfinL', rdoor2:'rdoorR',   // rocket: the dome is «Кабина»; rfinR, rdoorL not recorded yet
   tank:'tank', bow:'bow', noz1:'noz', noz2:'noz',
   swheel1:'wheel', swheel2:'wheel', shock1:'spring', shock2:'spring', swin:'glass',
   sframe:'frame', exh:'exh', shark:'shark', fin:'fin', pec:'fin', stail:'tailF', bframe:'frame', horns:'horns', gate:'gate', sticker:'sticker', dframe:'frame', dexh:'exh', ear:'ear', dtail:'tailF',
@@ -13,32 +13,53 @@ const VOICE = {   // part id -> clip (recorded by dad); both wheels share one cl
   skis:'skis', handlebar:'handlebar', seat:'seat', wing:'wing', jerrycan:'jerrycan', winch:'winch',
   hose:'hose', lightbar:'lightbar', headlight:'headlight', muffler:'muffler', motor:'motor', bumper:'bumper'
 };
-const CLIPS = __CLIPS__;   // clip name -> base64 mp3
-const clipBuf = {}; let clipsLoading = false;
+const CLIPS = __CLIPS__;           // dad's voice: clip name -> base64 mp3
+const KID_CLIPS = __KIDCLIPS__;    // the son's voice, same clip names; a phrase he has not recorded is said by dad
+const VOICES = {dad: CLIPS, kid: KID_CLIPS};
+let voiceSet = 'dad'; try{ if(localStorage.getItem('voice') === 'kid') voiceSet = 'kid'; }catch(e){}
+const clipBuf = {}; let clipsLoading = false;   // decoded buffers by take key, e.g. 'kid:wheel_2'
 function loadClips(){
   const c = audio(); if(!c || clipsLoading) return; clipsLoading = true;
-  for(const name in CLIPS){
+  for(const v in VOICES) for(const name in VOICES[v]){
     try{
-      const bin = atob(CLIPS[name]), u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
-      const done = b => { clipBuf[name] = b; };
+      const bin = atob(VOICES[v][name]), u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+      const done = b => { clipBuf[v+':'+name] = b; };
       const p = c.decodeAudioData(u.buffer, done, ()=>{}); if(p && p.catch) p.catch(()=>{});
     }catch(e){}
   }
 }
+// the recorded takes of a clip in the chosen voice: name, name_2, name_3… (dad's when the son has none)
+function takes(n){
+  const v = voiceSet === 'kid' && KID_CLIPS[n] ? 'kid' : CLIPS[n] ? 'dad' : null; if(!v) return [];
+  const S = VOICES[v], out = [v+':'+n]; for(let i=2; S[n+'_'+i]; i++) out.push(v+':'+n+'_'+i); return out;
+}
 // dad's phrases: one is picked at random each time
 const PHRASES = { good:['good1','good2','good3','good4','good5','good6','good7','good8','good9'], win1:['win1'] };
-const hasClip = n => !!CLIPS[n];
-let voiceSrc = null, voiceTimer = 0, lastPhrase = {};
-function playClip(name, delay=0, tries=0){
-  if(!hasClip(name)) return false;
+const hasClip = n => takes(n).length > 0;
+let voiceSrc = null, voiceTimer = 0, lastPhrase = {}, lastTake = {};
+function pickTake(n){   // a random take, not the same one twice in a row
+  const t = takes(n); if(!t.length) return null;
+  let k = t[rnd(t.length)]; if(t.length > 1 && k === lastTake[n]) k = t[(t.indexOf(k)+1) % t.length];
+  return lastTake[n] = k;
+}
+const clipBufOf = n => clipBuf[lastTake[n] || takes(n)[0]];
+function clipMs(n){   // how long a clip lasts (its last played take); before decoding, guessed from the 64 kbit/s file size
+  const k = lastTake[n] || takes(n)[0]; if(!k) return 0;
+  if(clipBuf[k]) return clipBuf[k].duration*1000;
+  const [v, name] = k.split(':'); return atob(VOICES[v][name]).length*8/64;
+}
+function playClip(name, delay=0){
+  const k = pickTake(name); if(!k) return false;
+  playTake(k, delay); return true;
+}
+function playTake(k, delay=0, tries=0){
   clearTimeout(voiceTimer);
   voiceTimer = setTimeout(()=>{
-    const c = audio(), b = clipBuf[name]; if(!c) return;
-    if(!b){ if(tries < 15) playClip(name, 120, tries+1); return; }   // still decoding (first tap)
+    const c = audio(), b = clipBuf[k]; if(!c) return;
+    if(!b){ if(tries < 15) playTake(k, 120, tries+1); return; }   // still decoding (first tap)
     try{ if(voiceSrc) voiceSrc.stop(); }catch(e){}
     const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(c.currentTime + 0.02); voiceSrc = s;
   }, delay);
-  return true;
 }
 // a wheel when a wheel of the same kind is already on (truck, water truck, monster trucks): «Ещё одно колесо»
 const anotherWheel = it => /wheel/.test(it.type) && Object.keys(filled).some(k => SLOTS[k] && SLOTS[k].type === it.type);
@@ -67,7 +88,9 @@ function sayFirst(k){
   playClip(FIRST[SLOTS[k].type], 150);
 }
 function playPhrase(kind, delay=0){
-  const list = (L.phrases[kind] || PHRASES[kind] || []).filter(hasClip); if(!list.length) return false; let n = list[rnd(list.length)];
+  let list = (L.phrases[kind] || PHRASES[kind] || []).filter(hasClip); if(!list.length) return false;
+  const own = list.filter(n => voiceSet === 'kid' && KID_CLIPS[n]); if(own.length) list = own;   // the son's phrases only, not mixed with dad's
+  let n = list[rnd(list.length)];
   if(list.length > 1 && n === lastPhrase[kind]) n = list[(list.indexOf(n)+1) % list.length];   // no repeats in a row
   lastPhrase[kind] = n; return playClip(n, delay);
 }

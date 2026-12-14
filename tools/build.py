@@ -90,6 +90,7 @@ def game_data():
         'PUFFS': load_json(ASSETS, 'common', 'fx', 'puffs.json'),
         'DROPS': load_json(ASSETS, 'common', 'fx', 'drops.json'),
         'CLIPS': mp3s('voice'),
+        'KIDCLIPS': mp3s('voice-kid'),
         'FX': mp3s('sfx'),
         'MUSICS': [{'d': b64(os.path.join(ASSETS, 'audio', 'music', m['file'])), 'loop': m['loop']} for m in music],
     }

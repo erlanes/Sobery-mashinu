@@ -20,7 +20,8 @@ src/index.html ── <!-- @head -->     ← src/pwa/head.html (только д�
 |---|---|---|
 | `__MACHINES__` | `assets/machines/machines.json` + папки машин | `data/levels.js` → `LEVELS` |
 | `__WRONG__` | `assets/common/wrong/` | картинки «лишних» деталей (`WIMG`) |
-| `__CLIPS__` | `assets/audio/voice/*.mp3` | голос (`audio/clips.js`) |
+| `__CLIPS__` | `assets/audio/voice/*.mp3` | голос папы (`audio/clips.js`) |
+| `__KIDCLIPS__` | `assets/audio/voice-kid/*.mp3` | голос Айдара (те же роли; чего нет — говорит папа) |
 | `__FX__` | `assets/audio/sfx/*.mp3` | звуковые эффекты (`audio/fx.js`) |
 | `__MUSICS__` | `assets/audio/music/` | фоновая музыка (`audio/music.js`) |
 | `__PUFFS__`, `__DROPS__` | `assets/common/fx/` | дым из трубы, капли поливалки |
