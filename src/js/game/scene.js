@@ -22,9 +22,22 @@ function loadLevel(n){
   for(const q in SLOTS) if(SLOTS[q].after && ghostEls[q]) ghostEls[q].style.display='none';
   // tray: this level's parts + a random set of parts from other machines
   const pool = easyMode ? [] : shuffle(L.wrong.slice()).slice(0, L.wrongN);
-  ITEMS = L.parts.map(p=>Object.assign({}, p, {img: partSrc(p.scene)}))
+  ITEMS = L.parts.filter(p=>!(easyMode && p.easyReady)).map(p=>Object.assign({}, p, {img: partSrc(p.scene)}))
     .concat(WRONG_ALL.filter(w=>pool.includes(w.id)).map(w=>({id:w.id, type:'x', name:w.name, img:WIMG[w.id]})));
 }
+
+// easy mode: a part marked `easyReady` (the engine under the hood / cab) already stands on the machine, it is not in the tray
+let preset = {};
+function presetParts(){
+  preset = {}; if(!easyMode) return;
+  for(const p of L.parts){
+    if(!p.easyReady) continue;
+    const k = p.scene; filled[k] = preset[k] = true;
+    partEls[k].classList.add('on'); ghostEls[k].classList.add('off');
+    for(const q in SLOTS) if(SLOTS[q].after===k && ghostEls[q]) ghostEls[q].style.display='';
+  }
+}
+const placedByKid = () => Object.keys(filled).filter(k => !preset[k]).length;
 
 function layoutStage(){
   const W = topEl.clientWidth, H = topEl.clientHeight, pad = Math.min(W,H)*.05;
