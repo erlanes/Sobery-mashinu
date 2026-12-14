@@ -11,7 +11,8 @@ const VOICE = {   // part id -> clip (recorded by dad); both wheels share one cl
   bwheel1:'wheel', bwheel2:'wheel', bshock1:'spring', bshock2:'spring', bwin:'glass', bbody:'body',
   dwheel1:'wheel', dwheel2:'wheel', dshock1:'spring', dshock2:'spring', dwin:'glass', dbody:'body', twin:'glass',
   skis:'skis', handlebar:'handlebar', seat:'seat', wing:'wing', jerrycan:'jerrycan', winch:'winch',
-  hose:'hose', lightbar:'lightbar', headlight:'headlight', muffler:'muffler', motor:'motor', bumper:'bumper'
+  hose:'hose', lightbar:'lightbar', headlight:'headlight', muffler:'muffler', motor:'motor', bumper:'bumper',
+  engine:'motor'   // the car engine under the hood / cab (tractor, truck, water truck, roller); `motor` is the wrong boat motor
 };
 const CLIPS = __CLIPS__;           // dad's voice: clip name -> base64 mp3
 const KID_CLIPS = __KIDCLIPS__;    // the son's voice, same clip names; a phrase he has not recorded is said by dad
@@ -74,7 +75,7 @@ function playVoice(id, delay=0){
 }
 // a part that has to wait for another one: «Сначала поставь раму» (by the type of the part it waits for)
 const FIRST = {hood:'firstHood', cab:'firstCab', frame:'firstFrame', bframe:'firstFrame', dframe:'firstFrame',
-               bbody:'firstBody', dbody:'firstBody', shark:'firstShark', rbody:'firstHull'};
+               bbody:'firstBody', dbody:'firstBody', shark:'firstShark', rbody:'firstHull', engine:'firstMotor'};
 function blockedBy(it){   // the slot this part is waiting for, if every free place for it waits for that slot
   let pre = null;
   for(const k in SLOTS){

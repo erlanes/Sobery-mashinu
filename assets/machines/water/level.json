@@ -3,6 +3,10 @@
  "title": "Собери поливалку",
  "act": "water",
  "slots": {
+  "engine": {
+   "type": "engine",
+   "name": "Мотор"
+  },
   "wheelR": {
    "type": "wheel",
    "name": "Колесо"
@@ -18,7 +22,8 @@
   "cab": {
    "type": "cab",
    "name": "Кабина",
-   "with": "bow"
+   "with": "bow",
+   "after": "engine"
   },
   "nozL": {
    "type": "noz",
@@ -27,6 +32,13 @@
   }
  },
  "parts": [
+  {
+   "id": "engine",
+   "type": "engine",
+   "name": "Мотор",
+   "scene": "engine",
+   "tray": 0.85
+  },
   {
    "id": "wheel1",
    "type": "wheel",
@@ -63,6 +75,7 @@
  ],
  "wrong": {
   "allExcept": [
+   "motor",
    "hose"
   ]
  },

@@ -3,6 +3,10 @@
  "title": "Собери синий трактор",
  "act": "tractor",
  "slots": {
+  "engine": {
+   "type": "engine",
+   "name": "Мотор"
+  },
   "rear": {
    "type": "bigwheel",
    "name": "Большое колесо"
@@ -17,7 +21,8 @@
   },
   "hood": {
    "type": "hood",
-   "name": "Капот"
+   "name": "Капот",
+   "after": "engine"
   },
   "eyes": {
    "type": "eyes",
@@ -34,6 +39,13 @@
   }
  },
  "parts": [
+  {
+   "id": "engine",
+   "type": "engine",
+   "name": "Мотор",
+   "scene": "engine",
+   "tray": 0.85
+  },
   {
    "id": "rear",
    "type": "bigwheel",

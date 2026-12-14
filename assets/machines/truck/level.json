@@ -3,6 +3,10 @@
  "title": "Собери грузовик",
  "act": "truck",
  "slots": {
+  "engine": {
+   "type": "engine",
+   "name": "Мотор"
+  },
   "wheelR": {
    "type": "wheel",
    "name": "Колесо"
@@ -17,7 +21,8 @@
   },
   "cab": {
    "type": "cab",
-   "name": "Кабина"
+   "name": "Кабина",
+   "after": "engine"
   },
   "win": {
    "type": "twin",
@@ -26,6 +31,13 @@
   }
  },
  "parts": [
+  {
+   "id": "engine",
+   "type": "engine",
+   "name": "Мотор",
+   "scene": "engine",
+   "tray": 0.85
+  },
   {
    "id": "wheel1",
    "type": "wheel",
@@ -61,7 +73,9 @@
   }
  ],
  "wrong": {
-  "allExcept": []
+  "allExcept": [
+   "motor"
+  ]
  },
  "wrongN": 8,
  "far": {
