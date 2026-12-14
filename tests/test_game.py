@@ -94,16 +94,20 @@ def test_easy_tap_places_parts(game):
     g.open_level(0)
     sx, sy = part_center(g, 'cab'); touch('touchStart', sx, sy); touch('touchEnd'); g.wait(1500)
     assert g.js('Object.keys(filled).length') == 0
+    assert g.js("items.some(d => d._it.id === 'engine')") and g.js("ghostEls.hood.style.display") == 'none'   # normal: the engine is to be put in
     g.js("home.click()"); g.wait(600)
     g.js("document.querySelector('.mode[data-m=easy]').click()"); assert g.js('easyMode')
     g.open_level(0)
+    # the engine already stands under the hood: not in the tray, the hood's place is shown
+    assert g.js("filled.engine") and g.js("partEls.engine.classList.contains('on')")
+    assert not g.js("items.some(d => d._it.id === 'engine')") and g.js("ghostEls.hood.style.display") == ''
     sx, sy = part_center(g, 'eyes'); touch('touchStart', sx, sy); touch('touchEnd'); g.wait(1500)
     assert g.js('filled.eyes') is None and g.js('drag') is None, 'the eyes went on before the hood'
-    for n, part in enumerate(TRACTOR, 1):
+    for n, part in enumerate([p for p in TRACTOR if p != 'engine'], 2):   # 1: the engine, ready
         sx, sy = part_center(g, part)
         touch('touchStart', sx, sy)
-        if n == 3: g.wait(400)   # a slow press, let go on the spot
-        if n == 5:   # a shaky press: the finger slides a little
+        if n == 4: g.wait(400)   # a slow press, let go on the spot
+        if n == 6:   # a shaky press: the finger slides a little
             for i in range(1, 6): touch('touchMove', sx + 2*i, sy - 4*i); g.wait(16)
         touch('touchEnd'); g.wait(1800)
         assert g.js('Object.keys(filled).length') == n, f'{part} was not placed by a tap'

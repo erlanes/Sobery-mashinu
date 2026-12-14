@@ -36,7 +36,7 @@ homeBtn.addEventListener('click', e=>{ e.stopPropagation(); audio(); sndPick(); 
 const _startLevel = startLevel;
 startLevel = function(){ _startLevel(); homeBtn.classList.remove('hide'); };
 function drawModes(){ document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('on', (b.dataset.m==='easy')===easyMode)); overlay.classList.toggle('easy', easyMode); drawMenu(); }
-document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); audio(); sndPick(); easyMode = b.dataset.m==='easy'; try{ localStorage.setItem('mode', easyMode?'easy':'normal'); }catch(_){} drawModes(); }));
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); audio(); sndPick(); easyMode = b.dataset.m==='easy'; try{ localStorage.setItem('mode', easyMode?'easy':'normal'); }catch(_){} if(!placedByKid()) newGame(); drawModes(); }));   // nothing built yet: set the machine up for the new mode (engine ready or not, wrong parts)
 drawModes();
 // voice: dad's or the son's recordings (a phrase the son has not recorded is said by dad); a tap says «Молодец» in it
 function drawVoices(){ document.querySelectorAll('.vc').forEach(b=>b.classList.toggle('on', b.dataset.v===voiceSet)); }

@@ -31,6 +31,7 @@
  "parts": [
   {
    "id": "engine",
+   "easyReady": true,
    "type": "engine",
    "name": "Мотор",
    "scene": "engine",
