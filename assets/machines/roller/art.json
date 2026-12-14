@@ -4,6 +4,17 @@
   "fender": "<image href=\"@file:img/static-fender_1.png\" x=\"2.0\" y=\"250.0\" width=\"205.0\" height=\"110.0\" preserveAspectRatio=\"none\"/>"
  },
  "slots": {
+  "engine": {
+   "art": "<image href=\"@file:img/slots-engine-art_1.png\" x=\"130.0\" y=\"165.0\" width=\"190.0\" height=\"137.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-engine-ghost_1.png\" x=\"130.0\" y=\"165.0\" width=\"190.0\" height=\"137.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    130,
+    165,
+    190,
+    137
+   ],
+   "png": "@file:img/slots-engine-png.png"
+  },
   "body": {
    "art": "<image href=\"@file:img/slots-body-art_1.png\" x=\"2.5\" y=\"0.0\" width=\"590.0\" height=\"351.0\" preserveAspectRatio=\"none\"/>",
    "ghost": "<image href=\"@file:img/slots-body-ghost_1.png\" x=\"2.5\" y=\"0.0\" width=\"590.0\" height=\"351.0\" preserveAspectRatio=\"none\"/>",
@@ -64,6 +75,10 @@
   [
    "s",
    "base"
+  ],
+  [
+   "slot",
+   "engine"
   ],
   [
    "slot",

@@ -4,6 +4,10 @@
  "act": "roller",
  "bgLoop": true,
  "slots": {
+  "engine": {
+   "type": "engine",
+   "name": "Мотор"
+  },
   "drum": {
    "type": "drum",
    "name": "Валик",
@@ -15,7 +19,8 @@
   },
   "body": {
    "type": "cab",
-   "name": "Кабина"
+   "name": "Кабина",
+   "after": "engine"
   },
   "win": {
    "type": "win",
@@ -24,6 +29,13 @@
   }
  },
  "parts": [
+  {
+   "id": "engine",
+   "type": "engine",
+   "name": "Мотор",
+   "scene": "engine",
+   "tray": 0.85
+  },
   {
    "id": "drum",
    "type": "drum",
@@ -52,7 +64,9 @@
   }
  ],
  "wrong": {
-  "allExcept": []
+  "allExcept": [
+   "motor"
+  ]
  },
  "wrongN": 7,
  "far": {},

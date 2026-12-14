@@ -4,10 +4,20 @@
   "farR": "<g id=\"farR\" style=\"display:none\"><image href=\"@file:img/static-farR_1.png\" x=\"228.0\" y=\"200.0\" width=\"190.0\" height=\"200.0\" preserveAspectRatio=\"none\"/></g>",
   "farF": "<g id=\"farF\" style=\"display:none\"><image href=\"@file:img/static-farF_1.png\" x=\"500.0\" y=\"238.0\" width=\"140.0\" height=\"155.0\" preserveAspectRatio=\"none\"/></g>",
   "chassis": "<image href=\"@file:img/static-chassis_1.png\" x=\"89.1\" y=\"108.7\" width=\"516.5\" height=\"219.8\" preserveAspectRatio=\"none\"/>",
-  "engine": "",
   "seat": ""
  },
  "slots": {
+  "engine": {
+   "art": "<image href=\"@file:img/slots-engine-art_1.png\" x=\"390.0\" y=\"129.0\" width=\"210.0\" height=\"167.0\" preserveAspectRatio=\"none\"/>",
+   "ghost": "<image href=\"@file:img/slots-engine-ghost_1.png\" x=\"390.0\" y=\"129.0\" width=\"210.0\" height=\"167.0\" preserveAspectRatio=\"none\"/>",
+   "bbox": [
+    390,
+    129,
+    210,
+    167
+   ],
+   "png": "@file:img/slots-engine-png.png"
+  },
   "backhoe": {
    "art": "<image href=\"@file:img/slots-backhoe-art_1.png\" x=\"-8.0\" y=\"20.0\" width=\"193.0\" height=\"300.0\" preserveAspectRatio=\"none\"/>",
    "ghost": "<image href=\"@file:img/slots-backhoe-ghost_1.png\" x=\"-8.0\" y=\"20.0\" width=\"193.0\" height=\"300.0\" preserveAspectRatio=\"none\"/>",
@@ -104,7 +114,7 @@
    "chassis"
   ],
   [
-   "s",
+   "slot",
    "engine"
   ],
   [

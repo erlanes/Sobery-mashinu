@@ -31,7 +31,7 @@ def part_center(g, part):
     g.js("id => items.find(x => x._it.id === id).scrollIntoView({inline: 'center'})", part); g.wait(400)
     return g.js("id => { const r = items.find(x => x._it.id === id).getBoundingClientRect(); return [r.x + r.width/2, r.y + r.height/2]; }", part)
 
-TRACTOR = ['rear', 'front', 'cab', 'hood', 'eyes', 'pipe', 'backhoe']
+TRACTOR = ['rear', 'front', 'cab', 'engine', 'hood', 'eyes', 'pipe', 'backhoe']
 
 @pytest.mark.parametrize('size', [(390, 844), (1180, 820)])
 def test_drag_parts_onto_the_tractor(game, size):
@@ -39,7 +39,7 @@ def test_drag_parts_onto_the_tractor(game, size):
     is picked up; every tractor part dropped on its place, then the win"""
     g = game(size=size); g.open_level(0); touch = touch_screen(g)
     # (dx, dy, hold): hold = a short still press first; without it the move itself must pick the part up
-    ways = [(0, -1, 0), (0, 1, 0), (1, -1, 0), (-1, 1, 0), (1, 1, 0), (1, 0, 1), (-1, 0, 1)]
+    ways = [(0, -1, 0), (0, 1, 0), (1, -1, 0), (0, -1, 0), (-1, 1, 0), (1, 1, 0), (1, 0, 1), (-1, 0, 1)]
     for part, (wx, wy, hold) in zip(TRACTOR, ways):
         sx, sy = part_center(g, part)
         tx, ty = g.js("k => { const q = slotRect(k); return [q.x + q.w/2, q.y + q.h/2]; }", part)
@@ -51,7 +51,7 @@ def test_drag_parts_onto_the_tractor(game, size):
         x0, y0 = sx + 16*wx, sy + 16*wy
         for i in range(1, 11): touch('touchMove', x0 + (tx - x0)*i/10, y0 + ((ty + lift) - y0)*i/10); g.wait(16)
         touch('touchEnd'); g.wait(500)
-    assert g.js('Object.keys(filled).length') == 7
+    assert g.js('Object.keys(filled).length') == len(TRACTOR)
     g.wait(1500); assert g.js("stage.classList.contains('done')")
 
 @pytest.mark.parametrize('size', [(390, 844), (1180, 820), (844, 390)])
@@ -99,7 +99,7 @@ def test_easy_tap_places_parts(game):
     g.open_level(0)
     sx, sy = part_center(g, 'eyes'); touch('touchStart', sx, sy); touch('touchEnd'); g.wait(1500)
     assert g.js('filled.eyes') is None and g.js('drag') is None, 'the eyes went on before the hood'
-    for n, part in enumerate(['rear', 'front', 'cab', 'hood', 'eyes', 'pipe', 'backhoe'], 1):
+    for n, part in enumerate(TRACTOR, 1):
         sx, sy = part_center(g, part)
         touch('touchStart', sx, sy)
         if n == 3: g.wait(400)   # a slow press, let go on the spot
@@ -332,6 +332,14 @@ def test_voice_hints_first_part_and_another_wheel(game):
     assert g.js(f"labelFor({wheel})") == 'Колесо'
     g.js("filled.wheelR = true"); assert g.js(f"labelFor({wheel})") == 'Ещё одно колесо'
     g.js("filled.frame = true"); assert g.js("blockedBy(L.parts.find(p => p.scene === 'shockL'))") is None
+    g.js("home.click()"); g.wait(600)
+    # the engine goes in first, then the hood / cab covers it (tractor, truck, water truck, roller)
+    for m, cover in (('tractor', 'hood'), ('truck', 'cab'), ('water', 'cab'), ('roller', 'body')):
+        g.open_level(order[m])
+        assert g.js(f"blockedBy(L.parts.find(p => p.scene === '{cover}'))") == 'engine', m
+        assert g.js("L.parts.some(p => p.id === 'engine') && !L.wrong.includes('motor')"), m   # no boat motor beside the engine
+        g.js("home.click()"); g.wait(600)
+    g.open_level(order['tractor']); g.js("sayFirst('engine')"); assert g.js("labelEl.textContent") == 'Сначала: Мотор'
     g.js("home.click()"); g.wait(600)
     # the rocket: every part waits for the body; wings and doors are named by their side
     g.open_level(order['rocket'])
